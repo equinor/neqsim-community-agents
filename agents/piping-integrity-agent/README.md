@@ -10,6 +10,7 @@ It helps engineers check whether lines appear to run within public design and in
 - Estimate single-phase pressure drop against a pressure-gradient guideline
 - Estimate minimum wall thickness against a nominal schedule wall
 - Estimate a flow-induced vibration likelihood index
+- Estimate the thermowell wake-frequency ratio (fs/fn at most 0.4) after a pressure, rate or bypass change, with the lowest pressure and largest flow growth that keep it at the limit
 - Run NORSOK M-506 Rev. 2 CO2 corrosion along the NeqSim pipeline profile: free water, design rate with inhibitor availability, wall loss against the corrosion allowance, NORSOK M-001 material recommendation and the NeqSim materials review
 - Flag lines that appear to run outside standard guidelines
 - Identify required follow-up line sizing, hydraulic, mechanical, and vibration studies
@@ -23,6 +24,7 @@ It helps engineers check whether lines appear to run within public design and in
 - `pipe-wall-thickness-screening`
 - `flow-induced-vibration-screening`
 - `co2-corrosion-profile`
+- `thermowell-wake-frequency`
 
 ## Directory Contents
 

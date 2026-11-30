@@ -461,7 +461,7 @@ agents:
       - simulator-integration
 
   - name: piping-integrity-agent
-    version: "0.2.1"
+    version: "0.3.0"
     description: "Provides early-stage piping integrity screening that checks line velocity, pressure drop, wall thickness, flow-induced vibration and internal CO2 corrosion along a flowline against public guidelines."
     repo: "equinor/neqsim-community-agents"
     path: "agents/piping-integrity-agent/AGENT.md"
@@ -471,6 +471,7 @@ agents:
       - neqsim-pipe-wall-thickness-screening
       - neqsim-flow-induced-vibration-screening
       - neqsim-co2-corrosion-profile
+      - neqsim-thermowell-wake-frequency
     supported_domains:
       - process-engineering
       - piping-integrity
