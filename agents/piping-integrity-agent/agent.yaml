@@ -7,6 +7,7 @@ required_skills:
 - neqsim-pipe-wall-thickness-screening
 - neqsim-flow-induced-vibration-screening
 - neqsim-co2-corrosion-profile
+- neqsim-thermowell-wake-frequency
 supported_domains:
 - process-engineering
 - piping-integrity
@@ -19,15 +20,17 @@ inputs:
 - pressure_drop_length_diameter_friction_and_gradient_guideline
 - wall_thickness_design_pressure_od_allowable_stress_and_nominal_wall
 - flow_induced_vibration_velocity_and_density
+- thermowell_geometry_velocity_and_frequency_ratio_today
 - screening_objective
 outputs:
 - line_velocity_indicator
 - pressure_drop_indicator
 - wall_thickness_indicator
 - flow_induced_vibration_indicator
+- thermowell_wake_frequency_ratio_and_margin
 - integrity_warnings
 - recommended_neqsim_workflows
 - required_follow_up_studies
 - validation_checklist
 human_review_required: true
-version: 0.2.1
+version: 0.3.0
