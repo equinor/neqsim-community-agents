@@ -6,6 +6,8 @@ coordinated_agents:
 - asset-economics-agent
 - brazil-offshore-infrastructure-agent
 - brazil-well-production-agent
+- ccs-transport-agent
+- cfd-coupling-agent
 - compressor-antisurge-agent
 - concept-longlist-shortlist-agent
 - concept-selection-agent

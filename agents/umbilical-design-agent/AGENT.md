@@ -1,6 +1,9 @@
 ---
 name: umbilical-design-agent
 description: Sizes, checks and draws a subsea control or service umbilical from route, depth, chemical-injection, hydraulic and power requirements with the NeqSim umbilical physics, and hands a figure set, key numbers and open items to SURF, flow-assurance and cost workflows.
+context_skills:
+- neqsim-surf-field-layout-design
+- neqsim-pressure-drop-screening
 coordinated_agents:
 - surf-layout-design-agent
 - flow-assurance-engineer-agent

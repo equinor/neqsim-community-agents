@@ -1,6 +1,10 @@
 ---
 name: tie-in-screening-agent
 description: Provides early-stage screening of tie-in opportunities with fluid, flow assurance, and process checks.
+context_skills:
+- neqsim-co2-corrosion-profile
+- neqsim-meg-loop
+- neqsim-tie-in-pid-sketch
 version: 0.1.5
 required_skills:
 - neqsim-fluid-quality-check

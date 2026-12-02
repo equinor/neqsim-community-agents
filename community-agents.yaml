@@ -131,6 +131,7 @@ agents:
     context_skills:
       - neqsim-co2-corrosion-profile
       - neqsim-meg-loop
+      - neqsim-tie-in-pid-sketch
     supported_domains:
       - field-development
       - tie-in-screening

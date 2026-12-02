@@ -1,6 +1,15 @@
 ---
 name: fluid-commingling-agent
 description: Screens whether two fluids that will be commingled (tie-in into a host, two zones in one well, shared flowline) behave worse together than apart, running a NeqSim blend sweep for asphaltene destabilisation (with the onset pressure of each blend when a host onset was measured), gas breakout, blend hydrate and wax temperature, naphthenates, sour gas and produced-water scale.
+coordinated_agents:
+- tie-in-screening-agent
+- flow-assurance-engineer-agent
+- produced-water-scale-agent
+- surrogate-study-agent
+context_skills:
+- neqsim-hydrate-screening
+- neqsim-wax-margin-check
+- neqsim-active-learning-surrogate
 version: 0.2.0
 required_skills:
 - neqsim-fluid-commingling-compatibility

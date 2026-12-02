@@ -1,6 +1,15 @@
 ---
 name: surrogate-study-agent
 description: Turns a slow NeqSim flowsheet into a validated active-learning surrogate so a study can run thousands of cases - Monte Carlo, sensitivity, operating-envelope maps - or find exactly where a capacity or specification limit starts to bind, with tens of NeqSim runs.
+coordinated_agents:
+- debottlenecking-agent
+- tie-in-screening-agent
+- production-optimization-agent
+- fluid-commingling-agent
+context_skills:
+- neqsim-compressor-operating-window-check
+- neqsim-separator-modelling
+- neqsim-fluid-commingling-compatibility
 version: 0.1.0
 required_skills:
 - neqsim-active-learning-surrogate

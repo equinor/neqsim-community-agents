@@ -1,6 +1,10 @@
 ---
 name: flare-helideck-dispersion-agent
 description: Coordinates a screening study of unignited release gas (flare tip, cold vent, PSV tail pipe) reaching any place on a facility - helideck and flight paths, air intakes, accommodation, muster areas, escape routes, crane cabs, ignition sources - with wind statistics, API 520 and blowdown release rates, conditional exceedance of 10 and 20 % LFL, independent review, figures, results.json and a CFD hand-off - conditional on a release, never an annual frequency.
+coordinated_agents:
+- installation-weather-agent
+- process-safety-agent
+- cfd-coupling-agent
 version: 0.2.0
 required_skills:
 - neqsim-flare-helideck-dispersion

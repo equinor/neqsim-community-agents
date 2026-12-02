@@ -10,6 +10,7 @@ required_skills:
 context_skills:
 - neqsim-co2-corrosion-profile
 - neqsim-meg-loop
+- neqsim-tie-in-pid-sketch
 coordinated_agents:
 - subsea-infrastructure-capacity-agent
 - piping-integrity-agent
