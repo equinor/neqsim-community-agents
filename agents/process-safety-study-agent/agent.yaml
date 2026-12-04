@@ -23,6 +23,7 @@ context_skills:
 - neqsim-gas-dispersion-distance-screening
 - neqsim-h2s-safety-impact
 - neqsim-relief-flare-network
+- neqsim-unisim-flare-automation
 - neqsim-depressurization-mdmt
 - neqsim-trapped-liquid-fire-rupture
 - neqsim-relief-load-screening

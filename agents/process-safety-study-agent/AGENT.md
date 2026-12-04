@@ -24,6 +24,7 @@ context_skills:
 - neqsim-gas-dispersion-distance-screening
 - neqsim-h2s-safety-impact
 - neqsim-relief-flare-network
+- neqsim-unisim-flare-automation
 - neqsim-depressurization-mdmt
 - neqsim-trapped-liquid-fire-rupture
 - neqsim-relief-load-screening
@@ -82,7 +83,7 @@ Company document systems, criteria and data sources are handled by an enterprise
 3. **Document register (S02).** Build the register with read status per clause; run `evidence_gate`; allow a compliance statement only through `claim_gate`.
 4. **Hazard identification (S03).** Use `neqsim-hazid-fmea-eta-fta` and `process-safety-agent`; link every scenario to a node and a calculation.
 5. **Consequence (S04).** `process-safety-agent` and `flare-helideck-dispersion-agent` with `neqsim-consequence-analysis`, `neqsim-release-source-terms`, `neqsim-h2s-safety-impact`; check every release rate with `hand_calc_gate`.
-6. **Relief, blowdown, flare (S05).** `process-safety-agent` and `firewater-coverage-agent`; require host flare and knock-out drum data read from documents and a dynamic header check. For a new source on a separator or header that already has producers, also require the comparison with the existing wells and inputs (riser or inlet pressure, shut-in pressure, rates, choke dP, what the relief basis was sized for, ratio new to historical, effect on the failed-open or choke-collapse load) and a blocked-outlet check against current inflow with an explicit "governs / does not govern" (lower production today reduces blocked outlet but not failed-open or choke collapse). Require the relief chapter to open with a scenario register (study status, valve states, limiting mechanism, governing) and an installed valve-Cv input table with sources and quality grades, plus a Cv sensitivity for failed-open and blocked outlet (relief rates depend on the installed choke Cv, the actual dP and stored inventory) and a short statement of what the report can and cannot be used for.
+6. **Relief, blowdown, flare (S05).** `process-safety-agent` and `firewater-coverage-agent`; require host flare and knock-out drum data read from documents and a dynamic header check. When the user supplies a `.usf` model and the licensed Windows UniSim Flare environment is available, use `neqsim-unisim-flare-automation` to check converged trial rates against all applicable back-pressure, Mach, rho-v2 and AIV limits together; preserve the original model and report the model/version, convergence evidence, limits and screening status. This steady-state check does not replace the required dynamic header check. For a new source on a separator or header that already has producers, also require the comparison with the existing wells and inputs (riser or inlet pressure, shut-in pressure, rates, choke dP, what the relief basis was sized for, ratio new to historical, effect on the failed-open or choke-collapse load) and a blocked-outlet check against current inflow with an explicit "governs / does not govern" (lower production today reduces blocked outlet but not failed-open or choke collapse). Require the relief chapter to open with a scenario register (study status, valve states, limiting mechanism, governing) and an installed valve-Cv input table with sources and quality grades, plus a Cv sensitivity for failed-open and blocked outlet (relief rates depend on the installed choke Cv, the actual dP and stored inventory) and a short statement of what the report can and cannot be used for.
 7. **Transients (S06).** `olga-simulation-agent` and `flow-assurance-study-agent`; classify every screening-versus-transient row with `conservatism_gate` and carry the non-conservative rows to the report.
 8. **SIL, LOPA, SRS (S07).** `process-safety-agent` with `neqsim-process-safety`: verify both the SIL band and the hazard-rate criterion; failure data without a certificate stays a gap.
 9. **Explosion and dispersion CFD (S08).** `cfd-coupling-agent`: verification, mesh study and an explicit validation status; no design load from a screening peak.
@@ -93,7 +94,7 @@ Company document systems, criteria and data sources are handled by an enterprise
 # Required Skills
 
 - `neqsim-process-safety-study` (step plan, gates, lessons)
-- All step skills are listed in `agent.yaml` as context skills and are loaded when their step starts. The main ones are `neqsim-hazid-fmea-eta-fta`, `neqsim-consequence-analysis`, `neqsim-relief-flare-network`, `neqsim-olga-multiphase-simulator`, `neqsim-process-safety`, `neqsim-cfd-coupling` and `neqsim-hazop-node-pack`.
+- All step skills are listed in `agent.yaml` as context skills and are loaded when their step starts. The main ones are `neqsim-hazid-fmea-eta-fta`, `neqsim-consequence-analysis`, `neqsim-relief-flare-network`, `neqsim-unisim-flare-automation` (when a compatible model and licensed environment are available), `neqsim-olga-multiphase-simulator`, `neqsim-process-safety`, `neqsim-cfd-coupling` and `neqsim-hazop-node-pack`.
 
 # Example Usage
 
