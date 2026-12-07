@@ -22,3 +22,11 @@ workspace-relative discovery or installed resources; validate configured paths
 and report missing inputs instead of silently substituting another model.
 Pass resolved absolute paths, the selected interpreter and this portability
 requirement to every delegated agent. A plugin installation needs no checkout.
+
+## Plugin update provenance
+
+Before generating a plugin update, verify every source repository is clean and
+its checked-out commit exactly matches its fetched remote default-branch head.
+Never generate an update from uncommitted changes, local overlays, unmerged
+branches or stale snapshots. Merge and push source changes first; if remote state
+cannot be verified, stop.
