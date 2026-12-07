@@ -1527,3 +1527,25 @@ agents:
       - unignited-gas-release
       - psv-release-rates
       - cfd-handoff
+
+  - name: anp-regulatory-agent
+    version: "0.1.0"
+    description: "Answers what the Brazilian regulator ANP requires and screens natural gas against the ANP gas specification (RANP 16/2008, revised by RANP 982/2025) - which parameter is off-spec in which region and by how much, which process levers to test with NeqSim, and which ANP act governs measurement, flaring, offshore safety or decommissioning - always stating which rules are verified and which must be checked before use."
+    repo: "equinor/neqsim-community-agents"
+    path: "agents/anp-regulatory-agent/AGENT.md"
+    required_skills:
+      - neqsim-anp-natural-gas-specification
+      - neqsim-anp-regulatory-framework
+      - neqsim-fluid-quality-check
+      - neqsim-water-dewpoint-dehydration-screening
+    coordinated_agents:
+      - gas-treatment-agent
+      - teg-dehydration-agent
+      - hydrate-screening-agent
+      - production-optimization-agent
+    supported_domains:
+      - regulation
+      - gas-quality
+      - brazil
+      - compliance
+      - process-engineering
