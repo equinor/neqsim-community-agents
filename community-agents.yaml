@@ -4,7 +4,7 @@
 # consumed by the main NeqSim ecosystem.
 
 catalog_version: "1.0"
-last_updated: "2026-11-21"
+last_updated: "2026-12-10"
 trust: "community"
 
 agents:
@@ -511,8 +511,8 @@ agents:
       - flow-assurance
 
   - name: subsea-equipment-placement-agent
-    version: "0.1.1"
-    description: "Decides where subsea equipment goes and defends the choice by screening and ranking sites for drill centres, templates, manifolds, PLETs and tie-in points, and the connecting routes, against hosts and safety zones, existing lines and crossings, seabed slope and depth, fishing exposure, installation constraints and well reach, with every limit carrying its source and basis."
+    version: "0.1.2"
+    description: "Screens and ranks subsea well/template sites and routes against sourced constraints, then coordinates finalist evaluation with well planning and candidate-specific NeqSim reservoir/network coupling so geometry and host deliverability share one evidence-bound basis."
     repo: "equinor/neqsim-community-agents"
     path: "agents/subsea-equipment-placement-agent/AGENT.md"
     required_skills:
@@ -532,6 +532,10 @@ agents:
       - neqsim-standards-lookup
       - neqsim-crs-geodetic-checks
       - neqsim-open-marine-constraints
+      - neqsim-reservoir-surface-coupling
+    coordinated_agents:
+      - well-planning-engineer
+      - reservoir-to-facility-screening-agent
     supported_domains:
       - subsea-layout
       - surf-design
@@ -569,8 +573,8 @@ agents:
       - flow-assurance
 
   - name: reservoir-to-facility-screening-agent
-    version: "0.2.0"
-    description: "Coordinates early-stage reservoir-to-facility production screening that chains reservoir depletion versus time, well inflow, manifold routing, and flowline/riser pressure drop into a platform arrival-pressure roll-up with time development."
+    version: "0.2.1"
+    description: "Screens reservoir-to-facility profiles and evaluates stable well/template/route candidates with placement-dependent NeqSim network constraints and candidate-specific reservoir-surface coupling on one evidence-bound basis."
     repo: "equinor/neqsim-community-agents"
     path: "agents/reservoir-to-facility-screening-agent/AGENT.md"
     required_skills:
@@ -580,6 +584,11 @@ agents:
       - neqsim-step-out-screening
       - neqsim-reservoir-facility-value-chain
       - neqsim-ageing-life-extension-screening
+    context_skills:
+      - neqsim-reservoir-surface-coupling
+    coordinated_agents:
+      - subsea-equipment-placement-agent
+      - well-planning-engineer
     supported_domains:
       - field-development
       - reservoir-engineering

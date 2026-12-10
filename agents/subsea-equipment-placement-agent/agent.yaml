@@ -1,5 +1,5 @@
 name: subsea-equipment-placement-agent
-description: Decides where subsea equipment goes and defends the choice by screening and ranking sites for drill centres, templates, manifolds, PLETs and tie-in points, and the connecting routes, against hosts and safety zones, existing lines and crossings, seabed slope and depth, fishing exposure, installation constraints and well reach, with every limit carrying its source and basis.
+description: Screens and ranks subsea well/template sites and routes against sourced constraints, then coordinates finalist evaluation with well planning and candidate-specific NeqSim reservoir/network coupling so geometry and host deliverability share one evidence-bound basis.
 agent_type: community-coordinator
 required_skills:
 - neqsim-subsea-equipment-placement
@@ -18,6 +18,7 @@ context_skills:
 - neqsim-standards-lookup
 - neqsim-crs-geodetic-checks
 - neqsim-open-marine-constraints
+- neqsim-reservoir-surface-coupling
 coordinated_agents:
 - surf-layout-design-agent
 - subsea-layout-screening-agent
@@ -25,6 +26,7 @@ coordinated_agents:
 - seabed-protection-agent
 - export-tie-in-concept-agent
 - well-planning-engineer
+- reservoir-to-facility-screening-agent
 - flow-assurance-study-agent
 supported_domains:
 - subsea-layout
@@ -48,4 +50,4 @@ outputs:
 - geojson_of_screened_sites_and_routes
 - open_gaps_and_specialist_handoffs
 human_review_required: true
-version: 0.1.1
+version: 0.1.2

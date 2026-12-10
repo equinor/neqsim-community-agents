@@ -12,7 +12,13 @@ Every limit carries a value, unit, source and basis; an assumed or missing limit
 | `neqsim-subsea-layout-geometry` | step-out and distance measures on the chosen layout |
 | `neqsim-pipe-route-profile` | elevation profile for each route |
 | `neqsim-bathymetry-profile-screening` | processes the bathymetry grid used for slope and depth |
+| `neqsim-reservoir-surface-coupling` | candidate-specific reservoir/NeqSim network fixed-point runs when placement changes back-pressure or host constraints |
 
 ## Scope
 
 Concept screening only. No geohazard interpretation, foundation or structural design, installation analysis, anti-collision or probabilistic fishing-impact work. Human review is always required.
+
+For coupled well/template decisions, the coordinator preserves a stable candidate ID and one evidence-basis identity from
+well trajectory through template/slot and route to the reservoir/network run. It reproduces the baseline before ranking
+candidates, retains failed attempts while excluding them from results, and keeps missing CRS/datum/survey evidence as a
+local-frame review gap rather than a fabricated precise location. See `AGENT.md` for the executable handoff sequence.

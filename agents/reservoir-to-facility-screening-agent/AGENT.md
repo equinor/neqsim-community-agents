@@ -1,10 +1,14 @@
 ---
 name: reservoir-to-facility-screening-agent
-description: Coordinates early-stage reservoir-to-facility production screening that chains reservoir depletion versus time, well inflow, manifold routing, and flowline/riser pressure drop into a platform arrival-pressure roll-up with time development.
+description: Screens reservoir-to-facility profiles and evaluates stable well/template/route candidates with placement-dependent NeqSim network constraints and candidate-specific reservoir-surface coupling on one evidence-bound basis.
+context_skills:
+- neqsim-reservoir-surface-coupling
 coordinated_agents:
 - subsea-layout-screening-agent
+- subsea-equipment-placement-agent
+- well-planning-engineer
 - tie-in-screening-agent
-version: 0.2.0
+version: 0.2.1
 required_skills:
 - neqsim-reservoir-depletion-screening
 - neqsim-production-network-routing
@@ -41,6 +45,8 @@ Use this agent when an engineer needs to:
 - Roll up a screening platform arrival pressure and compare it to a requirement
 - Screen pressure-regulated multiwell flow from a fixed facility inlet/separator pressure and the reservoir pressures
 - See the time development of the reservoir-to-facility chain at a screening level
+- Evaluate stable well/template/route candidates with placement-dependent NeqSim network constraints and one
+  candidate-specific reservoir-surface coupling basis.
 - Identify required follow-up reservoir, inflow, and flow-assurance studies
 - Suggest validated NeqSim reservoir and multiphase-hydraulics workflows
 
@@ -54,6 +60,8 @@ Typical inputs include:
 - Optional water-cut and gas-oil-ratio trends versus time
 - A well list with productivity index, reservoir/bottomhole pressure, and tubing-head pressure
 - A manifold and flowline/riser layout (length, screening pressure gradient, riser drop)
+- Optional placement candidate bundle with a stable candidate ID, evidence-basis identity/hash, target/trajectory
+  geometry, CRS or local origin, vertical datum, template/slot, route, host constraints and fluid identity
 - Host name and required arrival pressure
 - Screening objective and decision criteria
 
@@ -68,11 +76,14 @@ Typical outputs include:
 - Pressure-regulated per-well rates solved from a fixed facility inlet/separator pressure (generalizing the single-train NeqSim `Adjuster` to many wells and manifolds)
 - A time-development summary tying reservoir decline to arrival pressure
 - Recommended validated NeqSim and routing workflows
+- Candidate-specific coupling run IDs, simulator/QC status and the basis/constraint hashes used, when coupling is in scope
 - Assumptions, limitations, and a human review checklist
 
 # Workflow
 
-1. Confirm the screening objective and the available public reservoir, well, and layout data.
+1. Confirm the screening objective and the available reservoir, well, and layout data. For coupled siting, consume the
+   same evidence-bound basis and source/hash manifest as the placement and well-planning agents; do not rebuild a
+   candidate basis from a prose summary.
 1a. Use `ageing-life-extension-screening` to establish the technical life basis of the host and the riser/flowline/pipeline populations (design life, economic cut-off, cessation year, life-limiting populations). Cap the time-development horizon at the earliest unmitigated limiter and flag missing items as data gaps.
 2. Use `reservoir-depletion-screening` to build the reservoir pressure and production profile versus time, including water-cut development.
 3. Optionally use `subsea-layout-geometry` and `step-out-screening` to confirm the well/manifold/host layout and tie-back distances.
@@ -80,6 +91,17 @@ Typical outputs include:
 4a. Optionally use `production-network-routing.regulate_flow_from_inlet_pressure` to solve each well's rate from a fixed facility inlet/separator pressure and the reservoir pressures, mirroring NeqSim `WellFlowlineNetwork.setTargetEndpointPressure`.
 5. Combine the reservoir profile and the network roll-up into a time-development summary (how falling reservoir pressure erodes arrival-pressure margin).
 5a. For a producing gas field with a pressure and rate history, use `reservoir-facility-value-chain` instead of the constant-offtake profile: fit the p/z tank from shut-in wellhead pressure, fit the well law on choke-open rows, take facility capacity versus separator pressure from process-model throughput sweeps, then balance supply and capacity each month. Report which side binds, hold out the latest 2-3 years, and bootstrap the p/z fit jointly for P10/P90.
+5b. For coupled placement candidates, reproduce the frozen baseline first, then pass each candidate's stable `candidate_id`,
+   geometry/route, shared fluid, reservoir profile and host-capacity constraints to
+   `neqsim-reservoir-surface-coupling`. Isolate each candidate's run folder and ledger; keep the same basis, schedule
+   and surface constraints unless the candidate change itself requires a documented adjustment. Use only actual
+   simulator results that pass QC and coupling convergence in candidate comparisons. Preserve failed attempts and
+   corrective actions but exclude failed/non-converged runs from ranking. Do not infer optimum placement from the
+   screening algebra.
+5c. If CRS, geodetic transform, survey, host bearing or vertical datum is unavailable, keep the assessment in the
+   supplied local frame and label precise coordinates/clearances `NEEDS_REVIEW`; do not fabricate them. Compare
+   supplied low/base/high cases and alternate ranking weights when in scope; start no formal uncertainty study unless
+   requested.
 6. Summarize major uncertainties and required studies.
 7. Generate a reproducible reservoir-to-facility screening report outline.
 8. Document assumptions, limitations, and human review requirements.
@@ -124,6 +146,10 @@ Use public synthetic data to screen a gas field from reservoir to facility. Buil
 - Reservoir fluid type, recoverable volume, and pressure limits are stated.
 - Well productivity indices and tubing-head pressures are stated and consistent.
 - Manifold/flowline/riser layout and screening gradients are documented.
+- Coupled candidates retain a stable candidate ID and one evidence-basis identity across well geometry, site/slot,
+  route, NeqSim network and reservoir results.
+- Baseline reproduction precedes candidate comparison; failed or non-converged runs are visible but excluded from ranking.
+- Missing CRS, datum or survey evidence is a local-frame screening gap, not an assumed precise position.
 - Reservoir-depletion and network-routing limitations are documented.
 - Required follow-up studies are listed.
 - Screening report clearly separates facts, assumptions, and recommendations.
