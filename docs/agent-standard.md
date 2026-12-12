@@ -69,6 +69,8 @@ Agent documentation must be:
 
 Where possible, every agent should include a `# Related NeqSim Functionality` section that links the agent to NeqSim functionality. Name the concrete NeqSim Java classes or methods, and/or the NeqSim MCP tools, that the agent's required skills ultimately drive, so the agent stays traceable to the validated engine. If an agent only orchestrates data-supply or reporting skills, name the downstream NeqSim Java/MCP workflow rather than claiming it runs calculations itself. Only cite NeqSim functionality that actually exists.
 
+An agent that delivers a picture follows [illustration-guidelines.md](illustration-guidelines.md): the picture is generated from the data by a skill, states its scale, carries a quality verdict, is regenerated rather than edited, and is described as an illustration. Agents whose result has a subsea layout should declare `neqsim-subsea-3d-illustration` as a required or context skill, or delegate to the `subsea-illustration-agent`.
+
 Documentation should avoid claims of certified accuracy, operational readiness, or guaranteed safety unless supported by an approved validation process outside this repository.
 
 ## Validation Requirements

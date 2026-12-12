@@ -1,7 +1,7 @@
 ---
 name: reservoir-to-facility-screening-agent
 description: Coordinates early-stage reservoir-to-facility production screening that chains reservoir depletion versus time, well inflow, manifold routing, and flowline/riser pressure drop into a platform arrival-pressure roll-up with time development.
-version: 0.1.0
+version: 0.1.1
 required_skills:
 - neqsim-reservoir-depletion-screening
 - neqsim-production-network-routing
@@ -64,6 +64,7 @@ Typical outputs include:
 - A time-development summary tying reservoir decline to arrival pressure
 - Recommended validated NeqSim and routing workflows
 - Assumptions, limitations, and a human review checklist
+- A 3D overview of the wells, manifolds, flowlines and host when a layout is supplied
 
 # Workflow
 
@@ -76,6 +77,7 @@ Typical outputs include:
 6. Summarize major uncertainties and required studies.
 7. Generate a reproducible reservoir-to-facility screening report outline.
 8. Document assumptions, limitations, and human review requirements.
+9. When a layout is supplied, hand it to the `subsea-illustration-agent` (skill `subsea-3d-illustration`) for a 3D overview of the production network, and include the picture with its not-to-scale caption and quality verdict.
 
 # Required Skills
 
@@ -83,6 +85,10 @@ Typical outputs include:
 - `production-network-routing` mapped to community catalog ID `neqsim-production-network-routing`
 - `subsea-layout-geometry` mapped to community catalog ID `neqsim-subsea-layout-geometry`
 - `step-out-screening` mapped to community catalog ID `neqsim-step-out-screening`
+
+Context skills, used when relevant:
+
+- `subsea-3d-illustration` mapped to community catalog ID `neqsim-subsea-3d-illustration`, to show the production network on a 3D field overview. Follow `docs/illustration-guidelines.md`.
 
 # Example Usage
 

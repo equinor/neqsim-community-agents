@@ -6,6 +6,11 @@ required_skills:
 - neqsim-asset-value-npv-screening
 - neqsim-energy-emissions-screening
 - neqsim-step-out-screening
+context_skills:
+- neqsim-subsea-3d-illustration
+agent_type: community-agent
+coordinated_agents:
+- subsea-illustration-agent
 supported_domains:
 - concept-selection
 - field-development
@@ -24,4 +29,4 @@ outputs:
 - assumptions-and-limitations
 - neqsim-study-recommendation
 human_review_required: true
-version: 0.1.0
+version: 0.1.1

@@ -1,7 +1,7 @@
 ---
 name: pipe-route-screening-agent
 description: Coordinates early-stage pipe-route screening that builds a route elevation profile and checks arrival pressure drop, line velocity, and hydrate margin against public guidelines.
-version: 0.1.0
+version: 0.1.1
 required_skills:
 - neqsim-pipe-route-profile
 - neqsim-pressure-drop-screening
@@ -46,6 +46,7 @@ Typical outputs include:
 - A hydrate-margin indicator and a warning level
 - Recommended validated NeqSim and standards workflows
 - Assumptions, limitations, and a human review checklist
+- A 3D overview of the route between its end points when plan coordinates are supplied
 
 # Workflow
 
@@ -57,6 +58,7 @@ Typical outputs include:
 6. Summarize major uncertainties and required studies.
 7. Generate a reproducible pipe-route screening report outline.
 8. Document assumptions, limitations, and human review requirements.
+9. When plan coordinates are supplied, hand them to the `subsea-illustration-agent` (skill `subsea-3d-illustration`) for a 3D overview of the route, and include the picture with its not-to-scale caption and quality verdict.
 
 # Required Skills
 
@@ -64,6 +66,10 @@ Typical outputs include:
 - `pressure-drop-screening` mapped to community catalog ID `neqsim-pressure-drop-screening`
 - `line-velocity-check` mapped to community catalog ID `neqsim-line-velocity-check`
 - `hydrate-margin-check` mapped to community catalog ID `neqsim-hydrate-margin-check`
+
+Context skills, used when relevant:
+
+- `subsea-3d-illustration` mapped to community catalog ID `neqsim-subsea-3d-illustration`, to show the route and its end points on a 3D field overview. Follow `docs/illustration-guidelines.md`.
 
 # Example Usage
 

@@ -77,7 +77,7 @@ agents:
       - screening
 
   - name: tie-in-screening-agent
-    version: "0.1.0"
+    version: "0.1.1"
     description: "Provides early-stage screening of tie-in opportunities with fluid, flow assurance, and process checks."
     repo: "equinor/neqsim-community-agents"
     path: "agents/tie-in-screening-agent/AGENT.md"
@@ -86,6 +86,8 @@ agents:
       - neqsim-hydrate-screening
       - neqsim-separator-modelling
       - neqsim-resource-classification-screening
+    context_skills:
+      - neqsim-subsea-3d-illustration
     supported_domains:
       - field-development
       - tie-in-screening
@@ -232,7 +234,7 @@ agents:
       - standards-compliance
 
   - name: subsea-layout-screening-agent
-    version: "0.1.0"
+    version: "0.2.0"
     description: "Coordinates early-stage subsea layout screening that turns a supplied subsea map into a well and tie-back inventory with step-out distances, route profiles, and seabed slope flags."
     repo: "equinor/neqsim-community-agents"
     path: "agents/subsea-layout-screening-agent/AGENT.md"
@@ -241,14 +243,31 @@ agents:
       - neqsim-subsea-layout-geometry
       - neqsim-bathymetry-profile-screening
       - neqsim-pipe-route-profile
+      - neqsim-subsea-3d-illustration
     supported_domains:
       - field-development
       - subsea-layout
       - tie-in-screening
       - flow-assurance
 
-  - name: reservoir-to-facility-screening-agent
+
+  - name: subsea-illustration-agent
     version: "0.1.0"
+    description: "Produces deterministic, labelled 3D illustrations of a subsea development (field overview, true-scale drill-centre views, annotated equipment close-ups, interactive viewer) from a supplied layout or a NeqSim equipment design, with a quality verdict for every picture."
+    repo: "equinor/neqsim-community-agents"
+    path: "agents/subsea-illustration-agent/AGENT.md"
+    required_skills:
+      - neqsim-subsea-3d-illustration
+    context_skills:
+      - neqsim-field-layout-import
+      - neqsim-subsea-layout-geometry
+    supported_domains:
+      - subsea-layout
+      - field-development
+      - visualization
+      - reporting
+  - name: reservoir-to-facility-screening-agent
+    version: "0.1.1"
     description: "Coordinates early-stage reservoir-to-facility production screening that chains reservoir depletion versus time, well inflow, manifold routing, and flowline/riser pressure drop into a platform arrival-pressure roll-up with time development."
     repo: "equinor/neqsim-community-agents"
     path: "agents/reservoir-to-facility-screening-agent/AGENT.md"
@@ -257,6 +276,8 @@ agents:
       - neqsim-production-network-routing
       - neqsim-subsea-layout-geometry
       - neqsim-step-out-screening
+    context_skills:
+      - neqsim-subsea-3d-illustration
     supported_domains:
       - field-development
       - reservoir-engineering
@@ -314,7 +335,7 @@ agents:
       - open-data
 
   - name: pipe-route-screening-agent
-    version: "0.1.0"
+    version: "0.1.1"
     description: "Coordinates early-stage pipe-route screening that builds a route elevation profile and checks arrival pressure drop, line velocity, and hydrate margin against public guidelines."
     repo: "equinor/neqsim-community-agents"
     path: "agents/pipe-route-screening-agent/AGENT.md"
@@ -323,6 +344,8 @@ agents:
       - neqsim-pressure-drop-screening
       - neqsim-line-velocity-check
       - neqsim-hydrate-margin-check
+    context_skills:
+      - neqsim-subsea-3d-illustration
     supported_domains:
       - flow-assurance
       - process-engineering
@@ -561,7 +584,7 @@ agents:
       - well-screening
 
   - name: concept-selection-agent
-    version: "0.1.0"
+    version: "0.1.1"
     description: "Coordinates early-stage concept-selection screening for a field-development opportunity, chaining resource classification, CAPEX/OPEX, asset-value (NPV), energy/emissions, and step-out screening into a comparable concept summary before a validated study."
     repo: "equinor/neqsim-community-agents"
     path: "agents/concept-selection-agent/AGENT.md"
@@ -571,6 +594,8 @@ agents:
       - neqsim-asset-value-npv-screening
       - neqsim-energy-emissions-screening
       - neqsim-step-out-screening
+    context_skills:
+      - neqsim-subsea-3d-illustration
     supported_domains:
       - concept-selection
       - field-development

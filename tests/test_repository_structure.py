@@ -52,6 +52,7 @@ EXPECTED_AGENTS = {
         "neqsim-document-intelligence-extraction",
     ],
     "pvt-agent": ["neqsim-fluid-quality-check"],
+    "subsea-illustration-agent": ["neqsim-subsea-3d-illustration"],
     "hydrate-screening-agent": ["neqsim-hydrate-screening"],
     "tie-in-screening-agent": [
         "neqsim-fluid-quality-check",

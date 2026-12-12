@@ -151,6 +151,7 @@ Each catalog entry maps to a harness `Agent` (name, description, `allowed_skills
 | [Dynamic Process Preparation Agent](agents/dynamic-process-preparation-agent/README.md) | Prepares NeqSim process systems and process models for dynamic calculations | `neqsim-dynamic-process-preparation` |
 | [Dynamic Instrument Controller Agent](agents/dynamic-instrument-controller-agent/README.md) | Adds NeqSim transmitters and PID-style controllers for dynamic simulations | `neqsim-dynamic-instrument-controller-setup` |
 | [Flow Assurance Engineer Agent](agents/flow-assurance-engineer-agent/README.md) | Early-stage screening of operating points against hydrate-margin and wax-margin guidelines | `neqsim-hydrate-margin-check`, `neqsim-wax-margin-check` |
+| [Subsea Illustration Agent](agents/subsea-illustration-agent/README.md) | Deterministic 3D illustrations of a subsea development with design data and a quality verdict per picture | `neqsim-subsea-3d-illustration` |
 
 ## How To Create A New Agent
 
@@ -183,7 +184,7 @@ This repository follows these principles:
 - Reproducible examples and validation checks
 - Clear deprecation of outdated agents
 
-See [docs/governance.md](docs/governance.md) and [docs/safety-guidelines.md](docs/safety-guidelines.md) for details.
+See [docs/governance.md](docs/governance.md) and [docs/safety-guidelines.md](docs/safety-guidelines.md) for details. Agents that deliver pictures follow [docs/illustration-guidelines.md](docs/illustration-guidelines.md).
 
 ## Testing
 

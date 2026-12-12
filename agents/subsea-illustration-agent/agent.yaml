@@ -1,0 +1,31 @@
+name: subsea-illustration-agent
+description: Produces deterministic, labelled 3D illustrations of a subsea development (field overview, true-scale drill-centre views, annotated equipment close-ups, interactive viewer) from a supplied layout or a NeqSim equipment design, with a quality verdict for every picture.
+required_skills:
+- neqsim-subsea-3d-illustration
+context_skills:
+- neqsim-field-layout-import
+- neqsim-subsea-layout-geometry
+agent_type: community-agent
+coordinated_agents:
+- subsea-layout-screening-agent
+supported_domains:
+- subsea-layout
+- field-development
+- visualization
+- reporting
+inputs:
+- equipment_list_with_positions_types_and_sizes
+- connecting_lines_with_service_and_route
+- water_depth_m
+- design_data_per_equipment_with_units_and_source
+- pictures_wanted_and_report_context
+outputs:
+- field_overview_picture_with_scale_statement
+- drill_centre_pictures_at_true_scale
+- annotated_equipment_close_ups_with_design_data
+- interactive_viewer_and_gltf_model
+- scene_specification_and_illustration_manifest
+- quality_verdict_per_picture
+- validation_checklist
+human_review_required: true
+version: 0.1.0

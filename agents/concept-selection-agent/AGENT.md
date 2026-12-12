@@ -1,7 +1,7 @@
 ---
 name: concept-selection-agent
 description: Coordinates early-stage concept-selection screening for a field-development opportunity, chaining resource classification, CAPEX/OPEX, asset-value (NPV), energy/emissions, and step-out screening into a comparable concept summary before a validated study.
-version: 0.1.0
+version: 0.1.1
 required_skills:
 - neqsim-resource-classification-screening
 - neqsim-capex-opex-screening
@@ -44,6 +44,7 @@ NeqSim field-development and economics studies for any quantitative decision.
 - Key sensitivities and decision drivers.
 - Assumptions, limitations, and explicit human-review requirements.
 - A recommendation to run validated NeqSim field-development and economics studies.
+- A 3D overview of each subsea concept when layouts are supplied, so the concepts can be compared visually.
 
 # Workflow
 
@@ -58,6 +59,7 @@ NeqSim field-development and economics studies for any quantitative decision.
 7. Assemble a consistent comparison and produce a screening-level ranking.
 8. Document assumptions, limitations, and human-review requirements.
 9. Recommend validated NeqSim field-development and economics studies.
+10. When concept layouts are supplied, hand them to the `subsea-illustration-agent` (skill `subsea-3d-illustration`) for one comparable 3D overview per concept, with the same view and the not-to-scale caption on each.
 
 # Required Skills
 
@@ -69,6 +71,10 @@ NeqSim field-development and economics studies for any quantitative decision.
 - `resource-classification-screening` mapped to community catalog ID
   `neqsim-resource-classification-screening`.
 - `step-out-screening` mapped to community catalog ID `neqsim-step-out-screening`.
+
+Context skills, used when relevant:
+
+- `subsea-3d-illustration` mapped to community catalog ID `neqsim-subsea-3d-illustration`, to show each subsea concept on a comparable 3D field overview. Follow `docs/illustration-guidelines.md`.
 
 # Example Usage
 

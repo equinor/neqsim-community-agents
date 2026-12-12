@@ -1,7 +1,7 @@
 ---
 name: tie-in-screening-agent
 description: Provides early-stage screening of tie-in opportunities with fluid, flow assurance, and process checks.
-version: 0.1.0
+version: 0.1.1
 required_skills:
 - neqsim-fluid-quality-check
 - neqsim-hydrate-screening
@@ -52,6 +52,7 @@ Typical outputs include:
 - Recommended NeqSim workflows
 - Required follow-up studies
 - Assumptions, limitations, and review checklist
+- A 3D illustration of the tie-in (host, tie-in point, new flowline and umbilical) when a layout is supplied
 
 # Workflow
 
@@ -63,6 +64,7 @@ Typical outputs include:
 6. Summarize major uncertainties and required studies.
 7. Generate a reproducible screening report outline.
 8. Document assumptions, limitations, and human review requirements.
+9. When a layout is supplied, hand it to the `subsea-illustration-agent` (skill `subsea-3d-illustration`) for a field overview that shows the tie-in, and include the picture with its not-to-scale caption and quality verdict.
 
 # Required Skills
 
@@ -70,6 +72,10 @@ Typical outputs include:
 - `hydrate-screening` mapped to community catalog ID `neqsim-hydrate-screening`
 - `separator-modelling` mapped to community catalog ID `neqsim-separator-modelling`
 - `resource-classification-screening` mapped to community catalog ID `neqsim-resource-classification-screening`
+
+Context skills, used when relevant:
+
+- `subsea-3d-illustration` mapped to community catalog ID `neqsim-subsea-3d-illustration`, to show the tie-in on a 3D field overview. Follow `docs/illustration-guidelines.md`.
 
 # Example Usage
 
