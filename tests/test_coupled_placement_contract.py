@@ -12,9 +12,7 @@ def _read_yaml(path: Path) -> dict:
 
 
 def test_placement_coordinator_routes_to_well_and_reservoir_network_agents():
-    placement = _read_yaml(
-        ROOT / "agents/subsea-equipment-placement-agent/agent.yaml"
-    )
+    placement = _read_yaml(ROOT / "agents/subsea-equipment-placement-agent/agent.yaml")
     assert "well-planning-engineer" in placement["coordinated_agents"]
     assert "reservoir-to-facility-screening-agent" in placement["coordinated_agents"]
     assert "neqsim-reservoir-surface-coupling" in placement["context_skills"]
@@ -55,7 +53,7 @@ def test_catalog_versions_skills_and_orchestration_match_agent_packages():
         "subsea-equipment-placement-agent",
         "reservoir-to-facility-screening-agent",
     }
-    for name, entry in entries.items():
+    for entry in entries.values():
         package = _read_yaml(ROOT / entry["path"].replace("AGENT.md", "agent.yaml"))
         assert entry["version"] == package["version"]
         assert entry["required_skills"] == package["required_skills"]
