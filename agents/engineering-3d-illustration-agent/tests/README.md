@@ -21,7 +21,7 @@ The repository tests confirm that this agent has:
 
 The drawing logic is validated by the skill tests in the
 `neqsim-community-skills` repository under
-`skills/visualization/engineering-3d-illustration/tests`. Those tests check the
+`skills/visualization/neqsim-engineering-3d-illustration/tests`. Those tests check the
 drawn solids against closed-form vessel volumes, check that every out-of-scale
 choice reaches the caption, and - where PyVista, CadQuery or OpenSCAD are
 installed - draw and export for real.

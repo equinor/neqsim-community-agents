@@ -13,6 +13,13 @@ the reservoir to the facility and how that develops over time. It chains:
 The result is a time-development picture of how falling reservoir pressure erodes
 the arrival-pressure margin at the host.
 
+When a well/template/route choice changes back-pressure or host-capacity
+constraints, this agent is the production-side handoff from
+`subsea-equipment-placement-agent`: it preserves a stable candidate ID and one
+evidence-basis identity, reproduces the frozen baseline, then uses
+`neqsim-reservoir-surface-coupling` for candidate-specific simulator runs.
+Failed or non-converged runs remain visible but are excluded from comparisons.
+
 This agent performs concept screening only. It does not replace reservoir
 simulation, well/IPR design, multiphase hydraulics, or flow-assurance design.
 A qualified human review is always required (`human_review_required: true`).

@@ -32,13 +32,20 @@ and enterprise agent repositories. It performs three families of checks:
    catalog, an agent that shares its ``name`` with a community agent but does
    not declare ``extends`` is flagged as a probable divergent fork (it should
    either use an ``enterprise-*`` id or declare ``extends``). Orchestration
-   edges are checked too: ids in ``coordinated_agents`` are existence-checked
-   against the catalogs (self-reference is an error), an agent whose
+    edges are checked too: ids in ``coordinated_agents`` and sender ids in typed
+    ``inbound_handoffs`` are existence-checked against the catalogs
+    (self-reference is an error), an agent whose
    ``agent_type`` is a coordinator/orchestrator but that declares no
    ``coordinated_agents`` is flagged, a missing ``agent_type`` is flagged, any
-   known agent named in ``AGENT.md`` prose but not in ``coordinated_agents`` is
-   flagged, and the legacy ``referenced_skills`` field is flagged as deprecated
-   in favour of ``context_skills``.
+    known agent named in ``AGENT.md`` prose but not in ``coordinated_agents``,
+    ``inbound_handoffs``, or ``extends`` is flagged, and the legacy
+    ``referenced_skills`` field is flagged as deprecated in favour of
+    ``context_skills``.
+
+5. Python-runtime consistency. Runtime instruction surfaces must not launch
+    bare Python tools, select/create/activate an interpreter environment, or
+    direct fallback to a different interpreter. The shared Harness policy owns
+    interpreter selection and defaults to the shared NeqSim environment.
 
 Exit codes:
     0 - all checks pass (warnings allowed)
@@ -75,9 +82,33 @@ SKILL_ID_IN_TEXT_RE = re.compile(
 AGENT_ID_IN_TEXT_RE = re.compile(
     r"(?<![a-z0-9-])([a-z0-9]+(?:-[a-z0-9]+)*-agent)(?![a-z0-9-])"
 )
-ORCHESTRATION_TYPES = ("community-coordinator", "enterprise-coordinator", "enterprise-orchestrator")
+ORCHESTRATION_TYPES = (
+    "community-coordinator",
+    "enterprise-coordinator",
+    "enterprise-orchestrator",
+)
 SIBLING_COMMUNITY_ENV = "NEQSIM_COMMUNITY_AGENTS_DIR"
 SIBLING_ENTERPRISE_ENV = "NEQSIM_ENTERPRISE_AGENTS_DIR"
+RUNTIME_INSTRUCTION_GLOBS = ("AGENT.md", "prompts/*.md", "workflows/*.md")
+BARE_PYTHON_LAUNCH_RE = re.compile(
+    r"(?<![A-Za-z0-9_./\\-])(python(?:\.exe)?|py|pip|pytest)\s+"
+    r"(?:-m\s+)?[A-Za-z0-9_.\"'<]"
+)
+PYTHON_ENV_CONFLICT_RE = re.compile(
+    r"(?:select (?:a |another |the )?(?:python )?interpreter|"
+    r"(?:create|activate) (?:a |the )?(?:new |per-agent )?"
+    r"(?:virtual environment|venv)|"
+    r"fall back to (?:the )?(?:system|another|different) (?:python|interpreter))",
+    re.IGNORECASE,
+)
+PYTHON_ENV_SETUP_TOOL_RE = re.compile(
+    r"(?:configure_python_environment|pylanceUpdatePythonEnvironment|"
+    r"Python:\s*Select Interpreter)",
+    re.IGNORECASE,
+)
+NEGATED_RUNTIME_DIRECTIVE_RE = re.compile(
+    r"\b(?:do not|don't|never|must not|without)\b", re.IGNORECASE
+)
 
 
 def repo_root_from_script():
@@ -96,27 +127,75 @@ def load_schema(repo_root):
     return json.loads(schema_path.read_text(encoding="utf-8")), schema_path
 
 
+# Every chat request resends each installed agent's description, so the catalog is a
+# per-call token cost; detail belongs in the AGENT.md body.
+MAX_CATALOG_DESCRIPTION = 500
+
+
+def check_description_length(manifest_dir, manifest):
+    """Return errors for agent.yaml / AGENT.md descriptions over the catalog cap."""
+    sources = [("agent.yaml", manifest.get("description"))]
+    agent_md = manifest_dir / "AGENT.md"
+    if agent_md.exists():
+        match = re.match(
+            r"^---\s*\n(.*?)\n---", agent_md.read_text(encoding="utf-8"), re.DOTALL
+        )
+        if match:
+            try:
+                front = yaml.safe_load(match.group(1)) or {}
+            except yaml.YAMLError:
+                front = {}
+            if isinstance(front, dict):
+                sources.append(("AGENT.md", front.get("description")))
+    errors = []
+    for label, description in sources:
+        if isinstance(description, str) and len(description) > MAX_CATALOG_DESCRIPTION:
+            errors.append(
+                f"{label} description is {len(description)} chars; keep it <= {MAX_CATALOG_DESCRIPTION} (resent on every chat request) "
+                "and move detail into the AGENT.md body"
+            )
+    return errors
+
+
 def minimal_structural_check(manifest, schema):
     """Fallback validation used when jsonschema is not installed."""
     errors = []
     for key in schema.get("required", []):
         if key not in manifest:
-            errors.append("missing required field '{}'".format(key))
+            errors.append(f"missing required field '{key}'")
     props = schema.get("properties", {})
     if isinstance(manifest.get("required_skills"), list):
         for skill in manifest["required_skills"]:
             if not isinstance(skill, str) or not SKILL_ID_RE.match(skill):
-                errors.append("required_skills entry '{}' is not a canonical id".format(skill))
+                errors.append(f"required_skills entry '{skill}' is not a canonical id")
     if "human_review_required" in manifest and not isinstance(
         manifest["human_review_required"], bool
     ):
         errors.append("human_review_required must be a boolean")
     extends = manifest.get("extends")
     if extends is not None:
-        if not isinstance(extends, dict) or "agent" not in extends or "repo" not in extends:
+        if (
+            not isinstance(extends, dict)
+            or "agent" not in extends
+            or "repo" not in extends
+        ):
             errors.append("extends must be an object with 'agent' and 'repo'")
         elif extends.get("repo") not in props["extends"]["properties"]["repo"]["enum"]:
-            errors.append("extends.repo '{}' is not a valid catalog".format(extends.get("repo")))
+            errors.append(
+                "extends.repo '{}' is not a valid catalog".format(extends.get("repo"))
+            )
+    inbound_handoffs = manifest.get("inbound_handoffs")
+    if inbound_handoffs is not None:
+        if not isinstance(inbound_handoffs, list):
+            errors.append("inbound_handoffs must be an array")
+        else:
+            for handoff in inbound_handoffs:
+                if not isinstance(handoff, dict) or not all(
+                    key in handoff for key in ("agent", "schema", "purpose")
+                ):
+                    errors.append(
+                        "inbound_handoffs entries must contain agent, schema, and purpose"
+                    )
     return errors
 
 
@@ -125,7 +204,9 @@ def validate_against_schema(manifest, schema):
         validator = jsonschema.Draft7Validator(schema)
         return [
             "{}: {}".format("/".join(str(p) for p in err.path) or "<root>", err.message)
-            for err in sorted(validator.iter_errors(manifest), key=lambda e: list(e.path))
+            for err in sorted(
+                validator.iter_errors(manifest), key=lambda e: list(e.path)
+            )
         ]
     return minimal_structural_check(manifest, schema)
 
@@ -154,10 +235,17 @@ def discover_base_agents(repo_root, repo_kind):
             continue
         for agent_dir in agents_dir.iterdir():
             manifest_path = agent_dir / "agent.yaml"
-            if agent_dir.is_dir() and manifest_path.exists() and agent_dir.name not in bases:
+            if (
+                agent_dir.is_dir()
+                and manifest_path.exists()
+                and agent_dir.name not in bases
+            ):
                 try:
                     bases[agent_dir.name] = load_yaml(manifest_path)
                 except Exception:  # noqa: BLE001 - tolerate malformed sibling files
+                    print(
+                        f"Failed to load manifest for {agent_dir.name}", file=sys.stderr
+                    )
                     continue
 
     # 2. Vendored snapshot index (makes the check self-contained in standalone CI).
@@ -168,7 +256,9 @@ def discover_base_agents(repo_root, repo_kind):
             for name, manifest in index.get("agents", {}).items():
                 bases.setdefault(name, manifest)
         except Exception:  # noqa: BLE001
-            pass
+            print(
+                f"Failed to load base agents index from {index_path}", file=sys.stderr
+            )
 
     return bases
 
@@ -201,7 +291,7 @@ def discover_known_skills(repo_root):
             index = json.loads(index_path.read_text(encoding="utf-8"))
             skills.update(index.get("skills") or [])
         except Exception:  # noqa: BLE001
-            pass
+            print(f"Failed to load skills index from {index_path}", file=sys.stderr)
 
     workspace = repo_root.parent
     patterns = {
@@ -256,20 +346,19 @@ def check_agent_md_skills(manifest_dir, manifest, bases, known_skills):
     for skill in sorted(mentioned - declared):
         if skill in known_skills:
             warnings.append(
-                "AGENT.md names skill '{}' but it is not in required_skills or "
-                "context_skills (declare it so the linkage is machine-checkable)".format(
-                    skill
-                )
+                f"AGENT.md names skill '{skill}' but it is not in required_skills or "
+                "context_skills (declare it so the linkage is machine-checkable)"
             )
     return warnings
 
 
 def check_agent_md_agents(manifest_dir, manifest, known_agents):
-    """Warn when AGENT.md names a known agent the manifest does not coordinate.
+    """Warn when AGENT.md names a known agent with no declared relationship.
 
-    Delegation to another agent that lives only in AGENT.md prose (or an
-    @mention table) is invisible to the orchestration graph. Only agent ids that
-    exist in a known catalog are flagged, and the agent's own id is ignored.
+    Delegation and inbound provenance that live only in prose are invisible to
+    the orchestration graph. Accept outbound ``coordinated_agents``, typed
+    ``inbound_handoffs``, and the base linked through ``extends`` as distinct
+    machine-readable relationships.
     """
     warnings = []
     if not known_agents:
@@ -283,14 +372,95 @@ def check_agent_md_agents(manifest_dir, manifest, known_agents):
         return warnings
     own = manifest.get("name")
     declared = set(manifest.get("coordinated_agents") or [])
+    declared.update(
+        handoff.get("agent")
+        for handoff in manifest.get("inbound_handoffs") or []
+        if isinstance(handoff, dict) and handoff.get("agent")
+    )
+    extends = manifest.get("extends")
+    if isinstance(extends, dict) and extends.get("agent"):
+        declared.add(extends["agent"])
     mentioned = {m.group(1) for m in AGENT_ID_IN_TEXT_RE.finditer(text)}
     for agent in sorted(mentioned - declared):
         if agent != own and agent in known_agents:
             warnings.append(
-                "AGENT.md names agent '{}' but it is not in coordinated_agents "
-                "(declare it so the orchestration graph is machine-checkable)".format(agent)
+                f"AGENT.md names agent '{agent}' but no coordinated_agents, inbound_handoffs, "
+                "or extends relationship declares it (declare the relationship so the "
+                "orchestration graph is machine-checkable)"
             )
     return warnings
+
+
+def check_python_runtime_instructions(agent_dir):
+    """Return errors for agent instructions that conflict with shared Python runtime policy."""
+    errors = []
+    paths = []
+    for pattern in RUNTIME_INSTRUCTION_GLOBS:
+        paths.extend(agent_dir.glob(pattern))
+    for path in sorted(set(paths)):
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+        for line_number, line in enumerate(lines, start=1):
+            context = " ".join(lines[max(0, line_number - 4) : line_number])
+            if NEGATED_RUNTIME_DIRECTIVE_RE.search(context):
+                continue
+            bare_match = BARE_PYTHON_LAUNCH_RE.search(line)
+            conflict_match = PYTHON_ENV_CONFLICT_RE.search(line)
+            setup_tool_match = PYTHON_ENV_SETUP_TOOL_RE.search(line)
+            if bare_match:
+                errors.append(
+                    f"{path.relative_to(agent_dir).as_posix()}:{line_number} uses bare '{bare_match.group(1)}' launcher; use the parent-selected absolute "
+                    "executable or sys.executable"
+                )
+            elif conflict_match or setup_tool_match:
+                matched_directive = conflict_match or setup_tool_match
+                errors.append(
+                    f"{path.relative_to(agent_dir).as_posix()}:{line_number} conflicts with the shared Python runtime policy: '{matched_directive.group(0)}'"
+                )
+    return errors
+
+
+HARDCODED_LOCAL_PATH_RE = re.compile(
+    r"[A-Za-z]:[\\/]+(?:Users|home|appl)[\\/]+"
+    r"|(?<![A-Za-z0-9:/])/(?:Users|home)/[^\s/<>\"']+",
+    re.IGNORECASE,
+)
+
+
+def check_hardcoded_local_paths(agent_dir):
+    """Return errors for absolute local machine paths baked into shipped agent text.
+
+    Instructions and examples are copied verbatim into every user's install
+    directory by ``neqsim agent install``, so an absolute path such as
+    ``C:\\Users\\<name>\\...`` or ``C:\\appl\\...`` that only exists on the
+    author's machine breaks the agent for everyone else.
+    """
+    errors = []
+    paths = []
+    for pattern in RUNTIME_INSTRUCTION_GLOBS + (
+        "README.md",
+        "examples/**/*.md",
+        "examples/**/*.py",
+        "examples/**/*.ps1",
+        "examples/**/*.sh",
+    ):
+        paths.extend(agent_dir.glob(pattern))
+    for path in sorted(set(paths)):
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+        for line_number, line in enumerate(lines, start=1):
+            match = HARDCODED_LOCAL_PATH_RE.search(line)
+            if match:
+                errors.append(
+                    f"{path.relative_to(agent_dir).as_posix()}:{line_number} hardcodes an author-machine path '{match.group(0)}'; describe the "
+                    "runtime portably (active venv, sys.executable, or an env "
+                    "var) instead of a literal local path"
+                )
+    return errors
 
 
 def discover_community_agent_names(repo_root):
@@ -310,6 +480,14 @@ def discover_community_agent_names(repo_root):
     return names
 
 
+def discover_core_agent_names(repo_root):
+    """Return agent ids defined by the core NeqSim repo (``.github/agents``)."""
+    agents_dir = repo_root.parent / "neqsim" / ".github" / "agents"
+    if not agents_dir.is_dir():
+        return set()
+    return {p.name[: -len(".agent.md")] for p in agents_dir.glob("*.agent.md")}
+
+
 def check_extends(manifest, bases):
     """Return (errors, warnings) for an agent's extends declaration."""
     errors, warnings = [], []
@@ -320,8 +498,8 @@ def check_extends(manifest, bases):
     base = bases.get(base_name)
     if base is None:
         warnings.append(
-            "extends base '{}' could not be resolved (base catalog not checked "
-            "out and no vendored snapshot) - skipping superset check".format(base_name)
+            f"extends base '{base_name}' could not be resolved (base catalog not checked "
+            "out and no vendored snapshot) - skipping superset check"
         )
         return errors, warnings
     base_skills = set(base.get("required_skills") or [])
@@ -329,114 +507,158 @@ def check_extends(manifest, bases):
     missing = sorted(base_skills - own_skills)
     if missing:
         errors.append(
-            "extends '{}' but does not re-declare inherited skills {} "
-            "(an overlay must be a superset of its base)".format(base_name, missing)
+            f"extends '{base_name}' but does not re-declare inherited skills {missing} "
+            "(an overlay must be a superset of its base)"
         )
+    return errors, warnings
+
+
+def check_inbound_handoffs(manifest, known_agents):
+    """Return errors and warnings for receiver-declared inbound handoffs."""
+    errors, warnings = [], []
+    name = manifest.get("name")
+    for handoff in manifest.get("inbound_handoffs") or []:
+        if not isinstance(handoff, dict):
+            continue
+        sender = handoff.get("agent")
+        if sender == name:
+            errors.append("inbound_handoffs lists itself")
+        elif sender and known_agents and sender not in known_agents:
+            warnings.append(
+                f"inbound handoff agent '{sender}' not found in known agent catalogs "
+                "(typo or missing agent?)"
+            )
     return errors, warnings
 
 
 def validate_repo(repo_root):
     schema, schema_path = load_schema(repo_root)
     if schema is None:
-        return ["schema not found at {}".format(schema_path)], []
+        return [f"schema not found at {schema_path}"], []
 
     agents_dir = repo_root / "agents"
     if not agents_dir.is_dir():
-        return ["agents/ directory not found at {}".format(agents_dir)], []
+        return [f"agents/ directory not found at {agents_dir}"], []
 
-    repo_kind = "enterprise" if (repo_root / "enterprise-agents.yaml").exists() else "community"
+    repo_kind = (
+        "enterprise" if (repo_root / "enterprise-agents.yaml").exists() else "community"
+    )
     bases = discover_base_agents(repo_root, repo_kind)
     known_skills = discover_known_skills(repo_root)
     community_names = (
-        discover_community_agent_names(repo_root) if repo_kind == "enterprise" else set()
+        discover_community_agent_names(repo_root)
+        if repo_kind == "enterprise"
+        else set()
     )
     known_agents = set(bases.keys())
     known_agents.update(m.parent.name for m in agents_dir.glob("*/agent.yaml"))
+    known_agents.update(discover_core_agent_names(repo_root))
 
     all_errors, all_warnings = [], []
     manifests = sorted(agents_dir.glob("*/agent.yaml"))
     if not manifests:
-        return ["no agent.yaml files found under {}".format(agents_dir)], []
+        return [f"no agent.yaml files found under {agents_dir}"], []
 
     for manifest_path in manifests:
         name = manifest_path.parent.name
         try:
             manifest = load_yaml(manifest_path)
         except Exception as exc:  # noqa: BLE001
-            all_errors.append("[{}] could not parse agent.yaml: {}".format(name, exc))
+            all_errors.append(f"[{name}] could not parse agent.yaml: {exc}")
             continue
         if not isinstance(manifest, dict):
-            all_errors.append("[{}] agent.yaml is not a mapping".format(name))
+            all_errors.append(f"[{name}] agent.yaml is not a mapping")
             continue
 
         for err in validate_against_schema(manifest, schema):
-            all_errors.append("[{}] schema: {}".format(name, err))
+            all_errors.append(f"[{name}] schema: {err}")
 
         if manifest.get("name") != name:
             all_errors.append(
-                "[{}] name field '{}' does not match folder".format(name, manifest.get("name"))
+                "[{}] name field '{}' does not match folder".format(
+                    name, manifest.get("name")
+                )
             )
 
         if known_skills:
             for skill in manifest.get("required_skills") or []:
                 if skill not in known_skills:
                     all_warnings.append(
-                        "[{}] required skill '{}' not found in known skill "
-                        "catalogs (typo or missing skill?)".format(name, skill)
+                        f"[{name}] required skill '{skill}' not found in known skill "
+                        "catalogs (typo or missing skill?)"
                     )
             for skill in manifest.get("context_skills") or []:
                 if skill not in known_skills:
                     all_warnings.append(
-                        "[{}] context skill '{}' not found in known skill "
-                        "catalogs (typo or missing skill?)".format(name, skill)
+                        f"[{name}] context skill '{skill}' not found in known skill "
+                        "catalogs (typo or missing skill?)"
                     )
 
-        for warn in check_agent_md_skills(manifest_path.parent, manifest, bases, known_skills):
-            all_warnings.append("[{}] {}".format(name, warn))
+        for warn in check_agent_md_skills(
+            manifest_path.parent, manifest, bases, known_skills
+        ):
+            all_warnings.append(f"[{name}] {warn}")
 
-        if repo_kind == "enterprise" and name in community_names and not manifest.get("extends"):
+        if (
+            repo_kind == "enterprise"
+            and name in community_names
+            and not manifest.get("extends")
+        ):
             all_warnings.append(
-                "[{}] shares its name with a community agent but does not declare "
+                f"[{name}] shares its name with a community agent but does not declare "
                 "`extends`; use an enterprise-* id or declare extends so the overlay "
-                "linkage is explicit".format(name)
+                "linkage is explicit"
             )
 
         coordinated = manifest.get("coordinated_agents") or []
         for other in coordinated:
             if other == name:
-                all_errors.append("[{}] coordinated_agents lists itself".format(name))
+                all_errors.append(f"[{name}] coordinated_agents lists itself")
             elif known_agents and other not in known_agents:
                 all_warnings.append(
-                    "[{}] coordinated agent '{}' not found in known agent catalogs "
-                    "(typo or missing agent?)".format(name, other)
+                    f"[{name}] coordinated agent '{other}' not found in known agent catalogs "
+                    "(typo or missing agent?)"
                 )
+
+        inbound_errors, inbound_warnings = check_inbound_handoffs(
+            manifest, known_agents
+        )
+        all_errors.extend(f"[{name}] {error}" for error in inbound_errors)
+        all_warnings.extend(f"[{name}] {warning}" for warning in inbound_warnings)
 
         agent_type = manifest.get("agent_type")
         if agent_type in ORCHESTRATION_TYPES and not coordinated:
             all_warnings.append(
-                "[{}] agent_type '{}' implies delegation but coordinated_agents is "
-                "empty (declare the delegated agents, or use a leaf agent_type)".format(
-                    name, agent_type
-                )
+                f"[{name}] agent_type '{agent_type}' implies delegation but coordinated_agents is "
+                "empty (declare the delegated agents, or use a leaf agent_type)"
             )
         if agent_type is None:
             all_warnings.append(
-                "[{}] no agent_type declared (add one so the orchestration role is "
-                "explicit; leaf agents use community-agent/enterprise-agent)".format(name)
+                f"[{name}] no agent_type declared (add one so the orchestration role is "
+                "explicit; leaf agents use community-agent/enterprise-agent)"
             )
 
         if manifest.get("referenced_skills") is not None:
             all_warnings.append(
-                "[{}] 'referenced_skills' is deprecated; move these ids into "
-                "'context_skills'".format(name)
+                f"[{name}] 'referenced_skills' is deprecated; move these ids into "
+                "'context_skills'"
             )
 
         for warn in check_agent_md_agents(manifest_path.parent, manifest, known_agents):
-            all_warnings.append("[{}] {}".format(name, warn))
+            all_warnings.append(f"[{name}] {warn}")
+
+        for err in check_python_runtime_instructions(manifest_path.parent):
+            all_errors.append(f"[{name}] {err}")
+
+        for err in check_hardcoded_local_paths(manifest_path.parent):
+            all_errors.append(f"[{name}] {err}")
+
+        for err in check_description_length(manifest_path.parent, manifest):
+            all_errors.append(f"[{name}] {err}")
 
         ext_errors, ext_warnings = check_extends(manifest, bases)
-        all_errors.extend("[{}] {}".format(name, e) for e in ext_errors)
-        all_warnings.extend("[{}] {}".format(name, w) for w in ext_warnings)
+        all_errors.extend(f"[{name}] {e}" for e in ext_errors)
+        all_warnings.extend(f"[{name}] {w}" for w in ext_warnings)
 
     return all_errors, all_warnings
 
@@ -459,19 +681,20 @@ def main(argv=None):
     errors, warnings = validate_repo(args.repo_root.resolve())
 
     for warning in warnings:
-        print("WARNING: {}".format(warning))
+        print(f"WARNING: {warning}")
     for error in errors:
-        print("ERROR: {}".format(error))
+        print(f"ERROR: {error}")
 
     if jsonschema is None:
         print("NOTE: jsonschema not installed - used minimal structural checks only.")
 
     failed = bool(errors) or (args.strict and bool(warnings))
     if failed:
-        print("\nAgent manifest validation FAILED ({} errors, {} warnings).".format(
-            len(errors), len(warnings)))
+        print(
+            f"\nAgent manifest validation FAILED ({len(errors)} errors, {len(warnings)} warnings)."
+        )
         return 1
-    print("\nAgent manifest validation passed ({} warnings).".format(len(warnings)))
+    print(f"\nAgent manifest validation passed ({len(warnings)} warnings).")
     return 0
 
 

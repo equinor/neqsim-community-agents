@@ -44,6 +44,28 @@ Machine-readable agent metadata uses canonical community skill IDs such as
 `agent.yaml` files should use the canonical ID so runtimes do not need implicit
 alias rules.
 
+Recent community-skill integration uses optional context skills, so existing
+screening workflows keep their required prerequisites:
+
+| Capability | Agent entry points |
+| --- | --- |
+| Open fishing, environmental, wind, grid and crossing constraints | [Seabed protection](agents/seabed-protection-agent/AGENT.md), [equipment placement](agents/subsea-equipment-placement-agent/AGENT.md), [SURF layout](agents/surf-layout-design-agent/AGENT.md), [export tie-in](agents/export-tie-in-concept-agent/AGENT.md) |
+| Original mineral-buffer H2S versus waterflood souring | [Reservoir souring](agents/reservoir-souring-agent/AGENT.md) |
+| H2S expected in the gas of a prospect or discovery before production, with range and sour-service screen | [Reservoir H2S](agents/reservoir-h2s-agent/AGENT.md) |
+| Mercury expected in the gas of a prospect or discovery, with range and mineral limits | [Reservoir mercury](agents/reservoir-mercury-agent/AGENT.md) |
+| Forward-only separator tests and shared stage P/T fitting | [PVT](agents/pvt-agent/AGENT.md) |
+| Mixture-only incompatibility of two commingled fluids (asphaltene by dilution and blend onset pressure from a measured host onset, gas breakout, blend hydrate) | [Fluid commingling](agents/fluid-commingling-agent/AGENT.md), [tie-in screening](agents/tie-in-screening-agent/AGENT.md) |
+| Internal CO2 corrosion along a flowline, corrosion allowance, carbon steel or CRA, top-of-line, glycol and sour regime | [Piping integrity](agents/piping-integrity-agent/AGENT.md) |
+| CO2 (CCS) chain: single-phase and water margins, impurities, dry ice on blowdown, bottom-hole vs fracture pressure | [CCS transport](agents/ccs-transport-agent/AGENT.md) |
+| MEG injection rate, regeneration duty, salt build-up and reclaimer slipstream | [Hydrate screening](agents/hydrate-screening-agent/AGENT.md), [tie-in screening](agents/tie-in-screening-agent/AGENT.md) |
+| Where a host limit binds and the maximum tie-in rate, from tens of NeqSim runs | [Surrogate study](agents/surrogate-study-agent/AGENT.md), [tie-in screening](agents/tie-in-screening-agent/AGENT.md) |
+| Raw well-test calibration, held-out acceptance and consistent volume bases | [VFP lift curves](agents/vfp-lift-curve-agent/AGENT.md), [production optimization](agents/production-optimization-agent/AGENT.md) |
+
+The [reservoir simulator workflow](agents/reservoir-simulator-agent/AGENT.md)
+also carries the updated downstream case-acceptance gates for facility limits,
+shut wells, scenario robustness and simulator-verified surrogate proposals.
+See the generated [agent-to-skill map](docs/AGENT_SKILL_MAP.md) for all mappings.
+
 Current skill mappings used by the example agents:
 
 | Legacy shorthand | Community skill catalog ID |
@@ -95,8 +117,8 @@ A *harness* is any driver — a test, a script, a CLI, or the main NeqSim repo's
 1. Install the skill packages the agent declares. For the Flow Assurance Engineer Agent (`hydrate-margin-check`, `wax-margin-check`):
 
    ```bash
-   python -m pip install -e ../neqsim-community-skills/skills/flow-assurance/hydrate-margin-check
-   python -m pip install -e ../neqsim-community-skills/skills/flow-assurance/wax-margin-check
+   python -m pip install -e ../neqsim-community-skills/skills/flow-assurance/neqsim-hydrate-margin-check
+   python -m pip install -e ../neqsim-community-skills/skills/flow-assurance/neqsim-wax-margin-check
    ```
 
 2. Drive the agent's skills from one harness:
@@ -140,18 +162,27 @@ Each catalog entry maps to a harness `Agent` (name, description, `allowed_skills
 
 ## Initial Example Agents
 
+> 📖 **Looking for the full picture?** [docs/agent-catalog.md](docs/agent-catalog.md) describes **all 79 agents** grouped by discipline and the multi-agent workflows that chain them together — read it as documentation, no need to open individual agent files.
+
 | Agent | Purpose | Required skills |
 | --- | --- | --- |
 | [PVT Agent](agents/pvt-agent/README.md) | Fluid characterization, composition checks, phase behavior evaluation, and thermodynamic analysis | `neqsim-fluid-quality-check` |
-| [Hydrate Screening Agent](agents/hydrate-screening-agent/README.md) | Preliminary hydrate risk assessment | `neqsim-hydrate-screening` |
-| [Tie-In Screening Agent](agents/tie-in-screening-agent/README.md) | Early-stage screening of tie-in opportunities, with public NCS host context (Sodir) and export availability (Gassco UMM) | `neqsim-fluid-quality-check`, `neqsim-hydrate-screening`, `neqsim-separator-modelling`, `neqsim-resource-classification-screening` (context: `neqsim-norwegian-continental-shelf-data`) |
+| [Hydrate Screening Agent](agents/hydrate-screening-agent/README.md) | Preliminary hydrate risk assessment and MEG loop sizing | `neqsim-hydrate-screening`, `neqsim-meg-loop` |
+| [Tie-In Screening Agent](agents/tie-in-screening-agent/README.md) | Early-stage screening of tie-in opportunities | `neqsim-fluid-quality-check`, `neqsim-hydrate-screening`, `neqsim-separator-modelling` |
+| [Fluid Commingling Agent](agents/fluid-commingling-agent/README.md) | NeqSim blend sweep of two commingled fluids: worst blend ratio for asphaltene, gas breakout, hydrate and sour gas | `neqsim-fluid-commingling-compatibility`, `neqsim-produced-water-scale-screening`, `neqsim-fluid-quality-check` |
+| [CCS Transport Agent](agents/ccs-transport-agent/README.md) | CO2 pipeline-to-injector chain: margins, impurities, dry ice, bottom-hole vs fracture; names the binding link | `neqsim-ccs-transport-chain` |
+| [Surrogate Study Agent](agents/surrogate-study-agent/README.md) | Active-learning surrogate of a NeqSim flowsheet: limit boundary, maximum tie-in rate, Monte Carlo with tens of NeqSim runs | `neqsim-active-learning-surrogate`, `neqsim-uncertainty-quantification` |
 | [Process Screening Agent](agents/process-screening-agent/README.md) | High-level process engineering screening studies | `neqsim-separator-modelling` |
 | [Process Safety Agent](agents/process-safety-agent/README.md) | Early-stage fire-case relief load and depressurization screening | `neqsim-relief-load-screening`, `neqsim-depressurization-screening` |
+| [Flare-Helideck Dispersion Agent](agents/flare-helideck-dispersion-agent/README.md) | Draft coordinator: unignited flare gas to a helideck and flight paths, conditional exceedance, review, figures and CFD hand-off | `neqsim-flare-helideck-dispersion`, `neqsim-weather-data`, `neqsim-psv-orifice-screening` |
+| [Process Safety Study Agent](agents/process-safety-study-agent/README.md) | Vendor-neutral coordinator for a full process safety study: evidence gates, HAZID/HAZOP preparation, relief and flare, OLGA and CFD verification, SIL, QRA | `neqsim-process-safety-study` |
+| [Engineering 3D Illustration Agent](agents/engineering-3d-illustration-agent/README.md) | 3D figures of vessels, pipelines, layouts and process areas with their calculated results, using PyVista, CadQuery, OpenSCAD and Blender; figures of solved OpenFOAM cases | `neqsim-engineering-3d-illustration` |
 | [Process Engineer Agent](agents/process-engineer-agent/README.md) | Early-stage screening of unit operations against line-velocity and compressor operating-window guidelines | `neqsim-line-velocity-check`, `neqsim-compressor-operating-window-check` |
+| [Noise Assessment Agent](agents/noise-assessment-agent/README.md) | Standards-based gas-valve noise assessment from current measurements or process data, with detailed IEC prediction and separate AIV routing | `neqsim-noise-screening`, `neqsim-acoustic-induced-vibration-screening` |
 | [Dynamic Process Preparation Agent](agents/dynamic-process-preparation-agent/README.md) | Prepares NeqSim process systems and process models for dynamic calculations | `neqsim-dynamic-process-preparation` |
 | [Dynamic Instrument Controller Agent](agents/dynamic-instrument-controller-agent/README.md) | Adds NeqSim transmitters and PID-style controllers for dynamic simulations | `neqsim-dynamic-instrument-controller-setup` |
 | [Flow Assurance Engineer Agent](agents/flow-assurance-engineer-agent/README.md) | Early-stage screening of operating points against hydrate-margin and wax-margin guidelines | `neqsim-hydrate-margin-check`, `neqsim-wax-margin-check` |
-| [Engineering 3D Illustration Agent](agents/engineering-3d-illustration-agent/README.md) | 3D figures of vessels, pipelines, layouts and process areas with their calculated results, using PyVista, CadQuery, OpenSCAD and Blender; figures of solved OpenFOAM cases | `neqsim-engineering-3d-illustration` |
+| [Flow Assurance Study Agent](agents/flow-assurance-study-agent/README.md) | Coordinates a source-traceable flow-assurance study across existing NeqSim and OLGA specialists | None; pure coordinator with optional validation context skills |
 
 ## How To Create A New Agent
 
@@ -165,7 +196,7 @@ Each catalog entry maps to a harness `Agent` (name, description, `allowed_skills
 
 ## How To Contribute
 
-Not sure which repository a contribution belongs in? See the shared [Contribution Router](https://github.com/equinor/idea-sharing-AI-agents/blob/main/CONTRIBUTION-ROUTER.md).
+Not sure which repository a contribution belongs in? See the NeqSim [Enterprise Agent and Skill Repositories guide](https://github.com/equinor/neqsim/blob/master/docs/integration/enterprise_agent_skill_repos.md).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution requirements, required files, documentation expectations, testing expectations, review checklist, and open-source requirements.
 
@@ -188,13 +219,15 @@ See [docs/governance.md](docs/governance.md) and [docs/safety-guidelines.md](doc
 
 ## Testing
 
-Run the repository structure and metadata tests with:
+For development, use Python 3.11 or newer and uv to run the repository tests:
 
-```powershell
-python -m unittest discover -s tests
+```bash
+uv sync --locked
+uv run pytest tests/
 ```
 
-The initial tests use only the Python standard library. They validate that each agent has the required files, documentation sections, metadata fields, prompt examples, and examples.
+The tests validate agent files, metadata, documentation and examples. Agent
+users do not need uv.
 
 ## License
 

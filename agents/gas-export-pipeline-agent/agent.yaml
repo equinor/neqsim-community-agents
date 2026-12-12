@@ -1,11 +1,10 @@
 name: gas-export-pipeline-agent
+agent_type: community-agent
 description: Performs preliminary gas-export pipeline screening by chaining line velocity, pressure drop, and export compression power checks.
 required_skills:
 - neqsim-line-velocity-check
 - neqsim-pressure-drop-screening
 - neqsim-compressor-power-screening
-context_skills:
-- neqsim-norwegian-continental-shelf-data
 supported_domains:
 - process
 - flow-assurance
@@ -27,11 +26,12 @@ outputs:
 - line_velocity_screening
 - pressure_drop_screening
 - export_compression_power_estimate
-- gas_export_availability_window
 - missing_information
 - recommended_follow_up_analysis
 - assumptions_and_limitations
 - validation_checklist
-agent_type: community-agent
+- gas_export_availability_window
 human_review_required: true
 version: 0.2.0
+context_skills:
+- neqsim-norwegian-continental-shelf-data

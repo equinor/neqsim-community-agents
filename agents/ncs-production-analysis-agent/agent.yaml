@@ -1,7 +1,9 @@
 name: ncs-production-analysis-agent
-description: Coordinates public Norwegian Continental Shelf (NCS) production analysis by combining a source-attributed NCS reference-facts database, live Sodir DataService host-field context (monthly rates, GOR/water-cut trends, ullage proxy, nearby discoveries), and Gassco UMM export-availability events with reservoir-depletion, asset-value, and energy-emissions screening to frame production, tie-in host, export-availability, resource-accounting, and field-inventory studies before a validated NeqSim reservoir/process/economics workflow.
+description: Screens Norwegian Continental Shelf production, resources, host trends, nearby discoveries and export availability using attributed Sodir data and user-supplied Gassco notices. Coordinates depletion, value and emissions screening before detailed modelling.
 required_skills:
 - neqsim-norwegian-continental-shelf-data
+- neqsim-sodir-open-data
+- neqsim-near-field-discoveries
 - neqsim-reservoir-depletion-screening
 - neqsim-asset-value-npv-screening
 - neqsim-energy-emissions-screening
@@ -16,36 +18,42 @@ supported_domains:
 inputs:
 - ncs_facts_or_inventory_question
 - field_inventory_filters
+- target_position_and_radius_for_near_field_inventory
 - official_yearly_production_csv_export
-- host_field_name_and_search_radius
-- saved_gassco_umm_export
-- export_asset_and_time_window
 - reservoir_fluid_type_and_recoverable_volume
 - initial_and_abandonment_pressure
 - offtake_rate_and_field_life_years
 - price_discount_rate_and_energy_use_assumptions
 - analysis_objective
+- host_field_name_and_search_radius
+- saved_gassco_umm_export
+- export_asset_and_time_window
 outputs:
 - source_attributed_national_kpis
 - resource_accounting_split_and_rp_horizon
 - field_inventory_counts_and_aggregations
+- near_field_discovery_inventory_stage_summary_and_map
 - per_field_reserves_ranked_and_by_area
 - annual_production_trend_and_product_share
-- host_monthly_rates_gor_and_water_cut_trend
-- host_historic_peak_ullage_proxy
-- nearby_tie_in_discovery_candidates
-- gas_export_availability_window
 - screening_reservoir_depletion_profile
 - asset_value_and_emissions_screening
 - recommended_neqsim_workflows
 - required_follow_up_studies
 - validation_checklist
+- host_monthly_rates_gor_and_water_cut_trend
+- host_historic_peak_ullage_proxy
+- nearby_tie_in_discovery_candidates
+- gas_export_availability_window
 agent_type: community-coordinator
 coordinated_agents:
 - reservoir-to-facility-screening-agent
 - concept-selection-agent
 - asset-economics-agent
+- ncs-value-chain-agent
 - tie-in-screening-agent
 - gas-export-pipeline-agent
+context_skills:
+- neqsim-ncs-infrastructure-network
+- neqsim-ncs-value-chain-optimization
 human_review_required: true
 version: 0.2.0

@@ -1,10 +1,20 @@
 name: reservoir-to-facility-screening-agent
-description: Coordinates early-stage reservoir-to-facility production screening that chains reservoir depletion versus time, well inflow, manifold routing, and flowline/riser pressure drop into a platform arrival-pressure roll-up with time development.
+agent_type: community-coordinator
+description: Screens reservoir-to-facility profiles and evaluates stable well/template/route candidates with placement-dependent NeqSim network constraints and candidate-specific reservoir-surface coupling on one evidence-bound basis.
 required_skills:
 - neqsim-reservoir-depletion-screening
 - neqsim-production-network-routing
 - neqsim-subsea-layout-geometry
 - neqsim-step-out-screening
+- neqsim-reservoir-facility-value-chain
+- neqsim-ageing-life-extension-screening
+context_skills:
+- neqsim-reservoir-surface-coupling
+coordinated_agents:
+- subsea-layout-screening-agent
+- subsea-equipment-placement-agent
+- well-planning-engineer
+- tie-in-screening-agent
 supported_domains:
 - field-development
 - reservoir-engineering
@@ -18,6 +28,7 @@ inputs:
 - water_cut_and_gor_trends
 - well_list_with_productivity_index_and_tubing_head_pressure
 - manifold_and_flowline_riser_layout
+- optional_placement_candidate_bundle_with_evidence_basis_and_geometry
 - host_name_and_required_arrival_pressure
 - target_facility_inlet_or_separator_pressure
 - screening_objective
@@ -28,8 +39,9 @@ outputs:
 - platform_arrival_pressure_rollup_and_margin
 - pressure_regulated_per_well_rates_from_inlet_pressure
 - time_development_summary
+- candidate_specific_coupling_run_ids_and_qc
 - recommended_neqsim_workflows
 - required_follow_up_studies
 - validation_checklist
 human_review_required: true
-version: 0.1.0
+version: 0.2.1

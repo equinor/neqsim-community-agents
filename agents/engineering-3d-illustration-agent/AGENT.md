@@ -1,9 +1,29 @@
 ---
 name: engineering-3d-illustration-agent
-description: "Turns the designs and calculated results of a NeqSim study into 3D figures with open tools. Builds one scene from stated inputs - a vessel cutaway with liquid levels, internals and nozzles, a pipeline coloured by a calculated field, an equipment layout coloured by utilisation, or a process area with equipment, valves and routed piping carrying a stream value - draws a NeqSim process model or a DEXPI P&ID directly through the NeqSim main repository's process graph and DEXPI reader, marks new and modified items for a tie-in, reads geometry and results from a NeqSim separator, pipeline or mechanical design data, uses layout-study positions where they exist, chooses the backend for the purpose (PyVista for report figures, CadQuery for STEP and STL, OpenSCAD for an editable model, Blender for a presentation render), draws the fields of a solved OpenFOAM case, and hands every figure over with a caption that states the source of the numbers and every out-of-scale choice."
+description: Creates traceable 3D illustrations from NeqSim results, process models, DEXPI, plant layouts and solved OpenFOAM fields. Selects a rendering or CAD backend, marks tie-in scope and records assumed geometry, units, sources and scale changes.
 version: 0.1.0
+agent_type: community-agent
 required_skills:
 - neqsim-engineering-3d-illustration
+context_skills:
+- neqsim-cfd-coupling
+- neqsim-fem-coupling
+- neqsim-separator-modelling
+- neqsim-pipe-route-profile
+- neqsim-subsea-layout-geometry
+- neqsim-pid-process-operations
+- neqsim-dexpi-conformance-validation
+- neqsim-plant-layout-study
+- neqsim-plant-layout-geometry
+- neqsim-capacity-and-utilization-analysis
+- neqsim-engineering-design-package
+coordinated_agents:
+- cfd-coupling-agent
+- fem-coupling-agent
+- process-engineer-agent
+- flow-assurance-engineer-agent
+- tie-in-screening-agent
+- debottlenecking-agent
 ---
 
 # Purpose

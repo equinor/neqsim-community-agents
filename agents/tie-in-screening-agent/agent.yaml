@@ -1,12 +1,24 @@
 name: tie-in-screening-agent
+agent_type: community-agent
 description: Provides early-stage screening of tie-in opportunities with fluid, flow assurance, and process checks.
 required_skills:
 - neqsim-fluid-quality-check
 - neqsim-hydrate-screening
 - neqsim-separator-modelling
 - neqsim-resource-classification-screening
+- neqsim-ageing-life-extension-screening
 context_skills:
+- neqsim-co2-corrosion-profile
+- neqsim-meg-loop
+- neqsim-tie-in-pid-sketch
 - neqsim-norwegian-continental-shelf-data
+coordinated_agents:
+- subsea-infrastructure-capacity-agent
+- piping-integrity-agent
+- fluid-commingling-agent
+- surrogate-study-agent
+- hydrate-screening-agent
+- export-tie-in-concept-agent
 supported_domains:
 - field-development
 - tie-in-screening
@@ -20,22 +32,21 @@ inputs:
 - pressure_temperature_conditions
 - water_and_contaminant_assumptions
 - host_constraints
-- ncs_host_field_name_and_search_radius
-- saved_gassco_umm_export
 - project_maturity_stage
 - screening_objective
+- ncs_host_field_name_and_search_radius
+- saved_gassco_umm_export
 outputs:
 - tie_in_screening_summary
 - data_quality_assessment
 - flow_assurance_risk_list
 - process_screening_findings
-- ncs_host_production_context
-- nearby_tie_in_discovery_candidates
-- gas_export_availability_context
 - resource_classification_indicator
 - recommended_neqsim_workflows
 - required_follow_up_studies
 - validation_checklist
-agent_type: community-agent
+- ncs_host_production_context
+- nearby_tie_in_discovery_candidates
+- gas_export_availability_context
 human_review_required: true
 version: 0.2.0

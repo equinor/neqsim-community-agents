@@ -59,6 +59,8 @@ Typical outputs include:
 
 # Workflow
 
+Check the installed NCS skill for the named Sodir and UMM helpers before use. If unavailable, use supplied, dated exports with explicit units and provenance. Mark missing rates or availability unknown and do not infer spare capacity.
+
 1. Confirm the export flow rate, line geometry, and inlet and export pressures.
 2. Use `line-velocity-check` to screen the line velocity against erosional and recommended limits.
 3. Use `pressure-drop-screening` to estimate the single-phase pressure drop and compare it to a recommended gradient guideline.

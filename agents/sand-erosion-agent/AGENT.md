@@ -95,7 +95,8 @@ Use public synthetic data to screen a sand-producing flowline. Estimate the eros
 
 The screening produced by this agent maps to validated, rigorous NeqSim Java functionality that a qualified engineer should use for design-grade work:
 
-- `neqsim.pvtsimulation.flowassurance.ErosionPredictionCalculator` — validated API RP 14E / DNV RP O501 erosion calculation.
+- `neqsim.process.sandmanagement.DnvO501ErosionModel` — DNV RP O501 component erosion models (bend, blinded tee, weld, reducer, probe, flexible pipe, choke gallery) and tolerable sand rate; use the core `neqsim-sand-management` skill and `@sand-management` agent for design-grade work.
+- `neqsim.pvtsimulation.flowassurance.ErosionPredictionCalculator` — simplified API RP 14E velocity check and sand-erosion screening correlation.
 - `neqsim.process.equipment.pipeline.PipeBeggsAndBrills` — multiphase pipe flow for the velocity and density inputs.
 
 In Python these classes are reachable through the `neqsim` package (for example `from neqsim import jneqsim`).
