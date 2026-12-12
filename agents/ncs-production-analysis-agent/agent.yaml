@@ -1,5 +1,5 @@
 name: ncs-production-analysis-agent
-description: Coordinates public Norwegian Continental Shelf (NCS) production analysis by combining a source-attributed NCS reference-facts database with reservoir-depletion, asset-value, and energy-emissions screening to frame production, resource-accounting, and field-inventory studies before a validated NeqSim reservoir/economics workflow.
+description: Screens Norwegian Continental Shelf production, resources, host trends, nearby discoveries and export availability using attributed Sodir data and user-supplied Gassco notices. Coordinates depletion, value and emissions screening before detailed modelling.
 required_skills:
 - neqsim-norwegian-continental-shelf-data
 - neqsim-sodir-open-data
@@ -13,6 +13,8 @@ supported_domains:
 - production-analysis
 - open-data
 - economics
+- tie-in-screening
+- gas-export
 inputs:
 - ncs_facts_or_inventory_question
 - field_inventory_filters
@@ -23,6 +25,9 @@ inputs:
 - offtake_rate_and_field_life_years
 - price_discount_rate_and_energy_use_assumptions
 - analysis_objective
+- host_field_name_and_search_radius
+- saved_gassco_umm_export
+- export_asset_and_time_window
 outputs:
 - source_attributed_national_kpis
 - resource_accounting_split_and_rp_horizon
@@ -35,14 +40,20 @@ outputs:
 - recommended_neqsim_workflows
 - required_follow_up_studies
 - validation_checklist
+- host_monthly_rates_gor_and_water_cut_trend
+- host_historic_peak_ullage_proxy
+- nearby_tie_in_discovery_candidates
+- gas_export_availability_window
 agent_type: community-coordinator
 coordinated_agents:
 - reservoir-to-facility-screening-agent
 - concept-selection-agent
 - asset-economics-agent
 - ncs-value-chain-agent
+- tie-in-screening-agent
+- gas-export-pipeline-agent
 context_skills:
 - neqsim-ncs-infrastructure-network
 - neqsim-ncs-value-chain-optimization
 human_review_required: true
-version: 0.1.0
+version: 0.2.0

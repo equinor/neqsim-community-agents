@@ -1,15 +1,17 @@
 name: fem-coupling-agent
-description: "Runs finite-element models of the solid - layered heat conduction, transient cooldown, porous diffusion and thermal stress - from a traceable design basis (P&ID, tag register, datasheets, insulation spec, inspection report) and a NeqSim flash, with closed-form checks, Gmsh plus scikit-fem/FEniCSx cases in 2-D or 3-D, PyVista renders and mesh/energy/boundary gates, returning U-value, hot-spot factor, no-touch time and wall stress. Also qualifies existing FEM reports."
+description: Runs finite-element models of the solid - layered heat conduction, transient cooldown, porous diffusion and thermal stress - from a traceable design basis (P&ID, tag register, datasheets, insulation spec, inspection report) and a NeqSim flash, with closed-form checks, Gmsh plus scikit-fem/FEniCSx cases in 2-D or 3-D, PyVista renders and mesh/energy/boundary gates, returning U-value, hot-spot factor, no-touch time and wall stress. Also qualifies existing FEM reports.
 agent_type: community-agent
 required_skills:
 - neqsim-fem-coupling
 context_skills:
 - neqsim-cfd-coupling
+- neqsim-engineering-3d-illustration
 coordinated_agents:
 - cfd-coupling-agent
 - subsea-cooldown-agent
 - flow-assurance-engineer-agent
 - piping-mechanical-agent
+- engineering-3d-illustration-agent
 supported_domains:
 - finite-element-analysis
 - heat-transfer
@@ -42,4 +44,4 @@ outputs:
 - thermal_and_pressure_stress_verdict
 - assumptions_and_traceability
 human_review_required: true
-version: 0.2.0
+version: 0.2.1

@@ -1,12 +1,16 @@
 ---
 name: cfd-coupling-agent
-description: "Runs single-phase and multiphase CFD from governed engineering inputs, qualifies existing CFD, and assesses aeroacoustic readiness. Tonal-noise cases fail closed unless source topology, internal geometry, synchronized spectra, event conditions, acoustic terminations, and required structural boundaries exist; steady RANS is never used as tonal-source diagnosis."
+description: Runs single-phase and multiphase CFD from governed engineering inputs, qualifies existing CFD, and assesses aeroacoustic readiness. Tonal-noise cases fail closed unless source topology, internal geometry, synchronized spectra, event conditions, acoustic terminations, and required structural boundaries exist; steady RANS is never used as tonal-source diagnosis.
+version: 0.5.1
+agent_type: community-agent
+required_skills:
+- neqsim-cfd-coupling
+context_skills:
+- neqsim-engineering-3d-illustration
 coordinated_agents:
 - flow-assurance-engineer-agent
 - fem-coupling-agent
-version: 0.5.0
-required_skills:
-- neqsim-cfd-coupling
+- engineering-3d-illustration-agent
 ---
 
 # Purpose
@@ -200,6 +204,10 @@ model) and an optional dispersion variant. Fail closed first.
   the mass-transfer and shear enhancement factors; vibration screening pairs with
   unsteady CFD; `fem-coupling-agent` consumes the film coefficient and the
   near-wall heat-flux distribution and resolves what happens inside the wall.
+  `engineering-3d-illustration-agent` draws the solved case once it has passed the
+  quality gate - surface, cut-plane, clipped and streamline figures of the chosen
+  field, read from the `foamToVTK` export - and can supply a vessel's wetted
+  volume as STL when a geometry is needed for meshing.
 
 # Limitations
 

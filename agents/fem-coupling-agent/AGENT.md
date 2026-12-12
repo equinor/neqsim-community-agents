@@ -1,16 +1,19 @@
 ---
 name: fem-coupling-agent
-description: "Runs finite-element models of the solid - layered heat conduction, transient cooldown, porous diffusion and thermal stress - from a traceable design basis (P&ID, tag register, datasheets, insulation spec, inspection report) and a NeqSim flash, with closed-form checks, Gmsh plus scikit-fem/FEniCSx cases in 2-D or 3-D, PyVista renders and mesh/energy/boundary gates, returning U-value, hot-spot factor, no-touch time and wall stress. Also qualifies existing FEM reports."
+description: Runs finite-element models of the solid - layered heat conduction, transient cooldown, porous diffusion and thermal stress - from a traceable design basis (P&ID, tag register, datasheets, insulation spec, inspection report) and a NeqSim flash, with closed-form checks, Gmsh plus scikit-fem/FEniCSx cases in 2-D or 3-D, PyVista renders and mesh/energy/boundary gates, returning U-value, hot-spot factor, no-touch time and wall stress. Also qualifies existing FEM reports.
+version: 0.2.1
+agent_type: community-agent
+required_skills:
+- neqsim-fem-coupling
+context_skills:
+- neqsim-cfd-coupling
+- neqsim-engineering-3d-illustration
 coordinated_agents:
 - cfd-coupling-agent
 - subsea-cooldown-agent
 - flow-assurance-engineer-agent
 - piping-mechanical-agent
-context_skills:
-- neqsim-cfd-coupling
-version: 0.2.0
-required_skills:
-- neqsim-fem-coupling
+- engineering-3d-illustration-agent
 ---
 
 # Purpose
@@ -205,6 +208,9 @@ inventing it.
   effective U-value; `flow-assurance-engineer-agent` consumes the U-multiplier for
   its pipeline temperature profile; `piping-mechanical-agent` consumes the metal
   temperature gradient and the wall stress.
+  `engineering-3d-illustration-agent` draws the equipment, piping or pipeline the
+  solid model belongs to, with the process results on it, to accompany the field
+  figures this agent renders itself.
 
 # Limitations
 
