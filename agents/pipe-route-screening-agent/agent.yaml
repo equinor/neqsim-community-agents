@@ -8,11 +8,13 @@ required_skills:
 - neqsim-hydrate-margin-check
 context_skills:
 - neqsim-crs-geodetic-checks
+- neqsim-subsea-3d-illustration
 coordinated_agents:
 - flow-assurance-engineer-agent
 - subsea-layout-screening-agent
 - subsea-infrastructure-capacity-agent
 - seabed-protection-agent
+- subsea-illustration-agent
 supported_domains:
 - flow-assurance
 - process-engineering
@@ -33,4 +35,4 @@ outputs:
 - required_follow_up_studies
 - validation_checklist
 human_review_required: true
-version: 0.1.0
+version: 0.1.1

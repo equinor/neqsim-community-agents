@@ -10,11 +10,13 @@ required_skills:
 - neqsim-ageing-life-extension-screening
 context_skills:
 - neqsim-reservoir-surface-coupling
+- neqsim-subsea-3d-illustration
 coordinated_agents:
 - subsea-layout-screening-agent
 - subsea-equipment-placement-agent
 - well-planning-engineer
 - tie-in-screening-agent
+- subsea-illustration-agent
 supported_domains:
 - field-development
 - reservoir-engineering
@@ -44,4 +46,4 @@ outputs:
 - required_follow_up_studies
 - validation_checklist
 human_review_required: true
-version: 0.2.1
+version: 0.2.2

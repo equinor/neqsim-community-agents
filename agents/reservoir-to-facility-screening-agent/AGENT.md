@@ -1,14 +1,8 @@
 ---
 name: reservoir-to-facility-screening-agent
 description: Screens reservoir-to-facility profiles and evaluates stable well/template/route candidates with placement-dependent NeqSim network constraints and candidate-specific reservoir-surface coupling on one evidence-bound basis.
-context_skills:
-- neqsim-reservoir-surface-coupling
-coordinated_agents:
-- subsea-layout-screening-agent
-- subsea-equipment-placement-agent
-- well-planning-engineer
-- tie-in-screening-agent
-version: 0.2.1
+version: 0.2.2
+agent_type: community-coordinator
 required_skills:
 - neqsim-reservoir-depletion-screening
 - neqsim-production-network-routing
@@ -16,6 +10,15 @@ required_skills:
 - neqsim-step-out-screening
 - neqsim-reservoir-facility-value-chain
 - neqsim-ageing-life-extension-screening
+context_skills:
+- neqsim-reservoir-surface-coupling
+- neqsim-subsea-3d-illustration
+coordinated_agents:
+- subsea-layout-screening-agent
+- subsea-equipment-placement-agent
+- well-planning-engineer
+- tie-in-screening-agent
+- subsea-illustration-agent
 ---
 
 # Purpose
@@ -78,6 +81,7 @@ Typical outputs include:
 - Recommended validated NeqSim and routing workflows
 - Candidate-specific coupling run IDs, simulator/QC status and the basis/constraint hashes used, when coupling is in scope
 - Assumptions, limitations, and a human review checklist
+- A 3D overview of the wells, manifolds, flowlines and host when a layout is supplied
 
 # Workflow
 
@@ -105,6 +109,7 @@ Typical outputs include:
 6. Summarize major uncertainties and required studies.
 7. Generate a reproducible reservoir-to-facility screening report outline.
 8. Document assumptions, limitations, and human review requirements.
+9. When a layout is supplied, hand it to the `subsea-illustration-agent` (skill `subsea-3d-illustration`) for a 3D overview of the production network, and include the picture with its not-to-scale caption and quality verdict.
 
 # Required Skills
 
@@ -114,6 +119,10 @@ Typical outputs include:
 - `step-out-screening` mapped to community catalog ID `neqsim-step-out-screening`
 - `reservoir-facility-value-chain` mapped to community catalog ID `neqsim-reservoir-facility-value-chain`
 - `ageing-life-extension-screening` mapped to community catalog ID `neqsim-ageing-life-extension-screening`
+
+Context skills, used when relevant:
+
+- `subsea-3d-illustration` mapped to community catalog ID `neqsim-subsea-3d-illustration`, to show the production network on a 3D field overview. Follow `docs/illustration-guidelines.md`.
 
 # Example Usage
 

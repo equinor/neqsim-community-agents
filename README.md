@@ -168,6 +168,7 @@ Each catalog entry maps to a harness `Agent` (name, description, `allowed_skills
 | --- | --- | --- |
 | [PVT Agent](agents/pvt-agent/README.md) | Fluid characterization, composition checks, phase behavior evaluation, and thermodynamic analysis | `neqsim-fluid-quality-check` |
 | [Hydrate Screening Agent](agents/hydrate-screening-agent/README.md) | Preliminary hydrate risk assessment and MEG loop sizing | `neqsim-hydrate-screening`, `neqsim-meg-loop` |
+| [Subsea Illustration Agent](agents/subsea-illustration-agent/README.md) | Deterministic 3D illustrations of a subsea development with design data and a quality verdict per picture | `neqsim-subsea-3d-illustration` |
 | [Tie-In Screening Agent](agents/tie-in-screening-agent/README.md) | Early-stage screening of tie-in opportunities | `neqsim-fluid-quality-check`, `neqsim-hydrate-screening`, `neqsim-separator-modelling` |
 | [Fluid Commingling Agent](agents/fluid-commingling-agent/README.md) | NeqSim blend sweep of two commingled fluids: worst blend ratio for asphaltene, gas breakout, hydrate and sour gas | `neqsim-fluid-commingling-compatibility`, `neqsim-produced-water-scale-screening`, `neqsim-fluid-quality-check` |
 | [CCS Transport Agent](agents/ccs-transport-agent/README.md) | CO2 pipeline-to-injector chain: margins, impurities, dry ice, bottom-hole vs fracture; names the binding link | `neqsim-ccs-transport-chain` |
@@ -215,7 +216,7 @@ This repository follows these principles:
 - Reproducible examples and validation checks
 - Clear deprecation of outdated agents
 
-See [docs/governance.md](docs/governance.md) and [docs/safety-guidelines.md](docs/safety-guidelines.md) for details.
+See [docs/governance.md](docs/governance.md) and [docs/safety-guidelines.md](docs/safety-guidelines.md) for details. Agents that deliver pictures follow [docs/illustration-guidelines.md](docs/illustration-guidelines.md).
 
 ## Testing
 

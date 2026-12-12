@@ -22,8 +22,9 @@ Public synthetic inputs (Cartesian metres):
 3. Run `subsea-layout-geometry` to compute host-to-node step-out distances and a distance matrix.
 4. Run `pipe-route-profile` to build the along-route horizontal and elevation profile and screen route slope.
 5. Run `bathymetry-profile-screening` to interpolate seabed depth and flag candidate steep sections.
-6. Record the warning levels and the most important uncertainties.
-7. List required follow-up studies.
+6. Run `subsea-layout-geometry.plot_subsea_layout` for the plan-view map and `subsea-3d-illustration` (`scene_from_layout`, then `illustrate`) for a labelled 3D overview; check the quality verdict.
+7. Record the warning levels and the most important uncertainties.
+8. List required follow-up studies.
 
 ## Expected Screening Output Outline
 
@@ -31,6 +32,7 @@ Public synthetic inputs (Cartesian metres):
 - Host-to-node step-out distances and a node-to-node distance matrix with a step-out warning level
 - Route length and elevation profile with a slope warning level
 - Bathymetry interpolation, candidate steep sections, and a slope warning level
+- A plan-view map and a 3D field overview with its not-to-scale caption and a `PASS` quality verdict
 - Recommended validated NeqSim routing and hydraulic workflows
 - Assumptions, limitations, and a human review checklist
 

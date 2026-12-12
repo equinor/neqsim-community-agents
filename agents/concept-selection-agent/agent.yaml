@@ -30,4 +30,8 @@ outputs:
 - assumptions-and-limitations
 - neqsim-study-recommendation
 human_review_required: true
-version: 0.1.1
+version: 0.1.2
+context_skills:
+- neqsim-subsea-3d-illustration
+coordinated_agents:
+- subsea-illustration-agent

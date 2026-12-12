@@ -12,6 +12,7 @@ context_skills:
 - neqsim-meg-loop
 - neqsim-tie-in-pid-sketch
 - neqsim-norwegian-continental-shelf-data
+- neqsim-subsea-3d-illustration
 coordinated_agents:
 - subsea-infrastructure-capacity-agent
 - piping-integrity-agent
@@ -19,6 +20,7 @@ coordinated_agents:
 - surrogate-study-agent
 - hydrate-screening-agent
 - export-tie-in-concept-agent
+- subsea-illustration-agent
 supported_domains:
 - field-development
 - tie-in-screening
@@ -49,4 +51,4 @@ outputs:
 - nearby_tie_in_discovery_candidates
 - gas_export_availability_context
 human_review_required: true
-version: 0.2.0
+version: 0.2.1

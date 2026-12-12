@@ -1,7 +1,7 @@
 ---
 name: tie-in-screening-agent
 description: Provides early-stage screening of tie-in opportunities with fluid, flow assurance, and process checks.
-version: 0.2.0
+version: 0.2.1
 agent_type: community-agent
 required_skills:
 - neqsim-fluid-quality-check
@@ -14,6 +14,7 @@ context_skills:
 - neqsim-meg-loop
 - neqsim-tie-in-pid-sketch
 - neqsim-norwegian-continental-shelf-data
+- neqsim-subsea-3d-illustration
 coordinated_agents:
 - subsea-infrastructure-capacity-agent
 - piping-integrity-agent
@@ -21,6 +22,7 @@ coordinated_agents:
 - surrogate-study-agent
 - hydrate-screening-agent
 - export-tie-in-concept-agent
+- subsea-illustration-agent
 ---
 
 # Purpose
@@ -76,6 +78,7 @@ Typical outputs include:
 - Recommended NeqSim workflows
 - Required follow-up studies
 - Assumptions, limitations, and review checklist
+- A 3D illustration of the tie-in (host, tie-in point, new flowline and umbilical) when a layout is supplied
 
 # Workflow
 
@@ -104,6 +107,7 @@ Check the installed NCS skill for the named Sodir and UMM helpers before use. If
 6a. For a subsea tie-back, hand the concept to `export-tie-in-concept-agent`, whose workflow draws the conceptual P&ID sheets (`neqsim-tie-in-pid-sketch`, `PidSheet`), compares the shut-in tubing head pressure with the line design pressure and the host slot rating, and runs the tie-in considerations register. Carry the `OPEN` items, with owners and actions, into the required studies; an unanswered item is a gap, not "not needed".
 7. Generate a reproducible screening report outline.
 8. Document assumptions, limitations, and human review requirements.
+9. When a layout is supplied, hand it to the `subsea-illustration-agent` (skill `subsea-3d-illustration`) for a field overview that shows the tie-in, and include the picture with its not-to-scale caption and quality verdict.
 
 # Required Skills
 
@@ -122,6 +126,8 @@ Check the installed NCS skill for the named Sodir and UMM helpers before use. If
   UMM export-availability screening from a user-saved export. Sodir has no
   fluid compositions, so the fluid for the NeqSim model still has to come from
   a PVT report or a stated assumption.
+
+- `subsea-3d-illustration` mapped to community catalog ID `neqsim-subsea-3d-illustration`, to show the tie-in on a 3D field overview. Follow `docs/illustration-guidelines.md`.
 
 # Example Usage
 

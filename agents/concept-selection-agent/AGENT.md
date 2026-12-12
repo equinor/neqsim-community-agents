@@ -1,7 +1,8 @@
 ---
 name: concept-selection-agent
 description: Coordinates early-stage concept-selection screening for a field-development opportunity, chaining resource classification, CAPEX/OPEX, asset-value (NPV), energy/emissions, and step-out screening into a comparable concept summary before a validated study.
-version: 0.1.1
+version: 0.1.2
+agent_type: community-agent
 required_skills:
 - neqsim-resource-classification-screening
 - neqsim-capex-opex-screening
@@ -9,6 +10,14 @@ required_skills:
 - neqsim-energy-emissions-screening
 - neqsim-step-out-screening
 - neqsim-ageing-life-extension-screening
+context_skills:
+- neqsim-subsea-3d-illustration
+coordinated_agents:
+- subsea-illustration-agent
+inbound_handoffs:
+- agent: concept-longlist-shortlist-agent
+  schema: concept_short_list.v1
+  purpose: Screened short list with an owner-proposed reference case, decision matrix, weight crossovers and open questions, to be compared in depth.
 ---
 
 # Purpose
@@ -49,6 +58,7 @@ reference case, a decision matrix, and open questions.
 - Key sensitivities and decision drivers.
 - Assumptions, limitations, and explicit human-review requirements.
 - A recommendation to run validated NeqSim field-development and economics studies.
+- A 3D overview of each subsea concept when layouts are supplied, so the concepts can be compared visually.
 
 # Workflow
 
@@ -70,6 +80,7 @@ reference case, a decision matrix, and open questions.
 7. Assemble a consistent comparison and produce a screening-level ranking.
 8. Document assumptions, limitations, and human-review requirements.
 9. Recommend validated NeqSim field-development and economics studies.
+10. When concept layouts are supplied, hand them to the `subsea-illustration-agent` (skill `subsea-3d-illustration`) for one comparable 3D overview per concept, with the same view and the not-to-scale caption on each.
 
 # Required Skills
 
@@ -83,6 +94,10 @@ reference case, a decision matrix, and open questions.
 - `step-out-screening` mapped to community catalog ID `neqsim-step-out-screening`.
 - `ageing-life-extension-screening` mapped to community catalog ID
   `neqsim-ageing-life-extension-screening`.
+
+Context skills, used when relevant:
+
+- `subsea-3d-illustration` mapped to community catalog ID `neqsim-subsea-3d-illustration`, to show each subsea concept on a comparable 3D field overview. Follow `docs/illustration-guidelines.md`.
 
 # Example Usage
 
