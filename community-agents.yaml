@@ -22,7 +22,7 @@ agents:
       - multimodal-extraction
 
   - name: pvt-agent
-    version: "0.1.1"
+    version: "0.1.2"
     description: "Assists with fluid characterization, composition checks, phase behavior evaluation, and thermodynamic analysis."
     repo: "equinor/neqsim-community-agents"
     path: "agents/pvt-agent/AGENT.md"
