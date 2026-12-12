@@ -1,11 +1,13 @@
 ---
 name: pvt-agent
 description: Assists with fluid characterization, composition checks, phase behavior evaluation, and thermodynamic analysis.
-version: 0.1.0
+version: 0.1.2
 required_skills:
 - neqsim-fluid-quality-check
 context_skills:
 - neqsim-benchmark-reference-data
+- neqsim-thermoml-experimental-data
+- neqsim-forward-separator-train
 ---
 
 # Purpose
@@ -48,13 +50,22 @@ Typical outputs include:
 # Workflow
 
 1. Confirm the analysis purpose and available fluid data.
-2. Use `fluid-quality-check` to review composition completeness and consistency.
+2. Use `neqsim-fluid-quality-check` to review composition completeness and consistency.
 3. Identify missing, uncertain, or non-physical values.
 4. Recommend an equation-of-state and NeqSim workflow appropriate for a preliminary public example.
 5. Generate a reproducible example using synthetic or user-provided public data.
 6. When a property result will be quoted, use `neqsim-benchmark-reference-data` to compare it against an independent reference source and record the citation, deviation, and PASS/WARN/FAIL verdict.
 7. Document assumptions, limitations, and required validation.
 8. Ask for qualified human review before conclusions are used for design or operations.
+
+For GOR, Bo, stock-tank oil density/API or stage gas rates from a supplied fluid,
+use `neqsim-forward-separator-train`. Obtain feed and stage P/T explicitly;
+placeholder defaults are not a design basis. Confirm a forward-only train with
+no recycle, and preserve the supplied E300 EOS parameters. Report mass-balance
+relative error below 1e-6, standard conditions and whether a two-phase feed makes
+Bo a mixed-stream value. Flag aqueous liquid in the oil result. For a fit across
+fluids, use one shared stage P/T set and report per-fluid errors, parameter
+uncertainty and identifiability; fitted stage conditions are not measurements.
 
 # Required Skills
 
@@ -63,6 +74,9 @@ Typical outputs include:
 # Context Skills
 
 - `neqsim-benchmark-reference-data` — independent reference values and PASS/WARN/FAIL grading when a property result must be validated before it is quoted. Run it after the composition passes `fluid-quality-check`.
+- `neqsim-forward-separator-train` — forward separator tests and a shared
+  surface-process fit; use a recycle-capable process model instead when gas
+  returns to an earlier stage.
 
 # Example Usage
 
@@ -75,6 +89,34 @@ Review this synthetic gas condensate composition for NeqSim use. Check the mole 
 - Input compositions are public, synthetic, or approved for open-source use.
 - The agent performs screening-level checks unless validated data and methods are supplied.
 - NeqSim examples are educational starting points and must be reviewed before engineering use.
+
+## Executed TP flash and teaching handoff
+
+For a nonreacting flash, retain the original feed table. Check for duplicate
+names before building a mapping, including case and separator variants. Reject
+ambiguous aliases and confirm mole versus mass basis and absolute pressure.
+When execution is requested, inspect the NeqSim tool schema for the requested
+EOS, mixing rule and outputs. Use the direct API if the tool lacks them.
+Preserve warnings. Treat a failed quality check or unconverged run as a failed
+study even if the transport succeeded. Label an unexecuted script explicitly.
+
+Record the engine version, route, input case, units, model, phase labels,
+molar phase fractions and phase compositions. Preserve distinct liquid phases.
+Reject nonfinite or out-of-range fractions and missing components. Check that
+the phase fractions and each composition sum to one. Reconstruct every feed
+fraction as the sum of phase fraction times phase composition and report the
+largest absolute discrepancy with its component. State the tolerance and
+output precision. For trace components also report relative error for a
+nonzero feed. Where exposed, check equality of component fugacities across
+coexisting phases. Mark unavailable checks. These are consistency tests.
+Use independent measurements for claims about physical accuracy.
+
+For a teaching example, predict how gas-phase water changes for a 90/10 mol%
+methane/water feed at 40 bara when heating from 20 to 30 °C. Run both cases
+with SRK-CPA (Statoil), mixing rule 10 and multiphase checking. Report gas
+water in molar ppm on a wet basis. Provide a separate worked solution and a
+replayable case. Do not compare two different phase regimes without explaining
+the transition.
 
 # Limitations
 

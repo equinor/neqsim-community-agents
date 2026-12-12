@@ -1,0 +1,34 @@
+name: anp-regulatory-agent
+description: Answers what the Brazilian regulator ANP requires and screens natural gas against the ANP gas specification (RANP 16/2008, revised by RANP 982/2025) - which parameter is off-spec in which region and by how much, which process levers to test with NeqSim, and which ANP act governs measurement, flaring, offshore safety or decommissioning - always stating which rules are verified and which must be checked before use.
+required_skills:
+- neqsim-anp-natural-gas-specification
+- neqsim-anp-regulatory-framework
+- neqsim-fluid-quality-check
+- neqsim-water-dewpoint-dehydration-screening
+supported_domains:
+- regulation
+- gas-quality
+- brazil
+- compliance
+- process-engineering
+inputs:
+- delivery_region
+- gas_quality_snapshot_with_reference_conditions
+- neqsim_calculated_wobbe_gcv_and_dew_points
+- h2s_sulfur_oxygen_and_mercury_analyses
+- optional_process_model
+- optional_specification_edition
+outputs:
+- overall_compliance_status_and_per_parameter_margins
+- failing_parameters_with_process_levers
+- neqsim_follow_up_cases
+- applicable_anp_instruments_with_status_and_verification_level
+- assumptions_limitations_and_review_checklist
+agent_type: community-coordinator
+coordinated_agents:
+- gas-treatment-agent
+- teg-dehydration-agent
+- hydrate-screening-agent
+- production-optimization-agent
+human_review_required: true
+version: 0.1.0

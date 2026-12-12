@@ -1,4 +1,5 @@
 name: pipe-route-screening-agent
+agent_type: community-coordinator
 description: Coordinates early-stage pipe-route screening that builds a route elevation profile and checks arrival pressure drop, line velocity, and hydrate margin against public guidelines.
 required_skills:
 - neqsim-pipe-route-profile
@@ -6,12 +7,14 @@ required_skills:
 - neqsim-line-velocity-check
 - neqsim-hydrate-margin-check
 context_skills:
+- neqsim-crs-geodetic-checks
 - neqsim-subsea-3d-illustration
-agent_type: community-agent
 coordinated_agents:
-- subsea-illustration-agent
-- subsea-layout-screening-agent
 - flow-assurance-engineer-agent
+- subsea-layout-screening-agent
+- subsea-infrastructure-capacity-agent
+- seabed-protection-agent
+- subsea-illustration-agent
 supported_domains:
 - flow-assurance
 - process-engineering

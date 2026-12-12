@@ -1,10 +1,16 @@
 name: process-engineer-agent
+agent_type: community-agent
 description: Provides early-stage process engineering screening that checks unit operations against public line-velocity and compressor operating-window guidelines.
 required_skills:
 - neqsim-line-velocity-check
 - neqsim-compressor-operating-window-check
 - neqsim-pressure-drop-screening
 - neqsim-fired-heater-duty-screening
+context_skills:
+- neqsim-control-valve-cv-screening
+- neqsim-design-basis-screening
+- neqsim-gas-scrubber-sizing-screening
+- neqsim-pump-hydraulics-screening
 supported_domains:
 - process-engineering
 - operating-limits

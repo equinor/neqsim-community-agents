@@ -17,7 +17,7 @@ The repository tests confirm that this agent has:
 - the declared required skill (`neqsim-subsea-3d-illustration`)
 - human review language in `AGENT.md` and `README.md`
 
-The rendering, labelling, scale handling, exports and the picture quality check are validated by the skill tests in the `neqsim-community-skills` repository under `skills/subsea/subsea-3d-illustration/tests`.
+The rendering, labelling, scale handling, exports and the picture quality check are validated by the skill tests in the `neqsim-community-skills` repository under `skills/subsea/neqsim-subsea-3d-illustration/tests`.
 
 ## Behaviour checks for a reviewer
 

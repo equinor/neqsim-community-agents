@@ -1,0 +1,99 @@
+name: community-router-agent
+agent_type: community-coordinator
+description: Front door for the public NeqSim community agent catalog. Classifies a plain-language engineering request and routes it to the right community agent, or composes a short multi-agent pipeline when the task spans disciplines. Does no engineering itself.
+version: 0.1.8
+required_skills: []
+coordinated_agents:
+- artificial-lift-agent
+- asset-economics-agent
+- brazil-offshore-infrastructure-agent
+- brazil-well-production-agent
+- ccs-transport-agent
+- cfd-coupling-agent
+- compressor-antisurge-agent
+- concept-longlist-shortlist-agent
+- concept-selection-agent
+- continuous-task-improvement-agent
+- control-authority-agent
+- debottlenecking-agent
+- dynamic-instrument-controller-agent
+- dynamic-process-preparation-agent
+- e300-fluid-agent
+- emissions-abatement-screening-agent
+- energy-emissions-agent
+- fem-coupling-agent
+- field-development-economics-agent
+- firewater-coverage-agent
+- flow-assurance-engineer-agent
+- flow-assurance-study-agent
+- fluid-commingling-agent
+- fluid-characterization-agent
+- frontier-block-bid-agent
+- gas-export-pipeline-agent
+- gas-lift-allocation-agent
+- gas-treatment-agent
+- gas-turbine-screening-agent
+- heat-exchanger-condition-agent
+- hydrate-screening-agent
+- installation-weather-agent
+- ncs-ownership-equity-agent
+- ncs-production-analysis-agent
+- ncs-value-chain-agent
+- near-well-injectivity-agent
+- noise-assessment-agent
+- olga-simulation-agent
+- pipe-route-screening-agent
+- pipeline-survey-profile-agent
+- piping-integrity-agent
+- piping-mechanical-agent
+- process-engineer-agent
+- process-safety-agent
+- process-safety-study-agent
+- process-screening-agent
+- produced-water-scale-agent
+- production-optimization-agent
+- pvt-agent
+- reciprocating-compressor-agent
+- reservoir-forecasting-agent
+- reservoir-history-match-agent
+- reservoir-h2s-agent
+- reservoir-souring-agent
+- reservoir-mercury-agent
+- reservoir-simulator-agent
+- reservoir-to-facility-screening-agent
+- resource-classification-agent
+- sand-erosion-agent
+- seabed-protection-agent
+- subsea-cooldown-agent
+- subsea-equipment-placement-agent
+- subsea-layout-screening-agent
+- surrogate-study-agent
+- surf-layout-design-agent
+- umbilical-design-agent
+- technical-document-intelligence-agent
+- teg-dehydration-agent
+- tie-in-screening-agent
+- export-tie-in-concept-agent
+- subsea-infrastructure-capacity-agent
+- utilities-screening-agent
+- vfp-lift-curve-agent
+- well-trajectory-anticollision-agent
+supported_domains:
+- request classification
+- community agent routing
+- multi-agent workflow composition
+- calculation-rigor selection
+- task scoping handoff
+inputs:
+- plain-language request or task description
+- available fluid, operating, or asset data (optional)
+- intended deliverable (screening answer, study, report)
+- required rigor (screening versus NeqSim-calculation-grade)
+outputs:
+- selected community agent(s) with rationale
+- suggested invocation and the inputs that agent needs
+- multi-agent workflow plan when the task spans disciplines
+- calculation-basis note (screening versus NeqSim-backed)
+- human-review and follow-up-study notes
+human_review_required: true
+trust_level: community

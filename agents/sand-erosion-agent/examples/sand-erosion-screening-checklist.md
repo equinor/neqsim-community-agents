@@ -33,7 +33,7 @@ Using `sand-erosion-screening`:
 
 ## 4. Recommended Validated Workflows
 
-- Confirm the erosion rate with `neqsim.pvtsimulation.flowassurance.ErosionPredictionCalculator`.
+- Confirm the erosion rate with `neqsim.process.sandmanagement.DnvO501ErosionModel` (DNV RP O501 component models; core skill `neqsim-sand-management`).
 - Confirm the velocity and density inputs with `neqsim.process.equipment.pipeline.PipeBeggsAndBrills`.
 - Run a validated DNV RP O501 erosion calculation and set an inspection interval for design-grade work.
 

@@ -2,12 +2,17 @@
 name: subsea-layout-screening-agent
 description: Coordinates early-stage subsea layout screening that turns a supplied subsea map into a well and tie-back inventory with step-out distances, route profiles, and seabed slope flags.
 version: 0.2.0
+agent_type: community-coordinator
 required_skills:
 - neqsim-field-layout-import
 - neqsim-subsea-layout-geometry
 - neqsim-bathymetry-profile-screening
 - neqsim-pipe-route-profile
 - neqsim-subsea-3d-illustration
+coordinated_agents:
+- tie-in-screening-agent
+- subsea-infrastructure-capacity-agent
+- subsea-illustration-agent
 ---
 
 # Purpose
@@ -56,6 +61,7 @@ Typical outputs include:
 1. Confirm the screening objective and the available public map data.
 2. Use `field-layout-import` to normalize the supplied map into a validated node list and surface data-quality issues.
 3. Use `subsea-layout-geometry` to compute host-to-node step-out distances, straight-line distances, and a distance matrix.
+3a. Ask `subsea-infrastructure-capacity-agent` for existing free slots, spare tees and reusable lines before assuming new templates or flowlines, and mark them in the layout with their verification level.
 4. Use `pipe-route-profile` to build the along-route horizontal and elevation profile and screen route slope.
 5. Use `bathymetry-profile-screening` to interpolate seabed depth and flag candidate steep sections.
 6. Illustrate the layout: use `subsea-layout-geometry.plot_subsea_layout` for the plan-view map, then pass the same node list to `subsea-3d-illustration` (`scene_from_layout`, `build_subsea_scene(..., equipment_scale="auto")`, `illustrate`) for a labelled 3D overview. Read the quality verdict, regenerate on `FAIL`, and keep the not-to-scale caption. For drill-centre views, close-ups with design data or an interactive viewer, hand over to the `subsea-illustration-agent`.
@@ -114,7 +120,7 @@ The screening produced by this agent maps to validated, rigorous NeqSim Java fun
 - `neqsim.process.equipment.pipeline.PipeBeggsAndBrills` — multiphase pressure and temperature along a route from an elevation profile.
 - The NeqSim MCP `runPipeline` and `runFlowAssurance` tools for arrival-condition and hydrate screening along the route.
 
-In Python these classes are reachable through the `neqsim` package (for example `from neqsim import jneqsim`). For governed, live layout extraction and reservoir-to-facility routing from controlled engineering sources, the enterprise `enterprise-well-production-routing` skill is the counterpart. This agent is a companion to the `tie-in-screening-agent`.
+In Python these classes are reachable through the `neqsim` package (for example `from neqsim import jneqsim`). For governed, live layout extraction and reservoir-to-facility routing from controlled engineering sources, use the corresponding enterprise catalog workflow. This agent is a companion to the `tie-in-screening-agent`.
 
 # References
 

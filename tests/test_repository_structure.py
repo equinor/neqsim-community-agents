@@ -1,9 +1,8 @@
-from pathlib import Path
 import re
 import unittest
+from pathlib import Path
 
 import yaml
-
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 AGENTS_DIR = REPO_ROOT / "agents"
@@ -48,6 +47,10 @@ REQUIRED_YAML_KEYS = [
 ]
 
 EXPECTED_AGENTS = {
+    "vfp-lift-curve-agent": [
+        "neqsim-vfp-lift-curves",
+        "neqsim-api-patterns",
+    ],
     "technical-document-intelligence-agent": [
         "neqsim-document-intelligence-extraction",
     ],
@@ -68,6 +71,10 @@ EXPECTED_AGENTS = {
         "neqsim-line-velocity-check",
         "neqsim-compressor-operating-window-check",
     ],
+    "noise-assessment-agent": [
+        "neqsim-noise-screening",
+        "neqsim-acoustic-induced-vibration-screening",
+    ],
     "compressor-antisurge-agent": [
         "neqsim-compressor-antisurge-recycle",
     ],
@@ -81,6 +88,7 @@ EXPECTED_AGENTS = {
         "neqsim-hydrate-margin-check",
         "neqsim-wax-margin-check",
     ],
+    "flow-assurance-study-agent": [],
     "subsea-cooldown-agent": [
         "neqsim-surf-cooldown-screening",
     ],
@@ -114,6 +122,25 @@ EXPECTED_AGENTS = {
         "neqsim-energy-emissions-screening",
         "neqsim-step-out-screening",
     ],
+    "concept-longlist-shortlist-agent": [
+        "neqsim-concept-longlist-shortlist-screening",
+        "neqsim-capex-opex-screening",
+        "neqsim-asset-value-npv-screening",
+        "neqsim-energy-emissions-screening",
+        "neqsim-step-out-screening",
+    ],
+    "resource-classification-agent": [
+        "neqsim-resource-classification-screening",
+    ],
+    "technology-qualification-agent": [
+        "neqsim-technology-assessment",
+        "neqsim-technology-fmirr",
+        "neqsim-technology-assessment-report",
+    ],
+    "well-planning-engineer": [
+        "neqsim-integrated-well-planning",
+        "neqsim-well-design-study",
+    ],
 }
 
 
@@ -128,7 +155,12 @@ def read_yaml(path):
 def top_level_yaml_keys(text):
     keys = set()
     for line in text.splitlines():
-        if line and not line.startswith(" ") and not line.startswith("#") and ":" in line:
+        if (
+            line
+            and not line.startswith(" ")
+            and not line.startswith("#")
+            and ":" in line
+        ):
             keys.add(line.split(":", 1)[0].strip())
     return keys
 
@@ -148,7 +180,7 @@ def required_skills_from_yaml_text(text):
             continue
         if in_required_skills:
             if stripped.startswith("- "):
-                skills.append(stripped[2:].strip().strip('"\''))
+                skills.append(stripped[2:].strip().strip("\"'"))
                 continue
             if stripped:
                 break
@@ -157,7 +189,7 @@ def required_skills_from_yaml_text(text):
 
 def scalar_from_yaml_text(text, key):
     match = re.search(r"^\s*" + re.escape(key) + r":\s*(.+)$", text, re.MULTILINE)
-    return match.group(1).strip().strip('"\'') if match else None
+    return match.group(1).strip().strip("\"'") if match else None
 
 
 def catalog_agent_blocks(text):
@@ -308,6 +340,19 @@ class RepositoryStructureTests(unittest.TestCase):
             with self.subTest(agent=agent_name):
                 self.assertIn("human review", combined_text)
                 self.assertIn("does not replace", combined_text)
+
+    def test_flow_assurance_study_model_hierarchy(self):
+        agent_text = read_text(AGENTS_DIR / "flow-assurance-study-agent" / "AGENT.md")
+        for required_text in [
+            "TwoFluidPipe",
+            "OLGA",
+            "PipeBeggsAndBrills",
+            "topside",
+            "simple",
+            "does not replace",
+        ]:
+            with self.subTest(required_text=required_text):
+                self.assertIn(required_text, agent_text)
 
 
 if __name__ == "__main__":

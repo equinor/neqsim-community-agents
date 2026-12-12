@@ -6,8 +6,6 @@ context_skills:
 - neqsim-field-layout-import
 - neqsim-subsea-layout-geometry
 agent_type: community-agent
-coordinated_agents:
-- subsea-layout-screening-agent
 supported_domains:
 - subsea-layout
 - field-development

@@ -2,11 +2,21 @@
 name: pipe-route-screening-agent
 description: Coordinates early-stage pipe-route screening that builds a route elevation profile and checks arrival pressure drop, line velocity, and hydrate margin against public guidelines.
 version: 0.1.1
+agent_type: community-coordinator
 required_skills:
 - neqsim-pipe-route-profile
 - neqsim-pressure-drop-screening
 - neqsim-line-velocity-check
 - neqsim-hydrate-margin-check
+context_skills:
+- neqsim-crs-geodetic-checks
+- neqsim-subsea-3d-illustration
+coordinated_agents:
+- flow-assurance-engineer-agent
+- subsea-layout-screening-agent
+- subsea-infrastructure-capacity-agent
+- seabed-protection-agent
+- subsea-illustration-agent
 ---
 
 # Purpose
@@ -51,7 +61,7 @@ Typical outputs include:
 # Workflow
 
 1. Confirm the screening objective and the available public input data.
-2. Use `pipe-route-profile` to build the along-route horizontal and elevation profile and screen route slope.
+2. Use `pipe-route-profile` to build the along-route horizontal and elevation profile and screen route slope. For a reused line (spare, gas-lift, injection) take length, size and rating from `subsea-infrastructure-capacity-agent` and apply the same route checks.
 3. Use `pressure-drop-screening` to estimate the single-phase pressure drop and compare against the recommended gradient.
 4. Use `line-velocity-check` to screen the line velocity against erosional and recommended limits.
 5. Use `hydrate-margin-check` to screen the hydrate temperature margin against the guideline.
@@ -66,6 +76,7 @@ Typical outputs include:
 - `pressure-drop-screening` mapped to community catalog ID `neqsim-pressure-drop-screening`
 - `line-velocity-check` mapped to community catalog ID `neqsim-line-velocity-check`
 - `hydrate-margin-check` mapped to community catalog ID `neqsim-hydrate-margin-check`
+- `neqsim-crs-geodetic-checks`: check the CRS and datum of the route points, and report grid against geodesic length before the length enters the pressure-drop calculation.
 
 Context skills, used when relevant:
 

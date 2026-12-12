@@ -2,8 +2,12 @@
 name: subsea-illustration-agent
 description: Produces deterministic, labelled 3D illustrations of a subsea development (field overview, true-scale drill-centre views, annotated equipment close-ups, interactive viewer) from a supplied layout or a NeqSim equipment design, with a quality verdict for every picture.
 version: 0.1.0
+agent_type: community-agent
 required_skills:
 - neqsim-subsea-3d-illustration
+context_skills:
+- neqsim-field-layout-import
+- neqsim-subsea-layout-geometry
 ---
 
 # Purpose
@@ -48,7 +52,7 @@ Typical outputs include:
 # Workflow
 
 1. Confirm what each picture must show and who will read it. One message per picture.
-2. Collect the layout. If the map is raw GeoJSON or rows, normalize it with `field-layout-import`; if only node coordinates exist, convert them with `scene_from_layout`. Hand layout screening questions (step-out, route profile) to the `subsea-layout-screening-agent`.
+2. Collect the layout. If the map is raw GeoJSON or rows, normalize it with `field-layout-import`; if only node coordinates exist, convert them with `scene_from_layout`. Return unresolved step-out and route-profile questions to the originating layout study. Do not recursively commission another illustration.
 3. Collect sizes and design data from the NeqSim model where one exists: structure dimensions, tree envelope, bores, jumper span and rise, riser and umbilical diameters, and the mechanical-design results to show. Record what is left at the skill's generic defaults.
 4. Write the scene specification: equipment, groups, lines with hubs and services, `facts` per equipment and for the overview.
 5. Call `illustration_set` and read the manifest. Treat `FAIL` as a defect in the specification or the view and fix it; look at every `WARN`.
@@ -110,7 +114,7 @@ The agent draws what NeqSim has sized. The numbers on the pictures should come f
 - `neqsim.process.mechanicaldesign.subsea.SubseaTreeMechanicalDesign`, `SubseaManifoldMechanicalDesign`, `SubseaJumperMechanicalDesign`, `PLETMechanicalDesign`, `FlexiblePipeMechanicalDesign` and `UmbilicalMechanicalDesign` for wall thickness, test pressure, foundation and cost (`calcDesign()`, then `calculateCostEstimate()`).
 - `neqsim.process.equipment.pipeline.PipeBeggsAndBrills` for the flowline pressure and temperature quoted on the overview.
 
-The NeqSim repository example `examples/subsea-equipment-design` runs this chain and illustrates it with the same skill. In Python the classes are reachable through the `neqsim` package (for example `from neqsim import jneqsim`).
+Run `design.py` and then `illustrate.py` in the community skill’s `examples/subsea-equipment-design` directory. Run the manifold before connecting its production stream. If any item has missing cost, stop and identify the missing estimate. The subtotal excludes the rigid flowline. In Python the classes are reachable through the `neqsim` package (for example `from neqsim import jneqsim`).
 
 # References
 

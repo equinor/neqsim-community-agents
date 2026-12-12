@@ -26,6 +26,10 @@ List expected outputs, reports, examples, checklists, and validation material.
 
 Describe the reproducible workflow steps.
 
+# Python Runtime
+
+Reuse whichever Python interpreter the calling workflow has already selected — the active virtual environment (for example the `.venv` created by `install.cmd`/`install.sh`), a VS Code-selected interpreter, or an `NEQSIM_PYTHON` environment variable if the caller sets one — and launch every child Python process with that same absolute executable or `sys.executable`. If no interpreter has been selected yet, resolve `python3`/`python` from PATH. Never call Python environment configuration/selection tools, never ask the user to choose an environment, never invoke a bare `python`/`py`/`pip`/`pytest` once an absolute path is known, never create or activate a separate per-agent environment, and never silently fall back to a different interpreter. Report a missing required package as a blocker instead of switching interpreters.
+
 # Required Skills
 
 List required NeqSim Community Skills and catalog mappings when available.

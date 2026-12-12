@@ -1,14 +1,24 @@
 name: tie-in-screening-agent
+agent_type: community-agent
 description: Provides early-stage screening of tie-in opportunities with fluid, flow assurance, and process checks.
 required_skills:
 - neqsim-fluid-quality-check
 - neqsim-hydrate-screening
 - neqsim-separator-modelling
 - neqsim-resource-classification-screening
+- neqsim-ageing-life-extension-screening
 context_skills:
+- neqsim-co2-corrosion-profile
+- neqsim-meg-loop
+- neqsim-tie-in-pid-sketch
 - neqsim-subsea-3d-illustration
-agent_type: community-agent
 coordinated_agents:
+- subsea-infrastructure-capacity-agent
+- piping-integrity-agent
+- fluid-commingling-agent
+- surrogate-study-agent
+- hydrate-screening-agent
+- export-tie-in-concept-agent
 - subsea-illustration-agent
 supported_domains:
 - field-development
@@ -35,4 +45,4 @@ outputs:
 - required_follow_up_studies
 - validation_checklist
 human_review_required: true
-version: 0.1.1
+version: 0.1.6

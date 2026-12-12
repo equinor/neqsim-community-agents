@@ -35,4 +35,4 @@ Public synthetic inputs (Cartesian metres, host at the origin):
 - Sources: sizes from the NeqSim equipment objects, positions from the layout rule, shapes generic
 - Limitations and a human review checklist
 
-A worked version of this scenario is the NeqSim repository example `examples/subsea-equipment-design`. The output is an illustration set only and requires qualified human review before it is used in a decision document.
+A worked version of this scenario is the community skill example `skills/subsea/neqsim-subsea-3d-illustration/examples/subsea-equipment-design`. The output is an illustration set only and requires qualified human review before it is used in a decision document.

@@ -1,10 +1,13 @@
 name: fluid-characterization-agent
-description: Assists with plus-fraction split-factor characterization, reference-fluid synthetic generation, and PVT regression of a characterization factor for reproducible NeqSim fluid modelling.
+agent_type: community-agent
+description: Assists with plus-fraction split-factor characterization, reference-fluid synthetic generation, PVT regression of a characterization factor, and building a declared best-guess fluid basis from depth, province and named analogues when no PVT study exists, for reproducible NeqSim fluid modelling.
 required_skills:
 - neqsim-fluid-quality-check
 - neqsim-pseudocomponent-split-characterization
 - neqsim-reference-fluid-synthetic-generation
 - neqsim-pvt-regression-characterization-factor
+context_skills:
+- neqsim-sodir-open-data
 supported_domains:
 - pvt
 - fluid-characterization
@@ -26,4 +29,4 @@ outputs:
 - assumptions_and_limitations
 - validation_checklist
 human_review_required: true
-version: 0.1.0
+version: 0.2.0
