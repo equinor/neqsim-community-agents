@@ -8,6 +8,41 @@ last_updated: "2026-12-10"
 trust: "community"
 
 agents:
+  - name: engineering-3d-illustration-agent
+    version: 0.1.0
+    description: Creates traceable 3D illustrations from NeqSim results, process models, DEXPI, plant layouts and solved OpenFOAM fields. Selects a rendering or CAD backend, marks tie-in scope and records assumed geometry, units, sources and scale changes.
+    repo: equinor/neqsim-community-agents
+    path: agents/engineering-3d-illustration-agent/AGENT.md
+    required_skills:
+      - neqsim-engineering-3d-illustration
+    supported_domains:
+      - visualization
+      - reporting
+      - process-engineering
+      - flow-assurance
+      - piping-and-layout
+      - cfd-post-processing
+    context_skills:
+      - neqsim-cfd-coupling
+      - neqsim-fem-coupling
+      - neqsim-separator-modelling
+      - neqsim-pipe-route-profile
+      - neqsim-subsea-layout-geometry
+      - neqsim-pid-process-operations
+      - neqsim-dexpi-conformance-validation
+      - neqsim-plant-layout-study
+      - neqsim-plant-layout-geometry
+      - neqsim-capacity-and-utilization-analysis
+      - neqsim-engineering-design-package
+    coordinated_agents:
+      - cfd-coupling-agent
+      - fem-coupling-agent
+      - process-engineer-agent
+      - flow-assurance-engineer-agent
+      - tie-in-screening-agent
+      - debottlenecking-agent
+    agent_type: community-agent
+
   - name: technical-document-intelligence-agent
     version: "0.1.0"
     description: "Classifies mixed engineering documents and images and produces source-traceable evidence packages before NeqSim analysis."
@@ -118,10 +153,10 @@ agents:
       - lifetime-screening
 
   - name: tie-in-screening-agent
-    version: "0.1.5"
-    description: "Provides early-stage screening of tie-in opportunities with fluid, flow assurance, and process checks."
-    repo: "equinor/neqsim-community-agents"
-    path: "agents/tie-in-screening-agent/AGENT.md"
+    version: 0.2.0
+    description: Provides early-stage screening of tie-in opportunities with fluid, flow assurance, and process checks.
+    repo: equinor/neqsim-community-agents
+    path: agents/tie-in-screening-agent/AGENT.md
     required_skills:
       - neqsim-fluid-quality-check
       - neqsim-hydrate-screening
@@ -132,11 +167,21 @@ agents:
       - neqsim-co2-corrosion-profile
       - neqsim-meg-loop
       - neqsim-tie-in-pid-sketch
+      - neqsim-norwegian-continental-shelf-data
     supported_domains:
       - field-development
       - tie-in-screening
       - flow-assurance
+      - process-engineering
       - resource-classification
+    coordinated_agents:
+      - subsea-infrastructure-capacity-agent
+      - piping-integrity-agent
+      - fluid-commingling-agent
+      - surrogate-study-agent
+      - hydrate-screening-agent
+      - export-tie-in-concept-agent
+    agent_type: community-agent
 
   - name: fluid-commingling-agent
     version: "0.2.0"
@@ -597,10 +642,10 @@ agents:
       - flow-assurance
 
   - name: ncs-production-analysis-agent
-    version: "0.1.0"
-    description: "Coordinates public Norwegian Continental Shelf (NCS) production analysis by combining a source-attributed NCS reference-facts database with reservoir-depletion, asset-value, and energy-emissions screening to frame production, resource-accounting, and field-inventory studies before a validated NeqSim reservoir/economics workflow."
-    repo: "equinor/neqsim-community-agents"
-    path: "agents/ncs-production-analysis-agent/AGENT.md"
+    version: 0.2.0
+    description: Screens Norwegian Continental Shelf production, resources, host trends, nearby discoveries and export availability using attributed Sodir data and user-supplied Gassco notices. Coordinates depletion, value and emissions screening before detailed modelling.
+    repo: equinor/neqsim-community-agents
+    path: agents/ncs-production-analysis-agent/AGENT.md
     required_skills:
       - neqsim-norwegian-continental-shelf-data
       - neqsim-sodir-open-data
@@ -614,6 +659,19 @@ agents:
       - production-analysis
       - open-data
       - economics
+      - tie-in-screening
+      - gas-export
+    context_skills:
+      - neqsim-ncs-infrastructure-network
+      - neqsim-ncs-value-chain-optimization
+    coordinated_agents:
+      - reservoir-to-facility-screening-agent
+      - concept-selection-agent
+      - asset-economics-agent
+      - ncs-value-chain-agent
+      - tie-in-screening-agent
+      - gas-export-pipeline-agent
+    agent_type: community-coordinator
 
   - name: brazil-offshore-infrastructure-agent
     version: "0.1.0"
@@ -957,10 +1015,10 @@ agents:
       - energy
 
   - name: gas-export-pipeline-agent
-    version: "0.1.0"
-    description: "Performs preliminary gas-export pipeline screening by chaining line velocity, pressure drop, and export compression power checks."
-    repo: "equinor/neqsim-community-agents"
-    path: "agents/gas-export-pipeline-agent/AGENT.md"
+    version: 0.2.0
+    description: Performs preliminary gas-export pipeline screening by chaining line velocity, pressure drop, and export compression power checks.
+    repo: equinor/neqsim-community-agents
+    path: agents/gas-export-pipeline-agent/AGENT.md
     required_skills:
       - neqsim-line-velocity-check
       - neqsim-pressure-drop-screening
@@ -969,6 +1027,10 @@ agents:
       - process
       - flow-assurance
       - pipeline
+      - screening
+    context_skills:
+      - neqsim-norwegian-continental-shelf-data
+    agent_type: community-agent
 
   - name: subsea-cooldown-agent
     version: "0.1.0"
@@ -1399,10 +1461,10 @@ agents:
       - resource-accounting
 
   - name: cfd-coupling-agent
-    version: "0.5.0"
-    description: "Runs single-phase and multiphase CFD from governed engineering inputs, qualifies existing CFD, and assesses aeroacoustic readiness. Tonal-noise cases fail closed unless source topology, internal geometry, synchronized spectra, event conditions, acoustic terminations, and required structural boundaries exist; steady RANS is never used as tonal-source diagnosis."
-    repo: "equinor/neqsim-community-agents"
-    path: "agents/cfd-coupling-agent/AGENT.md"
+    version: 0.5.1
+    description: Runs single-phase and multiphase CFD from governed engineering inputs, qualifies existing CFD, and assesses aeroacoustic readiness. Tonal-noise cases fail closed unless source topology, internal geometry, synchronized spectra, event conditions, acoustic terminations, and required structural boundaries exist; steady RANS is never used as tonal-source diagnosis.
+    repo: equinor/neqsim-community-agents
+    path: agents/cfd-coupling-agent/AGENT.md
     required_skills:
       - neqsim-cfd-coupling
     supported_domains:
@@ -1417,12 +1479,19 @@ agents:
       - tonal-noise
       - gas-explosion
       - gas-dispersion
+    context_skills:
+      - neqsim-engineering-3d-illustration
+    coordinated_agents:
+      - flow-assurance-engineer-agent
+      - fem-coupling-agent
+      - engineering-3d-illustration-agent
+    agent_type: community-agent
 
   - name: fem-coupling-agent
-    version: "0.2.0"
-    description: "Runs finite-element models of the solid - layered heat conduction, transient cooldown, porous diffusion and thermal stress - from a traceable design basis (P&ID, tag register, datasheets, insulation spec, inspection report) and a NeqSim flash, with closed-form checks, Gmsh plus scikit-fem/FEniCSx cases in 2-D or 3-D, PyVista renders and mesh/energy/boundary gates, returning U-value, hot-spot factor, no-touch time and wall stress. Also qualifies existing FEM reports."
-    repo: "equinor/neqsim-community-agents"
-    path: "agents/fem-coupling-agent/AGENT.md"
+    version: 0.2.1
+    description: Runs finite-element models of the solid - layered heat conduction, transient cooldown, porous diffusion and thermal stress - from a traceable design basis (P&ID, tag register, datasheets, insulation spec, inspection report) and a NeqSim flash, with closed-form checks, Gmsh plus scikit-fem/FEniCSx cases in 2-D or 3-D, PyVista renders and mesh/energy/boundary gates, returning U-value, hot-spot factor, no-touch time and wall stress. Also qualifies existing FEM reports.
+    repo: equinor/neqsim-community-agents
+    path: agents/fem-coupling-agent/AGENT.md
     required_skills:
       - neqsim-fem-coupling
     supported_domains:
@@ -1433,6 +1502,16 @@ agents:
       - insulation-and-cooldown
       - materials-and-mechanical
       - mesh-quality
+    context_skills:
+      - neqsim-cfd-coupling
+      - neqsim-engineering-3d-illustration
+    coordinated_agents:
+      - cfd-coupling-agent
+      - subsea-cooldown-agent
+      - flow-assurance-engineer-agent
+      - piping-mechanical-agent
+      - engineering-3d-illustration-agent
+    agent_type: community-agent
 
   - name: near-well-injectivity-agent
     version: "0.3.1"

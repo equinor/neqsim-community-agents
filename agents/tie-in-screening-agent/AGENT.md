@@ -1,17 +1,19 @@
 ---
 name: tie-in-screening-agent
 description: Provides early-stage screening of tie-in opportunities with fluid, flow assurance, and process checks.
-context_skills:
-- neqsim-co2-corrosion-profile
-- neqsim-meg-loop
-- neqsim-tie-in-pid-sketch
-version: 0.1.5
+version: 0.2.0
+agent_type: community-agent
 required_skills:
 - neqsim-fluid-quality-check
 - neqsim-hydrate-screening
 - neqsim-separator-modelling
 - neqsim-resource-classification-screening
 - neqsim-ageing-life-extension-screening
+context_skills:
+- neqsim-co2-corrosion-profile
+- neqsim-meg-loop
+- neqsim-tie-in-pid-sketch
+- neqsim-norwegian-continental-shelf-data
 coordinated_agents:
 - subsea-infrastructure-capacity-agent
 - piping-integrity-agent
@@ -38,6 +40,10 @@ Use this agent when an engineer needs to:
 - List required follow-up studies
 - Generate a transparent screening report outline
 - Suggest NeqSim workflows for early analysis
+- For a host on the Norwegian Continental Shelf: pull the host's public
+  production history, GOR and water-cut trend, an indicative ullage per
+  stream, and nearby undeveloped discoveries, and frame gas-export
+  availability from Gassco UMM events
 
 # Inputs
 
@@ -49,6 +55,9 @@ Typical inputs include:
 - Pressure and temperature conditions
 - Water and CO2 or H2S assumptions
 - Existing host facility constraints, if public and non-confidential
+- For an NCS host: the host field name as on Sodir FactPages and a search
+  radius (km)
+- Optionally a Gassco UMM export saved by the user, for gas tie-ins
 - Project maturity stage for a public resource classification
 - Screening objective and decision criteria
 
@@ -60,6 +69,9 @@ Typical outputs include:
 - Data quality assessment
 - Potential flow assurance risks
 - Potential process and separator constraints
+- For an NCS host: host rates, GOR/water-cut trend, ullage proxy, and nearby
+  tie-in candidates from public Sodir data, and a gas-export availability
+  window from Gassco UMM
 - Public resource classification category indicator
 - Recommended NeqSim workflows
 - Required follow-up studies
@@ -67,9 +79,18 @@ Typical outputs include:
 
 # Workflow
 
+Check the installed NCS skill for the named Sodir and UMM helpers before use. If unavailable, use supplied, dated exports with explicit units and provenance. Mark missing rates or availability unknown and do not infer spare capacity.
+
 1. Confirm the screening objective and available public input data.
-1a. Use `ageing-life-extension-screening` to establish the technical life basis of the host (design life, economic cut-off, programme validity, cessation year, life-limiting populations such as risers, pipelines, moorings, obsolescence) and the usable host tail from the tie-in start year. List the limiter checks (riser life, pipeline design-life expiry, compression headroom) that must pass before a tie-in is assumed, and flag missing items as data gaps. Report the lifetime action (replace, refurbish, life-extend, monitor) for every host or reused item that expires inside the tie-in horizon.
-1b. Ask `subsea-infrastructure-capacity-agent` which existing slots, tees, hubs and spare or reusable lines (including gas-lift, injection and MEG lines) could take the tie-in, with status, remaining life and verification level, and compare with a new-build tie-back before assuming one.
+1a. If the host is on the NCS, use `norwegian-continental-shelf-data`
+   `host_context()` to get the host's monthly rates, GOR and water-cut trend,
+   historic-peak ullage proxy, and undeveloped discoveries within the radius.
+   Use the host trend to bound the commingled rates and GOR/water cut in the
+   separator and hydrate checks below, and treat the ullage proxy as
+   indicative only. For gas tie-ins, run `capacity_impact()` on a
+   user-saved Gassco UMM export for the export route.
+1b. Use `ageing-life-extension-screening` to establish the technical life basis of the host (design life, economic cut-off, programme validity, cessation year, life-limiting populations such as risers, pipelines, moorings, obsolescence) and the usable host tail from the tie-in start year. List the limiter checks (riser life, pipeline design-life expiry, compression headroom) that must pass before a tie-in is assumed, and flag missing items as data gaps. Report the lifetime action (replace, refurbish, life-extend, monitor) for every host or reused item that expires inside the tie-in horizon.
+1c. Ask `subsea-infrastructure-capacity-agent` which existing slots, tees, hubs and spare or reusable lines (including gas-lift, injection and MEG lines) could take the tie-in, with status, remaining life and verification level, and compare with a new-build tie-back before assuming one.
 2. Use `fluid-quality-check` to review composition quality and missing data.
 2-gate. Gate before selecting MEG: check the host for (1) an MEG regeneration plant, (2) an existing continuous MEG injection with spare capacity (storage, pumps, MEG line or umbilical service line) and (3) batch shut-in injection capability (tank, pump, supply route, disposal of used MEG). If (1) and (2) are not confirmed, record a data gap and treat continuous MEG as not available; compare depressurisation, flush with dead oil/diesel, insulation and cooldown (no-touch) time, minimum flowing rate and batch MEG/methanol/LDHI at shut-in instead. If MEG is selected, evaluate the host topside capacity (utilisation of the existing regeneration, storage and pumps) or the installation required (regeneration package, storage, pumps, duty, power, deck space, weight, tie-in points, cost class) and report it as a host modification.
 2a. When the tie-in fluid will mix with host or existing production upstream of the first separator, hand both compositions to `fluid-commingling-agent` for the NeqSim blend sweep (asphaltene destabilisation by dilution, gas breakout on mixing, blend hydrate temperature, mixed separator-gas H2S/CO2) and carry its worst blend ratios into the risk list.
@@ -92,10 +113,24 @@ Typical outputs include:
 - `resource-classification-screening` mapped to community catalog ID `neqsim-resource-classification-screening`
 - `ageing-life-extension-screening` mapped to community catalog ID `neqsim-ageing-life-extension-screening`
 
+# Context Skills
+
+- `neqsim-norwegian-continental-shelf-data`: load it when the host is on the
+  Norwegian Continental Shelf. It provides public host context from the live
+  Sodir DataService (monthly rates, sales/gross GOR and water-cut trends,
+  historic-peak ullage proxy, undeveloped discoveries by distance) and Gassco
+  UMM export-availability screening from a user-saved export. Sodir has no
+  fluid compositions, so the fluid for the NeqSim model still has to come from
+  a PVT report or a stated assumption.
+
 # Example Usage
 
 ```text
 Use public synthetic data to screen a potential subsea tie-in to an existing host. Review fluid data quality, identify hydrate and separator concerns, suggest NeqSim workflows, and prepare a screening report outline with assumptions and limitations.
+```
+
+```text
+Screen a gas-condensate discovery as a tie-in to the GRANE host on the NCS. Pull the host's public monthly production from Sodir, report the gross GOR and water-cut trend and the indicative ullage per stream, list undeveloped discoveries within 40 km, and use the host trend to frame the separator and hydrate checks. State that the ullage is a historic-peak proxy, not nameplate capacity.
 ```
 
 # Assumptions
@@ -108,7 +143,8 @@ Use public synthetic data to screen a potential subsea tie-in to an existing hos
 # Limitations
 
 - The agent does not perform detailed hydraulic analysis.
-- The agent does not validate host facility capacity.
+- The agent does not validate host facility capacity. The NCS ullage proxy
+  is a historic-peak indicator from public volumes, not design capacity.
 - The agent does not replace flow assurance, process, safety, or project assurance reviews.
 - The agent does not use proprietary design methods or confidential facility data.
 
@@ -119,6 +155,9 @@ Use public synthetic data to screen a potential subsea tie-in to an existing hos
 - Fluid data quality is reviewed.
 - Pressure, temperature, water, and flow assumptions are stated.
 - Hydrate and separator screening limitations are documented.
+- For an NCS host: public host figures carry the Sodir attribution and
+  retrieval date, the GOR basis is stated, and the ullage proxy is labelled
+  indicative.
 - Required follow-up studies are listed.
 - Screening report clearly separates facts, assumptions, and recommendations.
 - Qualified human review is completed before concept decisions.
@@ -138,5 +177,7 @@ In Python these classes are reachable through the `neqsim` package (for example 
 
 - NeqSim: https://github.com/equinor/neqsim
 - NeqSim Community Skills: https://github.com/equinor/neqsim-community-skills
-- Community skills: `fluid-quality-check`, `hydrate-screening`, `separator-modelling`, `resource-classification-screening`
+- Community skills: `fluid-quality-check`, `hydrate-screening`, `separator-modelling`, `resource-classification-screening`; context skill `norwegian-continental-shelf-data`
+- Sodir open data and REST API: https://www.sodir.no/en/facts/about-us/open-data/
+- Gassco Urgent Market Messages: https://umm.gassco.no/
 - Public frameworks such as SPE-PRMS and the open Norwegian Petroleum Directorate resource-class scheme for resource classification concepts.

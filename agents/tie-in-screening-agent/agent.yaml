@@ -11,6 +11,7 @@ context_skills:
 - neqsim-co2-corrosion-profile
 - neqsim-meg-loop
 - neqsim-tie-in-pid-sketch
+- neqsim-norwegian-continental-shelf-data
 coordinated_agents:
 - subsea-infrastructure-capacity-agent
 - piping-integrity-agent
@@ -33,6 +34,8 @@ inputs:
 - host_constraints
 - project_maturity_stage
 - screening_objective
+- ncs_host_field_name_and_search_radius
+- saved_gassco_umm_export
 outputs:
 - tie_in_screening_summary
 - data_quality_assessment
@@ -42,5 +45,8 @@ outputs:
 - recommended_neqsim_workflows
 - required_follow_up_studies
 - validation_checklist
+- ncs_host_production_context
+- nearby_tie_in_discovery_candidates
+- gas_export_availability_context
 human_review_required: true
-version: 0.1.5
+version: 0.2.0
