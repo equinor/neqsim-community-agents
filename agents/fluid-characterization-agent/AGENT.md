@@ -1,7 +1,7 @@
 ---
 name: fluid-characterization-agent
-description: Assists with plus-fraction split-factor characterization, reference-fluid synthetic generation, PVT regression of a characterization factor, and building a declared best-guess fluid basis from depth, province and named analogues when no PVT study exists, for reproducible NeqSim fluid modelling.
-version: 0.2.0
+description: Pedersen or Whitson well-fluid characterization from PVT reports, contaminated sample QC, laboratory validation and fluid reports; also split-factor regression, synthetic fluids and no-data analogues.
+version: 0.3.0
 required_skills:
 - neqsim-fluid-quality-check
 - neqsim-pseudocomponent-split-characterization
@@ -95,6 +95,31 @@ and formation depths. Feed them as measured values and label them as open-data p
 
 # Workflow
 
+**Detailed laboratory route (before the screening workflow below).** Use this
+for a named method, an assay/PVT study, suspected contamination or a fluid
+report. A library or analogue is a cross-check, never a substitute here.
+
+1. Identify the well, zone, bottle, analysis revision, purpose and required
+   range. Ask for Pedersen or Whitson if unspecified; for a comparison keep
+   separate model IDs and output directories on identical evidence. Never
+   substitute a P/A split, or call a gamma split with alpha=1 Pedersen.
+2. Follow `neqsim-fluid-quality-check` for each bottle and each contributing
+   separator phase. Record the sample disposition, supporting evidence and
+   uncertainty. Quarantine unresolved contamination, phase loss and failed
+   balances. Issue an intake/QC report with recovery actions even when blocked.
+3. Execute the detailed protocol in `neqsim-pseudocomponent-split-characterization`
+   with the chosen method. Carry the assay audit and correction history into
+   the sample register. Keep original and corrected cases distinct. Compare
+   against experiments on the corresponding material only.
+4. Use `prepare_lab_study` before `pvt_study.run_pipeline` through report
+   with strict validation. Never bypass a failed gate with the raw CLI. If the
+   installed toolkit lacks the requested method, stop at the QC handoff;
+   never fall back to screening. Report baseline versus fitted errors,
+   whole-experiment holdouts, parameter bounds, uncertainty and replay status.
+   A simulation-only study is not a calibrated handover. Require PVT review.
+
+**Screening or synthetic fluid route only:**
+
 0. **Precharacterized library first.** If the user or the environment provides a
    precharacterized fluid library for the well/field (for example a table of per-sample
    compositions with fitted universal P/A split factors `S1`/`Sn`), look the
@@ -139,15 +164,14 @@ fluid cases. List assumptions and what needs qualified human review.
 # Assumptions
 
 - Input compositions are public, synthetic, or approved for open-source use.
-- The agent performs screening-level, factor-driven characterization unless
-  validated data and rigorous NeqSim methods are supplied.
+- Screening helpers do not replace the laboratory route.
 - Generated fluids are starting points that must be reviewed before engineering
   use.
 
 # Limitations
 
-- The agent does not tune a full equation of state (kij, Tc, Pc, omega, volume
-  shift); it calibrates a single split / characterization factor.
+- The screening route calibrates one factor. The study runner supports only
+  its declared bounded regression subset, not arbitrary EOS tuning.
 - A single factor may not represent a whole field; per-region or per-well factors
   may be required.
 - The agent does not validate laboratory procedures or guarantee phase-behaviour,

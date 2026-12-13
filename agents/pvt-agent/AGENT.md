@@ -1,13 +1,15 @@
 ---
 name: pvt-agent
-description: Assists with fluid characterization, composition checks, phase behavior evaluation, and thermodynamic analysis.
-version: 0.1.2
+description: Reviews PVT data, contaminated samples, composition and phase behavior; routes detailed Pedersen or Whitson characterization and fluid reports.
+version: 0.2.0
 required_skills:
 - neqsim-fluid-quality-check
 context_skills:
 - neqsim-benchmark-reference-data
 - neqsim-thermoml-experimental-data
 - neqsim-forward-separator-train
+coordinated_agents:
+- fluid-characterization-agent
 ---
 
 # Purpose
@@ -48,6 +50,12 @@ Typical outputs include:
 - Human review checklist
 
 # Workflow
+
+For laboratory studies, run `neqsim-fluid-quality-check` on the sample and
+contamination evidence before accepting it. Pass the original sources, sample
+disposition, selected Pedersen or Whitson method, test protocols and intended
+use to `fluid-characterization-agent` for the detailed report workflow instead
+of generating a preliminary example. If blocked, return a QC report, not an EOS.
 
 1. Confirm the analysis purpose and available fluid data.
 2. Use `neqsim-fluid-quality-check` to review composition completeness and consistency.
