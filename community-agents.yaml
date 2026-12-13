@@ -74,8 +74,8 @@ agents:
     agent_type: community-agent
 
   - name: pvt-agent
-    version: "0.1.2"
-    description: "Assists with fluid characterization, composition checks, phase behavior evaluation, and thermodynamic analysis."
+    version: "0.2.0"
+    description: "Reviews PVT data, contaminated samples, composition and phase behavior; routes detailed Pedersen or Whitson characterization and fluid reports."
     repo: "equinor/neqsim-community-agents"
     path: "agents/pvt-agent/AGENT.md"
     required_skills:
@@ -84,14 +84,16 @@ agents:
       - neqsim-benchmark-reference-data
       - neqsim-thermoml-experimental-data
       - neqsim-forward-separator-train
+    coordinated_agents:
+      - fluid-characterization-agent
     supported_domains:
       - pvt
       - thermodynamics
       - fluid-characterization
 
   - name: fluid-characterization-agent
-    version: "0.2.0"
-    description: "Assists with plus-fraction split-factor characterization, reference-fluid synthetic generation, PVT regression of a characterization factor, and building a declared best-guess fluid basis from depth, province and named analogues when no PVT study exists, for reproducible NeqSim fluid modelling."
+    version: "0.3.0"
+    description: "Pedersen or Whitson well-fluid characterization from PVT reports, contaminated sample QC, laboratory validation and fluid reports; also split-factor regression, synthetic fluids and no-data analogues."
     repo: "equinor/neqsim-community-agents"
     path: "agents/fluid-characterization-agent/AGENT.md"
     required_skills:

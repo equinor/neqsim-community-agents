@@ -1,12 +1,14 @@
 name: pvt-agent
 agent_type: community-agent
-description: Assists with fluid characterization, composition checks, phase behavior evaluation, and thermodynamic analysis.
+description: Reviews PVT data, contaminated samples, composition and phase behavior; routes detailed Pedersen or Whitson characterization and fluid reports.
 required_skills:
 - neqsim-fluid-quality-check
 context_skills:
 - neqsim-benchmark-reference-data
 - neqsim-thermoml-experimental-data
 - neqsim-forward-separator-train
+coordinated_agents:
+- fluid-characterization-agent
 supported_domains:
 - pvt
 - thermodynamics
@@ -24,4 +26,4 @@ outputs:
 - assumptions_and_limitations
 - validation_checklist
 human_review_required: true
-version: 0.1.2
+version: 0.2.0
