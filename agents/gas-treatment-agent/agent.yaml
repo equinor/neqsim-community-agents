@@ -6,6 +6,7 @@ required_skills:
 - neqsim-compressor-power-screening
 context_skills:
 - neqsim-adsorbent-capillary-condensation-screening
+- neqsim-export-product-check
 supported_domains:
 - process-engineering
 - gas-treatment
@@ -25,4 +26,4 @@ outputs:
 - required_follow_up_studies
 - validation_checklist
 human_review_required: true
-version: 0.1.0
+version: 0.2.0

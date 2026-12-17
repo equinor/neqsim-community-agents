@@ -10,7 +10,8 @@ context_skills:
 - neqsim-hydrate-screening
 - neqsim-wax-margin-check
 - neqsim-active-learning-surrogate
-version: 0.2.0
+- neqsim-water-mixing-scale-study
+version: 0.3.0
 required_skills:
 - neqsim-fluid-commingling-compatibility
 - neqsim-produced-water-scale-screening

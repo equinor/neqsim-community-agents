@@ -11,6 +11,7 @@ required_skills:
 context_skills:
 - neqsim-reservoir-surface-coupling
 - neqsim-subsea-3d-illustration
+- neqsim-simulator-state-proxy
 coordinated_agents:
 - subsea-layout-screening-agent
 - subsea-equipment-placement-agent
@@ -46,4 +47,4 @@ outputs:
 - required_follow_up_studies
 - validation_checklist
 human_review_required: true
-version: 0.2.2
+version: 0.3.0

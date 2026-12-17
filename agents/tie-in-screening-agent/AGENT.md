@@ -1,7 +1,7 @@
 ---
 name: tie-in-screening-agent
 description: Provides early-stage screening of tie-in opportunities with fluid, flow assurance, and process checks.
-version: 0.2.1
+version: 0.3.0
 agent_type: community-agent
 required_skills:
 - neqsim-fluid-quality-check
@@ -15,6 +15,7 @@ context_skills:
 - neqsim-tie-in-pid-sketch
 - neqsim-norwegian-continental-shelf-data
 - neqsim-subsea-3d-illustration
+- neqsim-subsea-hot-tap-screening
 coordinated_agents:
 - subsea-infrastructure-capacity-agent
 - piping-integrity-agent

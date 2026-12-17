@@ -1,9 +1,11 @@
 ---
 name: e300-fluid-agent
 description: Reads Eclipse E300 files into NeqSim fluids, writes NeqSim fluids to E300, and adds water with the public PVTsim water parameters.
-version: 0.1.1
+version: 0.2.0
 required_skills:
 - neqsim-e300-fluid-io
+context_skills:
+- neqsim-lab-report-to-e300
 ---
 
 # Purpose

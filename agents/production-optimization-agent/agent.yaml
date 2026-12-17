@@ -11,6 +11,9 @@ context_skills:
 - neqsim-optimization-and-doe
 - neqsim-dynamic-model-identification
 - neqsim-well-test-calibration
+- neqsim-flowsheet-optimization
+- neqsim-gor-rate-sweep
+- neqsim-production-loss-accounting
 coordinated_agents:
 - debottlenecking-agent
 supported_domains:
@@ -31,4 +34,4 @@ outputs:
 - assumptions-and-limitations
 - neqsim-optimization-recommendation
 human_review_required: true
-version: 0.1.2
+version: 0.2.0

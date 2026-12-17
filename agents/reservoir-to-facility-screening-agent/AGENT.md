@@ -1,7 +1,7 @@
 ---
 name: reservoir-to-facility-screening-agent
 description: Screens reservoir-to-facility profiles and evaluates stable well/template/route candidates with placement-dependent NeqSim network constraints and candidate-specific reservoir-surface coupling on one evidence-bound basis.
-version: 0.2.2
+version: 0.3.0
 agent_type: community-coordinator
 required_skills:
 - neqsim-reservoir-depletion-screening
@@ -13,6 +13,7 @@ required_skills:
 context_skills:
 - neqsim-reservoir-surface-coupling
 - neqsim-subsea-3d-illustration
+- neqsim-simulator-state-proxy
 coordinated_agents:
 - subsea-layout-screening-agent
 - subsea-equipment-placement-agent

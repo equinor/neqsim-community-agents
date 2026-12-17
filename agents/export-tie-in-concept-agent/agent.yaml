@@ -12,6 +12,7 @@ context_skills:
 - neqsim-hydrate-screening
 - neqsim-crs-geodetic-checks
 - neqsim-open-marine-constraints
+- neqsim-export-product-check
 coordinated_agents:
 - tie-in-screening-agent
 - pipe-route-screening-agent
@@ -37,4 +38,4 @@ outputs:
 - assumptions-data-gaps-and-open-options
 - neqsim-pipeline-study-recommendation
 human_review_required: true
-version: 0.1.2
+version: 0.2.0

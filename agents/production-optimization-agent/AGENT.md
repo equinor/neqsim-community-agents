@@ -1,7 +1,7 @@
 ---
 name: production-optimization-agent
 description: Performs early-stage production-optimization screening that searches operating setpoints (separation pressures, compressor discharge, routing) for higher throughput or lower compression power while respecting public capacity and operating-window guidelines.
-version: 0.1.2
+version: 0.2.0
 required_skills:
 - neqsim-separator-modelling
 - neqsim-compressor-operating-window-check
@@ -12,6 +12,9 @@ context_skills:
 - neqsim-optimization-and-doe
 - neqsim-dynamic-model-identification
 - neqsim-well-test-calibration
+- neqsim-flowsheet-optimization
+- neqsim-gor-rate-sweep
+- neqsim-production-loss-accounting
 coordinated_agents:
 - debottlenecking-agent
 ---

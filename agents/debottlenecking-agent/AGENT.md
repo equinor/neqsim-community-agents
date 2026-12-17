@@ -1,7 +1,7 @@
 ---
 name: debottlenecking-agent
 description: "Screens a simple process train to identify the most likely capacity bottleneck \u2014 separator capacity, compressor operating window, line velocity, or line pressure drop \u2014 and ranks units by public screening-level utilization before a validated NeqSim study."
-version: 0.1.0
+version: 0.2.0
 required_skills:
 - neqsim-separator-modelling
 - neqsim-compressor-operating-window-check
@@ -10,6 +10,9 @@ required_skills:
 context_skills:
 - neqsim-ageing-life-extension-screening
 - neqsim-capacity-increase-screening
+- neqsim-debottlenecking-options
+- neqsim-gor-rate-sweep
+- neqsim-process-model-lifecycle
 coordinated_agents:
 - production-optimization-agent
 ---

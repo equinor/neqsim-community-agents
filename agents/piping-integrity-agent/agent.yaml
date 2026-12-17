@@ -8,6 +8,10 @@ required_skills:
 - neqsim-flow-induced-vibration-screening
 - neqsim-co2-corrosion-profile
 - neqsim-thermowell-wake-frequency
+context_skills:
+- neqsim-polymeric-flowline-screening
+- neqsim-subsea-hot-tap-screening
+- neqsim-standard-equipment-sizes
 supported_domains:
 - process-engineering
 - piping-integrity
@@ -33,4 +37,4 @@ outputs:
 - required_follow_up_studies
 - validation_checklist
 human_review_required: true
-version: 0.3.0
+version: 0.4.0

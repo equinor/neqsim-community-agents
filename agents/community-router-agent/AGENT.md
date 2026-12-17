@@ -77,8 +77,10 @@ coordinated_agents:
 - utilities-screening-agent
 - vfp-lift-curve-agent
 - well-trajectory-anticollision-agent
-version: 0.1.9
+version: 0.2.0
 required_skills: []
+context_skills:
+- neqsim-plugin-status
 supported_domains:
 - request classification
 - community agent routing

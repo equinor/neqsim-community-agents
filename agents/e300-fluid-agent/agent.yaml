@@ -3,6 +3,8 @@ agent_type: community-agent
 description: Reads Eclipse E300 files into NeqSim fluids, writes NeqSim fluids to E300, and adds water with the public PVTsim water parameters.
 required_skills:
 - neqsim-e300-fluid-io
+context_skills:
+- neqsim-lab-report-to-e300
 supported_domains:
 - pvt
 - thermodynamics
@@ -20,4 +22,4 @@ outputs:
 - assumptions_and_limitations
 - validation_checklist
 human_review_required: true
-version: 0.1.1
+version: 0.2.0

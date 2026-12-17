@@ -3,6 +3,8 @@ agent_type: community-agent
 description: Provides early-stage produced-water brine building and screening-level scale evaluation, turning ion analyses, presets, or TDS values into NeqSim-ready electrolyte ion mappings and public scale-risk indicators.
 required_skills:
 - neqsim-produced-water-scale-screening
+context_skills:
+- neqsim-water-mixing-scale-study
 supported_domains:
 - flow-assurance
 - water-chemistry
@@ -24,4 +26,4 @@ outputs:
 - required_follow_up_studies
 - validation_checklist
 human_review_required: true
-version: 0.1.0
+version: 0.2.0

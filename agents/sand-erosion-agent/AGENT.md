@@ -4,6 +4,8 @@ description: Provides early-stage subsea and topside line sand-erosion screening
 version: 0.1.0
 required_skills:
 - neqsim-sand-erosion-screening
+context_skills:
+- neqsim-sand-management
 ---
 
 # Purpose

@@ -1,7 +1,7 @@
 ---
 name: subsea-layout-screening-agent
 description: Coordinates early-stage subsea layout screening that turns a supplied subsea map into a well and tie-back inventory with step-out distances, route profiles, and seabed slope flags.
-version: 0.2.0
+version: 0.3.0
 agent_type: community-coordinator
 required_skills:
 - neqsim-field-layout-import
@@ -9,6 +9,9 @@ required_skills:
 - neqsim-bathymetry-profile-screening
 - neqsim-pipe-route-profile
 - neqsim-subsea-3d-illustration
+context_skills:
+- neqsim-polymeric-flowline-screening
+- neqsim-riser-well-assignment
 coordinated_agents:
 - tie-in-screening-agent
 - subsea-infrastructure-capacity-agent

@@ -55,5 +55,6 @@ coordinated_agents:
 context_skills:
 - neqsim-ncs-infrastructure-network
 - neqsim-ncs-value-chain-optimization
+- neqsim-production-loss-accounting
 human_review_required: true
-version: 0.2.0
+version: 0.3.0

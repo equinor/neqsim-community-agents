@@ -1,9 +1,11 @@
 ---
 name: produced-water-scale-agent
 description: Provides early-stage produced-water brine building and screening-level scale evaluation, turning ion analyses, presets, or TDS values into NeqSim-ready electrolyte ion mappings and public scale-risk indicators.
-version: 0.1.0
+version: 0.2.0
 required_skills:
 - neqsim-produced-water-scale-screening
+context_skills:
+- neqsim-water-mixing-scale-study
 ---
 
 # Purpose

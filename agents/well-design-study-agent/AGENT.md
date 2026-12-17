@@ -1,13 +1,14 @@
 ---
 name: well-design-study-agent
 description: "DEPRECATED - superseded by well-planning-engineer (integrated well planning). Still available for a drilling-focused screening study: offset-well evidence, pressure window, casing seats, kick tolerance, casing and tubing design, torque and drag, time and cost P10/P50/P90, well-plan graphics and report from public educational methods."
-version: 0.2.1
+version: 0.3.0
 status: deprecated
 required_skills:
 - neqsim-well-design-study
 - neqsim-erd-reach-screening
 context_skills:
 - neqsim-well-trajectory-anticollision
+- neqsim-prose-english
 coordinated_agents:
 - well-planning-engineer
 ---

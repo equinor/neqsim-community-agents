@@ -19,6 +19,7 @@ context_skills:
 - neqsim-crs-geodetic-checks
 - neqsim-open-marine-constraints
 - neqsim-asset-scene
+- neqsim-riser-well-assignment
 coordinated_agents:
 - reservoir-simulator-agent
 - subsea-layout-screening-agent
@@ -52,4 +53,4 @@ outputs:
 - open_data_request_manifest_with_attribution
 - assumptions_warnings_and_validation_checklist
 human_review_required: true
-version: 0.2.2
+version: 0.3.0

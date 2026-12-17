@@ -1,7 +1,7 @@
 ---
 name: ncs-production-analysis-agent
 description: Screens Norwegian Continental Shelf production, resources, host trends, nearby discoveries and export availability using attributed Sodir data and user-supplied Gassco notices. Coordinates depletion, value and emissions screening before detailed modelling.
-version: 0.2.0
+version: 0.3.0
 agent_type: community-coordinator
 required_skills:
 - neqsim-norwegian-continental-shelf-data
@@ -13,6 +13,7 @@ required_skills:
 context_skills:
 - neqsim-ncs-infrastructure-network
 - neqsim-ncs-value-chain-optimization
+- neqsim-production-loss-accounting
 coordinated_agents:
 - reservoir-to-facility-screening-agent
 - concept-selection-agent

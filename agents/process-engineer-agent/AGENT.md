@@ -6,7 +6,13 @@ context_skills:
 - neqsim-design-basis-screening
 - neqsim-gas-scrubber-sizing-screening
 - neqsim-pump-hydraulics-screening
-version: 0.1.0
+- neqsim-hmb-equipment-bridge
+- neqsim-process-model-lifecycle
+- neqsim-standard-equipment-sizes
+- neqsim-screening-plot-plan
+- neqsim-pid-pdf-to-dexpi
+- neqsim-export-product-check
+version: 0.2.0
 required_skills:
 - neqsim-line-velocity-check
 - neqsim-compressor-operating-window-check
