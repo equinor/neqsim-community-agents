@@ -1125,6 +1125,8 @@ agents:
     path: "agents/sand-erosion-agent/AGENT.md"
     required_skills:
       - neqsim-sand-erosion-screening
+    context_skills:
+      - neqsim-sand-management
     supported_domains:
       - flow-assurance
       - integrity
