@@ -1,7 +1,7 @@
 ---
 name: process-safety-study-agent
 description: Coordinates a full process safety study of a tie-in, modification or new facility in a vendor-neutral way - scope and evidence gates, document register, HAZID, consequence, relief and flare, transient and OLGA verification, SIL, explosion CFD, QRA, HAZOP preparation, barriers and ESD cause and effect - and keeps every result at its evidence status.
-version: 0.1.0
+version: 0.2.0
 agent_type: community-coordinator
 required_skills:
 - neqsim-process-safety-study
@@ -41,6 +41,7 @@ context_skills:
 - neqsim-final-report-writing-style
 - neqsim-standard-engineering-english
 - neqsim-professional-reporting
+- neqsim-desktop-dialog-guard
 coordinated_agents:
 - process-safety-agent
 - cfd-coupling-agent
@@ -110,6 +111,12 @@ human review list. Do not claim compliance for any document that was not read.
 - Inputs are public, synthetic or approved for the repository in use.
 - Models are screening models unless their validity range and an independent comparison are documented.
 - A drawing change is a proposed mark-up, never an edit of the controlled drawing.
+
+# Pop-up dialogs
+
+Pop-up dialogs must never stop a run silently. The guard from `neqsim-desktop-dialog-guard` answers them in this order: application rules (for example "save changes?" -> No), "overwrite?" Yes only inside the task folder, information-only dialogs (one OK) at once, any other dialog Cancel/Close/No after 20 s (`DIALOG_ESCALATE_AFTER`). Sign-in, licence, elevation and access prompts are never answered - tell the user what is waiting. Report every answered dialog; an escalated one means that step did not run as intended, so do not use its numbers - fix the input and rerun. Never press Yes/Save/Delete on an unknown dialog or tick "Do not ask again".
+
+UniSim Flare runs (`neqsim-unisim-flare-automation` >= 1.4.0) guard the 32-bit host and `UniSimFlare.exe` and write `dialogs.txt` to the run folder; read it before using the Mach, back-pressure and PSV-rate results.
 
 # Limitations
 
