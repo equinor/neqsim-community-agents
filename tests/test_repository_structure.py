@@ -75,6 +75,7 @@ EXPECTED_AGENTS = {
         "neqsim-noise-screening",
         "neqsim-acoustic-induced-vibration-screening",
     ],
+    "labyrinth-seal-study-agent": ["neqsim-labyrinth-seal-study"],
     "compressor-antisurge-agent": [
         "neqsim-compressor-antisurge-recycle",
     ],

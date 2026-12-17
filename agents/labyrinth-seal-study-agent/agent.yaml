@@ -1,0 +1,32 @@
+name: labyrinth-seal-study-agent
+version: 0.1.0
+description: Screens straight-through compressor labyrinth or balance-piston leakage, compares five NeqSim methods and reconciles seal-gas measurements by end. Flags choking, wet gas, unsupported rotation and uncertain flow boundaries.
+required_skills:
+- neqsim-labyrinth-seal-study
+context_skills:
+- neqsim-rotating-equipment-design
+- neqsim-dry-gas-seal-screening
+agent_type: community-agent
+status: draft
+trust_level: community
+supported_domains:
+- process-engineering
+- rotating-equipment
+- compressor-seals
+inputs:
+- case_id_and_operating_mode
+- seal_end_source_receiver_and_flow_direction
+- seal_gas_composition_basis_and_eos
+- absolute_pressures_and_upstream_temperature
+- geometry_and_clearance_range
+- rotation_and_swirl_assumptions
+- optional_configuration_xml
+- optional_aligned_meter_data_branch_split_and_uncertainty
+outputs:
+- case_basis_and_execution_status
+- per_end_method_comparison_kg_s
+- tooth_profile_and_choking_checks
+- clearance_sensitivity_and_model_spread
+- measurement_reconciliation_or_missing_evidence
+- limitations_and_human_review
+human_review_required: true
