@@ -9,6 +9,9 @@ required_skills:
 context_skills:
 - neqsim-ageing-life-extension-screening
 - neqsim-capacity-increase-screening
+- neqsim-debottlenecking-options
+- neqsim-gor-rate-sweep
+- neqsim-process-model-lifecycle
 coordinated_agents:
 - production-optimization-agent
 supported_domains:
@@ -29,4 +32,4 @@ outputs:
 - assumptions-and-limitations
 - neqsim-capacity-study-recommendation
 human_review_required: true
-version: 0.1.0
+version: 0.2.0

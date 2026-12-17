@@ -1,7 +1,7 @@
 ---
 name: concept-selection-agent
 description: Coordinates early-stage concept-selection screening for a field-development opportunity, chaining resource classification, CAPEX/OPEX, asset-value (NPV), energy/emissions, and step-out screening into a comparable concept summary before a validated study.
-version: 0.1.2
+version: 0.2.0
 agent_type: community-agent
 required_skills:
 - neqsim-resource-classification-screening
@@ -12,6 +12,7 @@ required_skills:
 - neqsim-ageing-life-extension-screening
 context_skills:
 - neqsim-subsea-3d-illustration
+- neqsim-prose-english
 coordinated_agents:
 - subsea-illustration-agent
 inbound_handoffs:

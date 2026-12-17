@@ -1,7 +1,7 @@
 ---
 name: fluid-characterization-agent
 description: Pedersen or Whitson well-fluid characterization from PVT reports, contaminated sample QC, laboratory validation and fluid reports; also split-factor regression, synthetic fluids and no-data analogues.
-version: 0.3.0
+version: 0.4.0
 required_skills:
 - neqsim-fluid-quality-check
 - neqsim-pseudocomponent-split-characterization
@@ -9,6 +9,7 @@ required_skills:
 - neqsim-pvt-regression-characterization-factor
 context_skills:
 - neqsim-sodir-open-data
+- neqsim-lab-report-to-e300
 ---
 
 # Purpose

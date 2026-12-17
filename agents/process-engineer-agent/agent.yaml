@@ -11,6 +11,12 @@ context_skills:
 - neqsim-design-basis-screening
 - neqsim-gas-scrubber-sizing-screening
 - neqsim-pump-hydraulics-screening
+- neqsim-hmb-equipment-bridge
+- neqsim-process-model-lifecycle
+- neqsim-standard-equipment-sizes
+- neqsim-screening-plot-plan
+- neqsim-pid-pdf-to-dexpi
+- neqsim-export-product-check
 supported_domains:
 - process-engineering
 - operating-limits
@@ -34,4 +40,4 @@ outputs:
 - required_follow_up_studies
 - validation_checklist
 human_review_required: true
-version: 0.1.0
+version: 0.2.0

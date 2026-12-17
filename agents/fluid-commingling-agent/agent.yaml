@@ -9,6 +9,7 @@ context_skills:
 - neqsim-hydrate-screening
 - neqsim-wax-margin-check
 - neqsim-active-learning-surrogate
+- neqsim-water-mixing-scale-study
 coordinated_agents:
 - tie-in-screening-agent
 - flow-assurance-engineer-agent
@@ -42,4 +43,4 @@ outputs:
 - assumptions_and_limitations
 - validation_checklist
 human_review_required: true
-version: 0.2.0
+version: 0.3.0

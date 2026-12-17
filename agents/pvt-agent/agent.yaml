@@ -7,6 +7,7 @@ context_skills:
 - neqsim-benchmark-reference-data
 - neqsim-thermoml-experimental-data
 - neqsim-forward-separator-train
+- neqsim-lab-report-to-e300
 coordinated_agents:
 - fluid-characterization-agent
 supported_domains:
@@ -26,4 +27,4 @@ outputs:
 - assumptions_and_limitations
 - validation_checklist
 human_review_required: true
-version: 0.2.0
+version: 0.3.0

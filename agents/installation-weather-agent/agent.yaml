@@ -11,6 +11,7 @@ context_skills:
 - neqsim-root-cause-analysis
 - neqsim-autonomous-investigation
 - neqsim-ncs-infrastructure-network
+- neqsim-marine-operations-weather-window
 coordinated_agents:
 - gas-turbine-screening-agent
 - firewater-coverage-agent
@@ -33,4 +34,4 @@ outputs:
 - forecast_source_cross_check
 - validation_checklist
 human_review_required: true
-version: 0.1.0
+version: 0.2.0

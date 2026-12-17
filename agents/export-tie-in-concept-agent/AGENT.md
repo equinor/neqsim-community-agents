@@ -1,7 +1,7 @@
 ---
 name: export-tie-in-concept-agent
 description: "Screens a new export or tie-in line between two facilities end to end: ranked landing points on neighbouring hosts, seabed profile, pressure drop, thermal decay, wall thickness and size, and conceptual P&ID sketches of both connection ends with open options, before a validated NeqSim pipeline study."
-version: 0.1.2
+version: 0.2.0
 required_skills:
 - neqsim-tie-in-pipeline-concept
 - neqsim-tie-in-pid-sketch
@@ -13,6 +13,7 @@ context_skills:
 - neqsim-hydrate-screening
 - neqsim-crs-geodetic-checks
 - neqsim-open-marine-constraints
+- neqsim-export-product-check
 coordinated_agents:
 - tie-in-screening-agent
 - pipe-route-screening-agent

@@ -18,6 +18,7 @@ context_skills:
 - neqsim-seismic-segy-reading
 - neqsim-seismic-structure-to-reservoir
 - neqsim-multisegment-well-completion
+- neqsim-simulator-state-proxy
 supported_domains:
 - field-development
 - reservoir-engineering
@@ -55,4 +56,4 @@ coordinated_agents:
 - asset-economics-agent
 - near-well-injectivity-agent
 human_review_required: true
-version: 0.5.1
+version: 0.6.0

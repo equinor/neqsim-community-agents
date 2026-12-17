@@ -1,13 +1,14 @@
 ---
 name: pvt-agent
 description: Reviews PVT data, contaminated samples, composition and phase behavior; routes detailed Pedersen or Whitson characterization and fluid reports.
-version: 0.2.0
+version: 0.3.0
 required_skills:
 - neqsim-fluid-quality-check
 context_skills:
 - neqsim-benchmark-reference-data
 - neqsim-thermoml-experimental-data
 - neqsim-forward-separator-train
+- neqsim-lab-report-to-e300
 coordinated_agents:
 - fluid-characterization-agent
 ---

@@ -1,7 +1,7 @@
 ---
 name: process-safety-study-agent
 description: Coordinates a full process safety study of a tie-in, modification or new facility in a vendor-neutral way - scope and evidence gates, document register, HAZID, consequence, relief and flare, transient and OLGA verification, SIL, explosion CFD, QRA, HAZOP preparation, barriers and ESD cause and effect - and keeps every result at its evidence status.
-version: 0.2.0
+version: 0.3.0
 agent_type: community-coordinator
 required_skills:
 - neqsim-process-safety-study
@@ -42,6 +42,7 @@ context_skills:
 - neqsim-standard-engineering-english
 - neqsim-professional-reporting
 - neqsim-desktop-dialog-guard
+- neqsim-prose-english
 coordinated_agents:
 - process-safety-agent
 - cfd-coupling-agent

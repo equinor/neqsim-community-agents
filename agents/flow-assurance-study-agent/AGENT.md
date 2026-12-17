@@ -1,7 +1,7 @@
 ---
 name: flow-assurance-study-agent
 description: Coordinates a reviewable flow-assurance study by freezing the engineering basis, delegating calculations to existing NeqSim and OLGA specialist agents, and enforcing like-for-like validation gates.
-version: 0.1.2
+version: 0.2.0
 agent_type: community-coordinator
 required_skills: []
 context_skills:
@@ -13,6 +13,8 @@ context_skills:
 - neqsim-fluid-commingling-compatibility
 - neqsim-ccs-transport-chain
 - neqsim-final-report-writing-style
+- neqsim-flowline-solids-study
+- neqsim-prose-english
 coordinated_agents:
 - technical-document-intelligence-agent
 - pvt-agent
