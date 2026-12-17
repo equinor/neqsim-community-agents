@@ -4,7 +4,7 @@
 # consumed by the main NeqSim ecosystem.
 
 catalog_version: "1.0"
-last_updated: "2026-12-10"
+last_updated: "2026-12-15"
 trust: "community"
 
 agents:
@@ -420,6 +420,23 @@ agents:
       - process-engineering
       - rotating-equipment
       - compressor-control
+
+  - name: labyrinth-seal-study-agent
+    version: 0.1.0
+    description: "Screens straight-through compressor labyrinth or balance-piston leakage, compares five NeqSim methods and reconciles seal-gas measurements by end. Flags choking, wet gas, unsupported rotation and uncertain flow boundaries."
+    repo: "equinor/neqsim-community-agents"
+    path: "agents/labyrinth-seal-study-agent/AGENT.md"
+    agent_type: community-agent
+    status: draft
+    required_skills:
+      - neqsim-labyrinth-seal-study
+    context_skills:
+      - neqsim-rotating-equipment-design
+      - neqsim-dry-gas-seal-screening
+    supported_domains:
+      - process-engineering
+      - rotating-equipment
+      - compressor-seals
 
   - name: dynamic-process-preparation-agent
     version: "0.1.0"
@@ -1482,7 +1499,7 @@ agents:
       - screening
 
   - name: community-router-agent
-    version: "0.1.8"
+    version: "0.1.9"
     description: "Front door for the public NeqSim community agent catalog. Classifies a plain-language engineering request and routes it to the right community agent, or composes a short multi-agent pipeline when the task spans disciplines. Does no engineering itself."
     repo: "equinor/neqsim-community-agents"
     path: "agents/community-router-agent/AGENT.md"

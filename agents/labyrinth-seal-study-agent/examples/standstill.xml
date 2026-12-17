@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SealSystemConfiguration>
+  <GasComposition>
+    <EquationOfState>SRK</EquationOfState>
+    <Components>
+      <Component name="methane" mole_percent="100.0"/>
+    </Components>
+  </GasComposition>
+  <ProcessConditions>
+    <inlet_pressure_barg>3.98675</inlet_pressure_barg>
+    <outlet_pressure_barg>2.98675</outlet_pressure_barg>
+    <inlet_temperature_c>46.85</inlet_temperature_c>
+  </ProcessConditions>
+  <LabyrinthGeometry>
+    <diameter_mm>100.0</diameter_mm>
+    <clearance_mm>0.20</clearance_mm>
+    <num_teeth>5</num_teeth>
+    <pitch_mm>3.0</pitch_mm>
+    <height_mm>2.5</height_mm>
+    <tip_width_mm>0.25</tip_width_mm>
+    <method>neumann</method>
+    <rpm>0</rpm>
+    <teeth_on>stator</teeth_on>
+    <inlet_swirl_ratio>0</inlet_swirl_ratio>
+    <surface_roughness_um>0</surface_roughness_um>
+    <include_windage>false</include_windage>
+  </LabyrinthGeometry>
+</SealSystemConfiguration>

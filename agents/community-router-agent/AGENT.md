@@ -34,6 +34,7 @@ coordinated_agents:
 - heat-exchanger-condition-agent
 - hydrate-screening-agent
 - installation-weather-agent
+- labyrinth-seal-study-agent
 - ncs-ownership-equity-agent
 - ncs-production-analysis-agent
 - ncs-value-chain-agent
@@ -76,7 +77,7 @@ coordinated_agents:
 - utilities-screening-agent
 - vfp-lift-curve-agent
 - well-trajectory-anticollision-agent
-version: 0.1.8
+version: 0.1.9
 required_skills: []
 supported_domains:
 - request classification
@@ -169,6 +170,7 @@ already obvious.
 | Gas export pipeline sizing and compression | `gas-export-pipeline-agent` |
 | Separator, scrubber, unit-operation screening | `process-engineer-agent`, `process-screening-agent` |
 | Gas dehydration / TEG | `gas-treatment-agent` (screening), `teg-dehydration-agent` (NeqSim-backed) |
+| Compressor labyrinth leakage, balance-piston flow, clearance sensitivity or seal-gas meter reconciliation | `labyrinth-seal-study-agent` |
 | Compressor performance, surge, anti-surge control | `compressor-antisurge-agent`, `reciprocating-compressor-agent` |
 | Gas turbine driver rating and fuel | `gas-turbine-screening-agent` |
 | Utilities: instrument air, fuel gas, cooling water | `utilities-screening-agent` |
