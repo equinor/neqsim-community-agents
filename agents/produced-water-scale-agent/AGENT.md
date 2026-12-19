@@ -6,6 +6,7 @@ required_skills:
 - neqsim-produced-water-scale-screening
 context_skills:
 - neqsim-water-mixing-scale-study
+- neqsim-produced-water-and-solids-separation
 ---
 
 # Purpose
