@@ -1170,7 +1170,7 @@ agents:
       - standards-compliance
 
   - name: produced-water-scale-agent
-    version: "0.2.0"
+    version: "0.2.1"
     description: "Provides early-stage produced-water brine building and screening-level scale evaluation, turning ion analyses, presets, or TDS values into NeqSim-ready electrolyte ion mappings and public scale-risk indicators."
     repo: "equinor/neqsim-community-agents"
     path: "agents/produced-water-scale-agent/AGENT.md"
