@@ -1,11 +1,12 @@
 ---
 name: produced-water-scale-agent
 description: Provides early-stage produced-water brine building and screening-level scale evaluation, turning ion analyses, presets, or TDS values into NeqSim-ready electrolyte ion mappings and public scale-risk indicators.
-version: 0.2.0
+version: 0.2.1
 required_skills:
 - neqsim-produced-water-scale-screening
 context_skills:
 - neqsim-water-mixing-scale-study
+- neqsim-produced-water-and-solids-separation
 ---
 
 # Purpose
@@ -51,6 +52,19 @@ Typical outputs include:
 - Assumptions, limitations, and human review checklist
 
 # Workflow
+
+For an oil-in-water discharge question, hand off to the core `gas-processing-refining`
+agent and `neqsim-produced-water-and-solids-separation` skill. A brine analysis,
+TDS or scale index cannot establish dispersed oil. Pass the jurisdiction, field
+permit, period, dispersed oil in undiluted discharge (mg/L), corresponding
+discharged volumes (m3) and measurement or assumption source. Keep dissolved
+hydrocarbons such as BTEX separate.
+
+For Norwegian offshore discharge to sea, verify [Activities Regulations section 60](https://www.havtil.no/en/regulations/all-acts/the-activities-regulations3/XI/60/).
+In 2025-2027 both volume-weighted limits apply: 30 mg/L per calendar month
+and 15 mg/L per calendar year. From 1 January 2028 only the annual limit is
+scheduled to remain under section 60. Do not infer compliance from a single
+sample, a simulated outlet or incomplete period data.
 
 1. Confirm the screening objective and available public input data.
 2. Use `produced-water-scale-screening` to build the produced-water description from ions, a preset, or TDS.
