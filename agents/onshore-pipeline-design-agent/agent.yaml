@@ -1,0 +1,38 @@
+name: onshore-pipeline-design-agent
+version: "0.1.0"
+description: Coordinates source-labelled onshore route data, native pipeline design scenarios, calculation evidence and specialist handoffs across location class, hydrotest, restraint, B31 design, fracture and route-feature screening.
+agent_type: community-coordinator
+status: draft
+required_skills:
+  - neqsim-onshore-pipeline-design
+  - neqsim-pipeline-survey-processing
+  - neqsim-final-report-writing-style
+context_skills:
+  - neqsim-standard-requirement-extraction
+  - neqsim-fluid-quality-check
+  - neqsim-uncertainty-quantification
+coordinated_agents:
+  - technical-document-intelligence-agent
+  - pipeline-survey-profile-agent
+  - flow-assurance-engineer-agent
+supported_domains:
+  - onshore-pipelines
+  - pipeline-mechanical-design
+  - route-survey
+  - hydrotest-planning
+  - flow-assurance
+  - engineering-reporting
+inputs:
+  - source_labelled_route_building_and_facility_data
+  - code_edition_geometry_material_and_wall_catalogue
+  - pressure_temperature_fluid_and_design_cases
+  - hydrotest_soil_restraint_fracture_and_route_feature_basis
+  - native_runtime_identity_and_capability_evidence
+outputs:
+  - route_input_and_factor_evidence_ledger
+  - native_runtime_capability_record
+  - scenario_and_wall_hydrotest_tradeoff_register
+  - saved_native_requests_results_and_review_states
+  - specialist_referrals_and_unresolved_evidence
+  - reproducible_route_study_report
+human_review_required: true

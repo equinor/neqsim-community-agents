@@ -34,6 +34,11 @@ Future versions of this repository may publish agent catalog entries that can be
 
 ## Relationship to NeqSim Community Skills
 
+The [onshore pipeline design agent](agents/onshore-pipeline-design-agent/AGENT.md) coordinates
+survey evidence, native route-design scenarios and specialist handoffs for all six groups in the
+onshore implementation campaign. It verifies runtime availability and preserves source factors,
+the corrected 17/7/5/3 hydrotest regression, failed checks and review-required results.
+
 [NeqSim Community Skills](https://github.com/equinor/neqsim-community-skills) contains reusable skill definitions such as fluid quality checks, hydrate screening, and separator modelling.
 
 Agents use those skills as building blocks. Skills describe focused capabilities; agents combine one or more skills into complete engineering workflows with inputs, outputs, examples, validation checklists, and review expectations.

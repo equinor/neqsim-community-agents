@@ -4,10 +4,36 @@
 # consumed by the main NeqSim ecosystem.
 
 catalog_version: "1.0"
-last_updated: "2026-12-15"
+last_updated: "2026-12-20"
 trust: "community"
 
 agents:
+  - name: onshore-pipeline-design-agent
+    version: "0.1.0"
+    description: Coordinates source-labelled onshore route data, native pipeline design scenarios, calculation evidence and specialist handoffs across location class, hydrotest, restraint, B31 design, fracture and route-feature screening.
+    repo: equinor/neqsim-community-agents
+    path: agents/onshore-pipeline-design-agent/AGENT.md
+    required_skills:
+      - neqsim-onshore-pipeline-design
+      - neqsim-pipeline-survey-processing
+      - neqsim-final-report-writing-style
+    context_skills:
+      - neqsim-standard-requirement-extraction
+      - neqsim-fluid-quality-check
+      - neqsim-uncertainty-quantification
+    coordinated_agents:
+      - technical-document-intelligence-agent
+      - pipeline-survey-profile-agent
+      - flow-assurance-engineer-agent
+    supported_domains:
+      - onshore-pipelines
+      - pipeline-mechanical-design
+      - route-survey
+      - hydrotest-planning
+      - flow-assurance
+      - engineering-reporting
+    agent_type: community-coordinator
+
   - name: engineering-3d-illustration-agent
     version: 0.1.0
     description: Creates traceable 3D illustrations from NeqSim results, process models, DEXPI, plant layouts and solved OpenFOAM fields. Selects a rendering or CAD backend, marks tie-in scope and records assumed geometry, units, sources and scale changes.
