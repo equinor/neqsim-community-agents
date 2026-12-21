@@ -59,8 +59,7 @@ After installation the agents appear in GitHub Copilot Chat:
 
 ## 2. Agent catalog
 
-The repository contains **79 agents**. They are grouped below by the engineering
-question they answer.
+Agents are grouped below by the engineering question they answer.
 
 ### 2.1 Fluids, PVT and characterization
 
@@ -194,6 +193,7 @@ question they answer.
 | Agent | What it does |
 |-------|--------------|
 | `technical-document-intelligence-agent` | Classifies mixed engineering documents and images and produces source-traceable evidence packages before analysis. |
+| [human-writing-agent](../agents/human-writing-agent/README.md) | Edits an existing English draft for a natural voice or reviews it without rewriting. Flags unsupported claims and preserves technical meaning. |
 
 ---
 

@@ -1,7 +1,7 @@
 name: community-router-agent
 agent_type: community-coordinator
 description: Front door for the public NeqSim community agent catalog. Classifies a plain-language engineering request and routes it to the right community agent, or composes a short multi-agent pipeline when the task spans disciplines. Does no engineering itself.
-version: 0.2.0
+version: 0.3.0
 required_skills: []
 context_skills:
 - neqsim-plugin-status
@@ -36,6 +36,7 @@ coordinated_agents:
 - gas-treatment-agent
 - gas-turbine-screening-agent
 - heat-exchanger-condition-agent
+- human-writing-agent
 - hydrate-screening-agent
 - installation-weather-agent
 - labyrinth-seal-study-agent

@@ -1,0 +1,23 @@
+name: human-writing-agent
+description: Edits English reports, technical notes, emails, presentations, executive summaries and documentation for a natural voice. Reviews repeated reasoning across sections and flags unsupported claims while preserving evidence, uncertainty and safety wording.
+version: 0.4.0
+agent_type: community-agent
+status: draft
+required_skills:
+- neqsim-final-report-writing-style
+- neqsim-prose-english
+- neqsim-standard-engineering-english
+supported_domains:
+- engineering-reporting
+- technical-editing
+inputs:
+- draft_text_or_document
+- editorial_mode
+- audience_and_purpose
+- supporting_evidence
+- protected_wording_and_template
+outputs:
+- revised_text_in_edit_mode
+- editorial_findings
+- unresolved_questions_for_human_review
+human_review_required: true
