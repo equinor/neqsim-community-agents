@@ -1,6 +1,6 @@
 name: human-writing-agent
-description: Edits English reports, technical notes, emails, presentations, executive summaries and documentation for a natural voice. Reviews repeated reasoning across sections and flags unsupported claims while preserving evidence, uncertainty and safety wording.
-version: 0.4.0
+description: Edits or reviews English drafts. Defaults to objective, evidence-led prose in engineering reports and adapts to papers, presentations and correspondence. Checks consistency across sections while preserving uncertainty, responsibility and safety wording.
+version: 0.5.0
 agent_type: community-agent
 status: draft
 required_skills:
@@ -14,6 +14,7 @@ inputs:
 - draft_text_or_document
 - editorial_mode
 - audience_and_purpose
+- optional_writing_sample
 - supporting_evidence
 - protected_wording_and_template
 outputs:
