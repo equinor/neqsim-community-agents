@@ -24,6 +24,29 @@ warnings and the context readers need in a standalone summary.
 argument, where to keep it and what evidence each passage adds.
 ```
 
+## Professional report voice
+
+Engineering reports default to an objective voice. The editor puts the
+finding first, keeps its source clear and checks the revised sections
+together before returning them. It does not ban personal pronouns.
+
+**Draft:** We simulated two compression ratios. We found that the model
+predicted a discharge temperature of 125 degC at the lower ratio and
+148 degC at the higher ratio. We did not assess part-load operation.
+
+**Edit:** The model predicted a discharge temperature of 125 degC at the
+lower compression ratio and 148 degC at the higher ratio. Part-load
+operation was not assessed.
+
+In an email, "I will send the test results by Friday" should stay personal.
+In a paper, follow the journal's conventions for describing the authors'
+contribution. You can supply a short style sample from the same kind of
+document. Its details do not become evidence for the draft.
+
+The [document voice rules](AGENT.md#document-voice) draw on
+[Humanizer](https://github.com/blader/humanizer) for matching the audience
+and checking the edit itself. No external skill installation is needed.
+
 ## Example: reporting a simulation result
 
 In this synthetic study, the model compares two operating strategies at the

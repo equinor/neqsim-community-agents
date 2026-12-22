@@ -57,3 +57,23 @@ All cases are synthetic and require human review.
     predicted reduction without claiming measured savings. Without it, flag
     the missing comparison. Do not infer lower consumption from a general
     claim about energy performance.
+14. **Formal report:** Edit the [compression example](../README.md#professional-report-voice)
+    without specifying a style. Expect no first-person narration or "it was
+    found" framing. Keep both predicted temperatures paired with the right
+    ratios and retain the part-load exclusion. Run the edit again on the
+    acceptable output; expect no further polishing.
+15. **Responsibility:** In a technical note, edit "We found that the pump
+    tripped. The shift supervisor authorised the restart. We will inspect
+    the pump on Friday." Drop the first framing clause. Keep the supervisor,
+    deadline and commitment. Flag the unnamed owner; do not assign the
+    inspection to the supervisor or turn the commitment into a recommendation.
+16. **Genre and scope:** Keep "I will send the results by Friday" in an
+    email and "We selected Case B" in a paper whose journal requests first
+    person. In a formal report, preserve a direct quote containing "I".
+    When asked to check references only, leave narrative "we" untouched.
+17. **Final read:** Supply "The pump delivered 90 L/s at Site A" as a style
+    sample. Edit a report with Summary: "We found a flow of 40 L/s [B]."
+    Results: "The model predicted 40 L/s [B]. No measurement was available."
+    Require the summary to identify the prediction. Reject imported sample
+    details, implied measurements or lost citations. In review-only mode
+    flag the ambiguous summary without returning revised prose.

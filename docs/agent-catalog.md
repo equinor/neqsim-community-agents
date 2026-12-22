@@ -193,7 +193,7 @@ Agents are grouped below by the engineering question they answer.
 | Agent | What it does |
 |-------|--------------|
 | `technical-document-intelligence-agent` | Classifies mixed engineering documents and images and produces source-traceable evidence packages before analysis. |
-| [human-writing-agent](../agents/human-writing-agent/README.md) | Edits an existing English draft for a natural voice or reviews it without rewriting. Flags unsupported claims and preserves technical meaning. |
+| [human-writing-agent](../agents/human-writing-agent/README.md) | Edits or reviews existing drafts. Defaults to objective engineering prose, checks consistency across sections and preserves technical meaning and responsibility. |
 
 ---
 

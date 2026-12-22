@@ -4,7 +4,7 @@
 # consumed by the main NeqSim ecosystem.
 
 catalog_version: "1.0"
-last_updated: "2026-12-21"
+last_updated: "2026-12-22"
 trust: "community"
 
 agents:
@@ -70,8 +70,8 @@ agents:
     agent_type: community-agent
 
   - name: human-writing-agent
-    version: "0.4.0"
-    description: Edits English reports, technical notes, emails, presentations, executive summaries and documentation for a natural voice. Reviews repeated reasoning across sections and flags unsupported claims while preserving evidence, uncertainty and safety wording.
+    version: "0.5.0"
+    description: Edits or reviews English drafts. Defaults to objective, evidence-led prose in engineering reports and adapts to papers, presentations and correspondence. Checks consistency across sections while preserving uncertainty, responsibility and safety wording.
     repo: equinor/neqsim-community-agents
     path: agents/human-writing-agent/AGENT.md
     required_skills:

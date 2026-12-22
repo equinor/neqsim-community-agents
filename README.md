@@ -172,7 +172,7 @@ Each catalog entry maps to a harness `Agent` (name, description, `allowed_skills
 
 | Agent | Purpose | Required skills |
 | --- | --- | --- |
-| [Human Writing Agent](agents/human-writing-agent/README.md) | Edits an existing English draft for a natural voice or flags issues without rewriting | `neqsim-final-report-writing-style`, `neqsim-prose-english`, `neqsim-standard-engineering-english` |
+| [Human Writing Agent](agents/human-writing-agent/README.md) | Edits engineering reports for an objective voice or reviews existing drafts without rewriting | `neqsim-final-report-writing-style`, `neqsim-prose-english`, `neqsim-standard-engineering-english` |
 | [PVT Agent](agents/pvt-agent/README.md) | Fluid characterization, composition checks, phase behavior evaluation, and thermodynamic analysis | `neqsim-fluid-quality-check` |
 | [Hydrate Screening Agent](agents/hydrate-screening-agent/README.md) | Preliminary hydrate risk assessment and MEG loop sizing | `neqsim-hydrate-screening`, `neqsim-meg-loop` |
 | [Subsea Illustration Agent](agents/subsea-illustration-agent/README.md) | Deterministic 3D illustrations of a subsea development with design data and a quality verdict per picture | `neqsim-subsea-3d-illustration` |
