@@ -32,6 +32,6 @@ outputs:
 - validation_checklist
 - gas_export_availability_window
 human_review_required: true
-version: 0.2.0
+version: 0.2.1
 context_skills:
 - neqsim-norwegian-continental-shelf-data

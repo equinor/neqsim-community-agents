@@ -154,7 +154,7 @@ agents:
       - pvt-regression
 
   - name: e300-fluid-agent
-    version: "0.2.0"
+    version: "0.2.1"
     description: "Reads Eclipse E300 files into NeqSim fluids, writes NeqSim fluids to E300, and adds water with the public PVTsim water parameters."
     repo: "equinor/neqsim-community-agents"
     path: "agents/e300-fluid-agent/AGENT.md"
@@ -168,7 +168,7 @@ agents:
       - fluid-io
 
   - name: hydrate-screening-agent
-    version: "0.2.1"
+    version: "0.2.2"
     description: "Performs preliminary hydrate risk assessment and, where MEG is the inhibitor, sizes the MEG loop with NeqSim (lean MEG rate to a hydrate margin, regeneration duty, salt build-up and reclaimer slipstream)."
     repo: "equinor/neqsim-community-agents"
     path: "agents/hydrate-screening-agent/AGENT.md"
@@ -220,7 +220,7 @@ agents:
       - lifetime-screening
 
   - name: tie-in-screening-agent
-    version: "0.3.0"
+    version: "0.3.1"
     description: Provides early-stage screening of tie-in opportunities with fluid, flow assurance, and process checks.
     repo: equinor/neqsim-community-agents
     path: agents/tie-in-screening-agent/AGENT.md
@@ -470,7 +470,7 @@ agents:
       - standards-compliance
 
   - name: compressor-antisurge-agent
-    version: "0.1.0"
+    version: "0.1.1"
     description: "Helps set up anti-surge recycle control for a centrifugal compressor in NeqSim, including compressor chart generation, steady-state recycle initialization, dynamic AntiSurgeController use, and CompressorAntiSurgeApplication topology binding for hot/cold recycle valves and speed runback."
     repo: "equinor/neqsim-community-agents"
     path: "agents/compressor-antisurge-agent/AGENT.md"
@@ -1150,7 +1150,7 @@ agents:
       - energy
 
   - name: gas-export-pipeline-agent
-    version: 0.2.0
+    version: 0.2.1
     description: Performs preliminary gas-export pipeline screening by chaining line velocity, pressure drop, and export compression power checks.
     repo: equinor/neqsim-community-agents
     path: agents/gas-export-pipeline-agent/AGENT.md
@@ -1168,7 +1168,7 @@ agents:
     agent_type: community-agent
 
   - name: subsea-cooldown-agent
-    version: "0.1.0"
+    version: "0.1.1"
     description: "Provides early-stage subsea flowline and riser cooldown screening that checks no-touch time against public hydrate-margin guidelines."
     repo: "equinor/neqsim-community-agents"
     path: "agents/subsea-cooldown-agent/AGENT.md"
@@ -1210,7 +1210,7 @@ agents:
       - standards-compliance
 
   - name: produced-water-scale-agent
-    version: "0.2.1"
+    version: "0.2.2"
     description: "Provides early-stage produced-water brine building and screening-level scale evaluation, turning ion analyses, presets, or TDS values into NeqSim-ready electrolyte ion mappings and public scale-risk indicators."
     repo: "equinor/neqsim-community-agents"
     path: "agents/produced-water-scale-agent/AGENT.md"
@@ -1387,7 +1387,7 @@ agents:
       - study-coordination
 
   - name: production-optimization-agent
-    version: "0.2.0"
+    version: "0.2.1"
     description: "Performs early-stage production-optimization screening that searches operating setpoints (separation pressures, compressor discharge, routing) for higher throughput or lower compression power while respecting public capacity and operating-window guidelines."
     repo: "equinor/neqsim-community-agents"
     path: "agents/production-optimization-agent/AGENT.md"
@@ -1413,7 +1413,7 @@ agents:
       - operating-limits
 
   - name: debottlenecking-agent
-    version: "0.2.0"
+    version: "0.2.1"
     description: "Screens a simple process train to identify the most likely capacity bottleneck — separator capacity, compressor operating window, line velocity, or line pressure drop — and ranks units by public screening-level utilization before a validated NeqSim study."
     repo: "equinor/neqsim-community-agents"
     path: "agents/debottlenecking-agent/AGENT.md"

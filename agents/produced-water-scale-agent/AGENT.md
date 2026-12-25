@@ -1,7 +1,7 @@
 ---
 name: produced-water-scale-agent
 description: Provides early-stage produced-water brine building and screening-level scale evaluation, turning ion analyses, presets, or TDS values into NeqSim-ready electrolyte ion mappings and public scale-risk indicators.
-version: 0.2.1
+version: 0.2.2
 required_skills:
 - neqsim-produced-water-scale-screening
 context_skills:
@@ -70,7 +70,7 @@ sample, a simulated outlet or incomplete period data.
 2. Use `produced-water-scale-screening` to build the produced-water description from ions, a preset, or TDS.
 3. Emit the NeqSim-ready electrolyte ion mapping and check charge balance and ionic strength.
 4. Run screening-level scale saturation indices for the standalone water.
-5. If a second water is provided, sweep mixing fractions and report worst-case scale incompatibility.
+5. If a second water is provided, sweep mixing fractions and report worst-case scale incompatibility with the `warnings` of the sweep. The pH of a mix is solved for a closed system: do not average pH, and rescreen calcite with a measured or calculated pH where CO2 leaves the water.
 6. Optionally produce public corrosion flags from CO2 and H2S content.
 7. Summarize major uncertainties and required studies.
 8. Generate a reproducible produced-water scale screening report outline.
@@ -90,7 +90,7 @@ Use public synthetic data to screen produced water for scale. Build a formation 
 
 - Inputs are public, synthetic, or approved for open-source use.
 - The agent performs early-stage screening and does not establish adequacy or compliance.
-- Scale indices use a public Davies-activity screening method, not a validated electrolyte equation of state.
+- Scale indices use a public Pitzer activity model at 25 °C up to 6 mol/kg ionic strength, not a validated electrolyte equation of state. Above that the risk is `unknown`; use NeqSim `checkScalePotential`, also for other temperatures.
 - Ion analyses, presets, and TDS values are representative public or synthetic data.
 - Follow-up studies and qualified review are required before any design or operating decision.
 
@@ -107,7 +107,7 @@ Use public synthetic data to screen produced water for scale. Build a formation 
 
 - Screening objective is documented.
 - Water source (ions, preset, or TDS) and conditions are stated.
-- Charge-balance and ionic-strength warnings are reviewed.
+- Charge-balance, temperature and ionic-strength warnings are reviewed.
 - Scale screening method and its limitations are documented.
 - Mixing-incompatibility assumptions and fraction range are stated.
 - Required follow-up studies are listed.
