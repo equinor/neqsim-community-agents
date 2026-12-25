@@ -1,7 +1,7 @@
 ---
 name: debottlenecking-agent
 description: "Screens a simple process train to identify the most likely capacity bottleneck \u2014 separator capacity, compressor operating window, line velocity, or line pressure drop \u2014 and ranks units by public screening-level utilization before a validated NeqSim study."
-version: 0.2.0
+version: 0.2.1
 required_skills:
 - neqsim-separator-modelling
 - neqsim-compressor-operating-window-check
@@ -40,6 +40,9 @@ quantitative decision.
 - Target throughput or rate-increase scenario to screen.
 - Line geometry for main lines (inside diameter, length) where pressure drop or
   velocity is relevant.
+- Separator inner diameter, length, orientation and, when known, the K factor of the
+  installed internals.
+- Inlet pressure and required arrival pressure for lines above about 1 km.
 - Public or synthetic fluid composition (mole fractions, normalized).
 - Optional design limits (separator capacity, compressor surge/stonewall, velocity
   or pressure-drop guidelines).
@@ -56,11 +59,14 @@ quantitative decision.
 
 1. Restate the train, target throughput, and any design limits.
 1a. When capital is proposed on a unit, use the context skill `ageing-life-extension-screening` to check the unit's technical life against the payback period (design life, programme validity, life-limiting populations) and flag any unit whose end of life precedes payback.
-2. Use `separator-modelling` to screen separator gas/liquid capacity utilization.
+2. Use `separator-modelling` with the real vessel size to screen separator gas/liquid
+   capacity utilization. Without a size the skill returns only the needed diameter: leave
+   that separator out of the ranking and list the missing size as a data gap.
 3. Use `compressor-operating-window-check` to screen compressor window margin.
 4. Use `line-velocity-check` to screen main-line velocities against guidelines.
 5. Use `pressure-drop-screening` to screen line pressure gradients.
-6. Rank units by approximate utilization and identify the tightest constraint.
+6. Rank units by approximate utilization and identify the tightest constraint. For a full
+   process model, take the utilization from NeqSim `runProcess` instead.
 7. Suggest candidate debottlenecking directions for the limiting unit.
 8. Document assumptions, limitations, and human-review requirements.
 9. Recommend a validated NeqSim capacity study for the decision. Once the limiting

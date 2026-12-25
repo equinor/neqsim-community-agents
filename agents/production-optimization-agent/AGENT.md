@@ -1,7 +1,7 @@
 ---
 name: production-optimization-agent
 description: Performs early-stage production-optimization screening that searches operating setpoints (separation pressures, compressor discharge, routing) for higher throughput or lower compression power while respecting public capacity and operating-window guidelines.
-version: 0.2.0
+version: 0.2.1
 required_skills:
 - neqsim-separator-modelling
 - neqsim-compressor-operating-window-check
@@ -60,7 +60,9 @@ NeqSim optimization run for any quantitative decision.
 # Workflow
 
 1. Restate the train, decision variables, ranges, objective, and constraints.
-2. Use `separator-modelling` to screen separator capacity at candidate pressures.
+2. Use `separator-modelling` with the real vessel size to screen separator capacity at
+   candidate pressures. Without a size there is no utilization: treat separator capacity
+   as not evaluated, not as available.
 3. Use `production-network-routing` to screen routing and arrival-pressure effects.
 4. Use `compressor-operating-window-check` to confirm candidate setpoints keep the
    compressor inside its surge/stonewall window.

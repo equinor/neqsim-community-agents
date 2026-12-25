@@ -1,7 +1,7 @@
 ---
 name: e300-fluid-agent
 description: Reads Eclipse E300 files into NeqSim fluids, writes NeqSim fluids to E300, and adds water with the public PVTsim water parameters.
-version: 0.2.0
+version: 0.2.1
 required_skills:
 - neqsim-e300-fluid-io
 context_skills:
@@ -26,7 +26,8 @@ Use this agent when an engineer needs to:
 - Export a NeqSim fluid to an E300 file for PVTsim or Eclipse
 - Add water to a dry fluid or E300 file using the public PVTsim water parameters
   (volume shift 0.084004, parachor 10.0, binary interaction parameter 0.5)
-- Reproduce a PVTsim `*_water.e300` file from a base E300 file
+- Reproduce a PVTsim `*_water.e300` file from a base E300 file (`pvtsim_omegaa=True`)
+- Convert a deck in FIELD units to METRIC
 - Inspect or document the E300 keyword layout and confirm NeqSim can read a file
 
 # Inputs
@@ -57,7 +58,10 @@ Typical outputs include:
    Peng-Robinson files with explicit or tuned `OMEGAB` values, use
    `EclipseFluidReadWrite.readWithPrOmegaB(String)`; the historical
    `read(String)` method does not apply that section.
-3. When water is required, add it with the public PVTsim water parameters.
+   Pass on every warning from the skill: it names keywords that could not be carried over.
+3. When water is required, add it with the public PVTsim water parameters. `OMEGAA`
+   follows the equation of state of the deck. A PVTsim file has 0.42748 for water also
+   with Peng-Robinson, which gives a 50 to 75 % too high water vapour pressure.
 4. Write the resulting E300 file and confirm it reloads in NeqSim.
 5. Set `setMixingRule("classic")` before any NeqSim property calculation.
 6. Document components, EOS, water treatment, assumptions, and limitations.
@@ -101,6 +105,7 @@ needs human review before the fluid is used for engineering decisions.
   parachor 10.0.
 - Water binary interaction parameter is 0.5 (or the chosen value) against all
   components.
+- `OMEGAA` of water is 0.45724 for Peng-Robinson and 0.42748 for Soave-Redlich-Kwong.
 - A written E300 file reloads in NeqSim without error.
 - `setMixingRule("classic")` is set before NeqSim property calculations.
 - Assumptions and limitations are included in the output.

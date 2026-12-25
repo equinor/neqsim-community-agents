@@ -34,4 +34,4 @@ outputs:
 - assumptions-and-limitations
 - neqsim-optimization-recommendation
 human_review_required: true
-version: 0.2.0
+version: 0.2.1

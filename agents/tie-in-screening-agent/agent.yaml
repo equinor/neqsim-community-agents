@@ -52,4 +52,4 @@ outputs:
 - nearby_tie_in_discovery_candidates
 - gas_export_availability_context
 human_review_required: true
-version: 0.3.0
+version: 0.3.1
