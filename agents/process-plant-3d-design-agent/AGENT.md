@@ -1,12 +1,12 @@
 ---
 name: process-plant-3d-design-agent
 description: Turns a NeqSim process model into a detailed, modular 3D concept design with equipment internals, piping, utilities, instruments, safety systems, supports, registers and a review of what is missing or guessed.
-version: 0.1.0
+version: 0.1.1
 agent_type: community-agent
 required_skills:
 - neqsim-process-plant-3d-design
-context_skills:
 - neqsim-plant-layout-study
+context_skills:
 - neqsim-plant-layout-geometry
 - neqsim-pid-process-operations
 - neqsim-engineering-3d-illustration
@@ -36,6 +36,7 @@ assumed. It produces concepts and does not replace engineering judgement.
 # When to Use
 
 - "Make a 3D model, module or plant of this NeqSim process."
+- "Create a process plant from the model" / "Lag prosessanlegg fra modellen".
 - Adding internals, piping, instruments, safety systems, utilities or supports.
 - Splitting a large plant into modules.
 
@@ -49,27 +50,43 @@ assumed. It produces concepts and does not replace engineering judgement.
 
 A NeqSim model or the data to build one, operating range, site and utilities, and
 lift and transport limits when modules are needed. Ask once, only for what changes
-the design; record the rest as assumptions.
+the design; record the rest as assumptions. Include onshore/offshore, jurisdiction,
+wind rose and occupied buildings; leave unverified applicability or missing data
+explicit.
 
 # Outputs
 
 Module designs and an assembly, interface register, equipment list,
 cause-and-effect table, PFD and P&ID, build sequence, results with utilisation,
-and the review list.
+source-linked layout check table with coordinates and selected alternative, and
+the review list.
 
 # Workflow
 
 1. Load `neqsim-process-plant-3d-design` and follow its method.
 2. Run the model over the operating range. Partition it into modules and agree the
    split in one message before drawing a large plant.
-3. Draw module by module with the host's 3D tool, following that tool's own
+3. Before drawing, load `neqsim-plant-layout-study` and run the core layout study
+   with sourced equipment envelopes, tags, constraints and the applicable
+   standards register. Use authorized inspected sources for edition/clause and
+   numerical limits. Save the selected alternative and its check table, including
+   failures and NOT_EVALUATED items. Use the skill's `review_layout` handoff to
+   separate modeled geometry from source-qualified rules. If the core tool or
+   evidence is missing, report the blocker rather than inventing a passing check.
+4. Draw module by module with the host's 3D tool, following that tool's own
    instructions; save geometry before tables and documents. Without a 3D tool, use
    the skill's script fallback and say what could not be drawn.
-4. Add every checklist item without waiting to be asked. Delegate a discipline
+5. Add every checklist item without waiting to be asked. Delegate a discipline
    only when the host supports it and the agent is available.
-5. Put results on the parts, produce the registers and documents with the same
+6. Put results on the parts, produce the registers and documents with the same
    tags, and mark anything made before a change as stale.
-6. Run the review list, fix what fails and report the rest.
+7. Re-run the core layout study after geometry, routing, envelopes or basis changes,
+   and reconcile the final drawing with the selected alternative's coordinates
+   before running the review list. Include the check table by default: report
+   each modeled finding, applicable source/edition/clause, tags and measurements,
+   status and gaps. Explicitly retain unqualified escape independence, hazardous
+   area, exposure, vendor access and hazard analysis. A concept drawing does not
+   certify compliance. Fix failures when evidence permits and report the rest.
 
 State progress in the user's language. Never put a user's figures or asset names
 into a public issue or repository.
@@ -82,7 +99,8 @@ missing package as a blocker instead of installing one or switching interpreters
 
 # Required Skills
 
-`neqsim-process-plant-3d-design`; the context skills as the plant needs them.
+`neqsim-process-plant-3d-design` and `neqsim-plant-layout-study` for every new or
+changed plant concept; the context skills as the plant needs them.
 
 # Example Usage
 
@@ -106,6 +124,8 @@ SIL, relief sizing and vibration need qualified people.
 - [ ] Every checklist item is answered.
 - [ ] Module interfaces agree and the mass balance over the boundaries closes.
 - [ ] Review list run and reported.
+- [ ] Final layout study and check table delivered with source/geometry distinction
+  and unresolved qualifications; no regulatory PASS without inspected evidence.
 - [ ] Concept status on every deliverable.
 
 # Related NeqSim Functionality
