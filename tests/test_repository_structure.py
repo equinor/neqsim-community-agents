@@ -119,6 +119,10 @@ EXPECTED_AGENTS = {
     "engineering-3d-illustration-agent": [
         "neqsim-engineering-3d-illustration",
     ],
+    "process-plant-3d-design-agent": [
+        "neqsim-process-plant-3d-design",
+        "neqsim-plant-layout-study",
+    ],
     "concept-selection-agent": [
         "neqsim-resource-classification-screening",
         "neqsim-capex-opex-screening",
