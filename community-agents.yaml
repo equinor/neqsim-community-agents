@@ -34,8 +34,8 @@ agents:
       - engineering-reporting
     agent_type: community-coordinator
   - name: process-plant-3d-design-agent
-    version: 0.1.1
-    description: Turns a NeqSim process model into a detailed, modular 3D concept design with equipment internals, piping, utilities, instruments, safety systems, supports, registers and a review of what is missing or guessed.
+    version: 0.2.0
+    description: Turns a NeqSim process model into a detailed, modular 3D concept design with equipment internals, piping, utilities, instruments, safety systems, supports, registers and a review of what is missing or guessed. Reviews affected pipe runs when equipment moves in an existing layout.
     repo: equinor/neqsim-community-agents
     path: agents/process-plant-3d-design-agent/AGENT.md
     required_skills:
