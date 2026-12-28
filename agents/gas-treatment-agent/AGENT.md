@@ -1,12 +1,13 @@
 ---
 name: gas-treatment-agent
 description: Provides early-stage gas treatment screening that checks gas water content and dehydration against a sales-gas spec and estimates single-stage compression power.
-version: 0.1.0
+version: 0.2.0
 required_skills:
 - neqsim-water-dewpoint-dehydration-screening
 - neqsim-compressor-power-screening
 context_skills:
 - neqsim-adsorbent-capillary-condensation-screening
+- neqsim-export-product-check
 ---
 
 # Purpose

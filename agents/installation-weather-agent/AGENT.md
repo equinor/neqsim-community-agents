@@ -13,7 +13,8 @@ context_skills:
 - neqsim-root-cause-analysis
 - neqsim-autonomous-investigation
 - neqsim-ncs-infrastructure-network
-version: 0.1.0
+- neqsim-marine-operations-weather-window
+version: 0.2.0
 required_skills:
 - neqsim-weather-data
 ---

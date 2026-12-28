@@ -1,5 +1,9 @@
 # Fluid Characterization Agent
 
+For laboratory work specify **Pedersen** or **Whitson**. The [detailed route](AGENT.md#workflow)
+uses the NeqSim PVT study toolkit for reports and replay, not the single-factor
+screen below. Unresolved contamination stops the model but not the QC report.
+
 The Fluid Characterization Agent assists with a reproducible, factor-driven
 fluid characterization workflow using NeqSim and four community skills:
 `fluid-quality-check`, `pseudocomponent-split-characterization`,

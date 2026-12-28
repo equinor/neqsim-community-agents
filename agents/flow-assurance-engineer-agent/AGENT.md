@@ -5,7 +5,8 @@ context_skills:
 - neqsim-co2-corrosion-profile
 - neqsim-meg-loop
 - neqsim-ccs-transport-chain
-version: 0.1.2
+- neqsim-flowline-solids-study
+version: 0.2.0
 required_skills:
 - neqsim-hydrate-margin-check
 - neqsim-wax-margin-check

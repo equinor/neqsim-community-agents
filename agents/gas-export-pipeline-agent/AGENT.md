@@ -1,7 +1,7 @@
 ---
 name: gas-export-pipeline-agent
 description: Performs preliminary gas-export pipeline screening by chaining line velocity, pressure drop, and export compression power checks.
-version: 0.2.0
+version: 0.2.1
 agent_type: community-agent
 required_skills:
 - neqsim-line-velocity-check
@@ -47,7 +47,8 @@ Typical inputs include:
 Typical outputs include:
 
 - Line-velocity screening result against erosional and recommended limits
-- Pressure-drop screening result against a recommended gradient guideline
+- Pressure-drop screening result: outlet pressure against the required arrival
+  pressure, or the length where the pressure runs out
 - Indicative export-compression power estimate
 - Optionally, a gas-export availability window: peak concurrent unavailable
   capacity (MSm3/d) with Gassco's uncertainty band and available capacity at
@@ -63,8 +64,8 @@ Check the installed NCS skill for the named Sodir and UMM helpers before use. If
 
 1. Confirm the export flow rate, line geometry, and inlet and export pressures.
 2. Use `line-velocity-check` to screen the line velocity against erosional and recommended limits.
-3. Use `pressure-drop-screening` to estimate the single-phase pressure drop and compare it to a recommended gradient guideline.
-4. Use `compressor-power-screening` to estimate the export-compression power for the required pressure rise.
+3. Use `pressure-drop-screening` with `inlet_pressure` and `required_arrival_pressure`, and velocity and density at the inlet. Ask for both pressures; the plant-piping gradient guideline does not apply to an export line. A `not-feasible` answer means the line needs more pressure than it has. When the drop is above 10 % of the inlet pressure, confirm it with NeqSim `PipeBeggsAndBrills`.
+4. Use `compressor-power-screening` to estimate the export-compression power for the required pressure rise. Suction temperature is in kelvin.
 5. For an NCS export route with a saved Gassco UMM export, use
    `norwegian-continental-shelf-data` `parse_umm_csv()` / `parse_umm_atom()` and
    `capacity_impact()` to report the availability window for the export asset.

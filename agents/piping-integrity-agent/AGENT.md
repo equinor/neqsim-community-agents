@@ -1,7 +1,7 @@
 ---
 name: piping-integrity-agent
 description: Provides early-stage piping integrity screening that checks line velocity, pressure drop, wall thickness, flow-induced vibration and internal CO2 corrosion along a flowline against public guidelines.
-version: 0.3.0
+version: 0.4.0
 required_skills:
 - neqsim-line-velocity-check
 - neqsim-pressure-drop-screening
@@ -9,6 +9,10 @@ required_skills:
 - neqsim-flow-induced-vibration-screening
 - neqsim-co2-corrosion-profile
 - neqsim-thermowell-wake-frequency
+context_skills:
+- neqsim-polymeric-flowline-screening
+- neqsim-subsea-hot-tap-screening
+- neqsim-standard-equipment-sizes
 ---
 
 # Purpose

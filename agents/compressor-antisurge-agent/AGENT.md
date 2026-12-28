@@ -1,7 +1,7 @@
 ---
 name: compressor-antisurge-agent
 description: Helps set up anti-surge recycle control for a centrifugal compressor in NeqSim, including compressor chart generation, steady-state recycle initialization, dynamic AntiSurgeController use, and CompressorAntiSurgeApplication topology binding for hot/cold recycle valves and speed runback.
-version: 0.1.0
+version: 0.1.1
 required_skills:
 - neqsim-compressor-antisurge-recycle
 ---
@@ -47,7 +47,7 @@ Typical inputs include:
 Typical outputs include:
 
 - Whether a compressor chart must be generated (surge and stonewall curves)
-- Surge-margin indicator and in-surge flag
+- Surge margin before and after recycle, and in-surge flag
 - Recommended screening recycle flow and total suction flow
 - Recycle warning level (`ok`, `recycle`, `surge`)
 - The NeqSim anti-surge recycle wiring pattern to apply
@@ -60,7 +60,7 @@ Typical outputs include:
 
 1. Confirm the screening objective and available compressor input data.
 2. Determine whether a vendor compressor chart is available; if not, explain how to generate a NeqSim chart with surge and stonewall curves from the design point.
-3. Use `compressor-antisurge-recycle` to estimate the surge margin and recommended recycle flow for the operating point.
+3. Use `compressor-antisurge-recycle` to estimate the surge margin and the recycle flow that restores the wanted margin (`min_surge_margin`). Do not report `next_iteration_recycle_flow` as the recycle needed. When a chart exists, recommend `AntiSurgeRecycleCalculator`, because the surge flow moves a little with the recycle.
 4. Select the NeqSim implementation path: `AntiSurgeRecycleCalculator` for steady-state initialization, the legacy splitter/calculator topology for existing splitter-based flowsheets, `AntiSurgeController` for a single dynamic PI recycle valve, or `CompressorAntiSurgeApplication` when the study needs hot/cold recycle split, startup/trip sequencing, diagnostics, speed runback, and direct writeback to real topology objects.
 5. For dynamic (transient) studies, point to NeqSim's `AntiSurgeController` (reverse-acting PI on distance to surge driving a recycle valve), `CompressorAntiSurgeApplication.bindTopology(...)` / `runDynamicStep(...)`, and the reproducible `AntiSurgeDynamicBenchmark`, and flag the deep-surge gotchas (a fixed-factor `Splitter` denies the valve recycle authority; `getDistanceToSurge()` clamps at -1.0 in deep surge and the steady solver cannot recover; aggressive gains can cause a flash `NaN`).
 6. Summarize major uncertainties and required studies.

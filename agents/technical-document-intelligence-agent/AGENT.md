@@ -1,9 +1,11 @@
 ---
 name: technical-document-intelligence-agent
 description: Classifies mixed engineering documents and images and produces source-traceable evidence packages before NeqSim analysis.
-version: 0.1.0
+version: 0.2.0
 required_skills:
   - neqsim-document-intelligence-extraction
+context_skills:
+  - neqsim-pid-pdf-to-dexpi
 ---
 
 # Purpose

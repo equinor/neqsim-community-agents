@@ -55,6 +55,7 @@ EXPECTED_AGENTS = {
         "neqsim-document-intelligence-extraction",
     ],
     "pvt-agent": ["neqsim-fluid-quality-check"],
+    "subsea-illustration-agent": ["neqsim-subsea-3d-illustration"],
     "hydrate-screening-agent": ["neqsim-hydrate-screening"],
     "tie-in-screening-agent": [
         "neqsim-fluid-quality-check",
@@ -74,6 +75,7 @@ EXPECTED_AGENTS = {
         "neqsim-noise-screening",
         "neqsim-acoustic-induced-vibration-screening",
     ],
+    "labyrinth-seal-study-agent": ["neqsim-labyrinth-seal-study"],
     "compressor-antisurge-agent": [
         "neqsim-compressor-antisurge-recycle",
     ],
@@ -116,6 +118,10 @@ EXPECTED_AGENTS = {
     ],
     "engineering-3d-illustration-agent": [
         "neqsim-engineering-3d-illustration",
+    ],
+    "process-plant-3d-design-agent": [
+        "neqsim-process-plant-3d-design",
+        "neqsim-plant-layout-study",
     ],
     "concept-selection-agent": [
         "neqsim-resource-classification-screening",

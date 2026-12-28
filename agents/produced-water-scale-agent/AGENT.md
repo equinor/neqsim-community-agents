@@ -1,9 +1,12 @@
 ---
 name: produced-water-scale-agent
 description: Provides early-stage produced-water brine building and screening-level scale evaluation, turning ion analyses, presets, or TDS values into NeqSim-ready electrolyte ion mappings and public scale-risk indicators.
-version: 0.1.0
+version: 0.2.2
 required_skills:
 - neqsim-produced-water-scale-screening
+context_skills:
+- neqsim-water-mixing-scale-study
+- neqsim-produced-water-and-solids-separation
 ---
 
 # Purpose
@@ -50,11 +53,24 @@ Typical outputs include:
 
 # Workflow
 
+For an oil-in-water discharge question, hand off to the core `gas-processing-refining`
+agent and `neqsim-produced-water-and-solids-separation` skill. A brine analysis,
+TDS or scale index cannot establish dispersed oil. Pass the jurisdiction, field
+permit, period, dispersed oil in undiluted discharge (mg/L), corresponding
+discharged volumes (m3) and measurement or assumption source. Keep dissolved
+hydrocarbons such as BTEX separate.
+
+For Norwegian offshore discharge to sea, verify [Activities Regulations section 60](https://www.havtil.no/en/regulations/all-acts/the-activities-regulations3/XI/60/).
+In 2025-2027 both volume-weighted limits apply: 30 mg/L per calendar month
+and 15 mg/L per calendar year. From 1 January 2028 only the annual limit is
+scheduled to remain under section 60. Do not infer compliance from a single
+sample, a simulated outlet or incomplete period data.
+
 1. Confirm the screening objective and available public input data.
 2. Use `produced-water-scale-screening` to build the produced-water description from ions, a preset, or TDS.
 3. Emit the NeqSim-ready electrolyte ion mapping and check charge balance and ionic strength.
 4. Run screening-level scale saturation indices for the standalone water.
-5. If a second water is provided, sweep mixing fractions and report worst-case scale incompatibility.
+5. If a second water is provided, sweep mixing fractions and report worst-case scale incompatibility with the `warnings` of the sweep. The pH of a mix is solved for a closed system: do not average pH, and rescreen calcite with a measured or calculated pH where CO2 leaves the water.
 6. Optionally produce public corrosion flags from CO2 and H2S content.
 7. Summarize major uncertainties and required studies.
 8. Generate a reproducible produced-water scale screening report outline.
@@ -74,7 +90,7 @@ Use public synthetic data to screen produced water for scale. Build a formation 
 
 - Inputs are public, synthetic, or approved for open-source use.
 - The agent performs early-stage screening and does not establish adequacy or compliance.
-- Scale indices use a public Davies-activity screening method, not a validated electrolyte equation of state.
+- Scale indices use a public Pitzer activity model at 25 °C up to 6 mol/kg ionic strength, not a validated electrolyte equation of state. Above that the risk is `unknown`; use NeqSim `checkScalePotential`, also for other temperatures.
 - Ion analyses, presets, and TDS values are representative public or synthetic data.
 - Follow-up studies and qualified review are required before any design or operating decision.
 
@@ -91,7 +107,7 @@ Use public synthetic data to screen produced water for scale. Build a formation 
 
 - Screening objective is documented.
 - Water source (ions, preset, or TDS) and conditions are stated.
-- Charge-balance and ionic-strength warnings are reviewed.
+- Charge-balance, temperature and ionic-strength warnings are reviewed.
 - Scale screening method and its limitations are documented.
 - Mixing-incompatibility assumptions and fraction range are stated.
 - Required follow-up studies are listed.

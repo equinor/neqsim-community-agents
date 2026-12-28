@@ -4,7 +4,7 @@ description: Provides early-stage subsea flowline and riser cooldown screening t
 coordinated_agents:
 - installation-weather-agent
 - seabed-protection-agent
-version: 0.1.0
+version: 0.1.1
 required_skills:
 - neqsim-surf-cooldown-screening
 ---
@@ -50,7 +50,7 @@ Typical outputs include:
 
 1. Confirm the screening objective and available public input data.
 2. If only geometry is available, use `surf-cooldown-screening` to estimate the lumped time constant from density, specific heat, internal diameter, and an overall heat transfer coefficient.
-3. Use `surf-cooldown-screening` to estimate the no-touch time from the initial temperature, seabed temperature, hydrate equilibrium temperature, and time constant.
+3. Use `surf-cooldown-screening` to estimate the no-touch time from the initial temperature, seabed temperature, hydrate equilibrium temperature, and time constant. `not_evaluated` means the hydrate temperature is missing: obtain it from a NeqSim calculation with water in the fluid, and never report it as no risk. `no_hydrate_risk` is given only when the margin is kept at the seabed temperature.
 4. Where the line is trenched, rock-covered or exposed along its length, take the burial schedule from `seabed-protection-agent` and run the screening per burial state (or length-weighted) instead of one overall heat transfer coefficient for the whole line; report the protected and unprotected no-touch time.
 5. Summarize major uncertainties and required studies.
 6. Generate a reproducible cooldown screening report outline.

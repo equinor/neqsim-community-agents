@@ -32,8 +32,10 @@ coordinated_agents:
 - gas-treatment-agent
 - gas-turbine-screening-agent
 - heat-exchanger-condition-agent
+- human-writing-agent
 - hydrate-screening-agent
 - installation-weather-agent
+- labyrinth-seal-study-agent
 - ncs-ownership-equity-agent
 - ncs-production-analysis-agent
 - ncs-value-chain-agent
@@ -76,8 +78,10 @@ coordinated_agents:
 - utilities-screening-agent
 - vfp-lift-curve-agent
 - well-trajectory-anticollision-agent
-version: 0.1.8
+version: 0.3.0
 required_skills: []
+context_skills:
+- neqsim-plugin-status
 supported_domains:
 - request classification
 - community agent routing
@@ -169,6 +173,7 @@ already obvious.
 | Gas export pipeline sizing and compression | `gas-export-pipeline-agent` |
 | Separator, scrubber, unit-operation screening | `process-engineer-agent`, `process-screening-agent` |
 | Gas dehydration / TEG | `gas-treatment-agent` (screening), `teg-dehydration-agent` (NeqSim-backed) |
+| Compressor labyrinth leakage, balance-piston flow, clearance sensitivity or seal-gas meter reconciliation | `labyrinth-seal-study-agent` |
 | Compressor performance, surge, anti-surge control | `compressor-antisurge-agent`, `reciprocating-compressor-agent` |
 | Gas turbine driver rating and fuel | `gas-turbine-screening-agent` |
 | Utilities: instrument air, fuel gas, cooling water | `utilities-screening-agent` |
@@ -185,6 +190,7 @@ already obvious.
 | Local flow detail, CFD | `cfd-coupling-agent` |
 | Heat conduction in a solid, cooldown, thermal stress, FEM | `fem-coupling-agent` |
 | Reading engineering documents, drawings, datasheets | `technical-document-intelligence-agent` |
+| Edit an existing English draft for a more natural voice, or review its prose and unsupported claims without rewriting | `human-writing-agent` (advisory; no new analysis) |
 | Follow a field with a multi-tank reservoir model: history match, produced composition, forecast under wellhead-pressure limits | `reservoir-history-match-agent` |
 | Reservoir souring: H2S in separator gas to wellstream H2S, H2S versus seawater fraction per well, mixing-zone plausibility, sour-service pH2S | `reservoir-souring-agent` |
 | Original reservoir H2S, mineral-buffer baseline or natural H2S changes during depletion versus waterflood souring | `reservoir-souring-agent` (mineral applicability and common measurement basis required) |
@@ -196,6 +202,9 @@ already obvious.
 | A full engineering study with a task folder, validation, `results.json` and a Word report, or a quick notebook-backed simulation | Core NeqSim agents `solve-task` / `solve-process` (not in this catalog; the router agent of the NeqSim plugin or repo selects them). Use the community agents above as specialists inside that workflow |
 
 ## Handing off to the task-solving workflow
+
+For editing an existing draft alone, route directly to `human-writing-agent`.
+No new study or task folder is needed.
 
 This catalog holds the specialist agents. The task folder, the report and the
 `results.json` quality gates belong to the core `solve-task` agent and the task-workflow skill. When the user wants a deliverable rather than a

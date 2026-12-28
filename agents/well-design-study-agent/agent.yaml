@@ -7,6 +7,7 @@ required_skills:
 - neqsim-erd-reach-screening
 context_skills:
 - neqsim-well-trajectory-anticollision
+- neqsim-prose-english
 coordinated_agents:
 - well-planning-engineer
 supported_domains:
@@ -31,4 +32,4 @@ outputs:
 - word_report
 - well_plan_report_with_graphics
 human_review_required: true
-version: 0.2.1
+version: 0.3.0

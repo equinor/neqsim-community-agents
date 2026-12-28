@@ -4,10 +4,68 @@
 # consumed by the main NeqSim ecosystem.
 
 catalog_version: "1.0"
-last_updated: "2026-12-10"
+last_updated: "2026-12-22"
 trust: "community"
 
 agents:
+  - name: onshore-pipeline-design-agent
+    version: "0.1.0"
+    description: Coordinates source-labelled onshore route data, native pipeline design scenarios, calculation evidence and specialist handoffs across location class, hydrotest, restraint, B31 design, fracture and route-feature screening.
+    repo: equinor/neqsim-community-agents
+    path: agents/onshore-pipeline-design-agent/AGENT.md
+    required_skills:
+      - neqsim-onshore-pipeline-design
+      - neqsim-pipeline-survey-processing
+      - neqsim-final-report-writing-style
+    context_skills:
+      - neqsim-standard-requirement-extraction
+      - neqsim-fluid-quality-check
+      - neqsim-uncertainty-quantification
+    coordinated_agents:
+      - technical-document-intelligence-agent
+      - pipeline-survey-profile-agent
+      - flow-assurance-engineer-agent
+    supported_domains:
+      - onshore-pipelines
+      - pipeline-mechanical-design
+      - route-survey
+      - hydrotest-planning
+      - flow-assurance
+      - engineering-reporting
+    agent_type: community-coordinator
+  - name: process-plant-3d-design-agent
+    version: 0.2.0
+    description: Turns a NeqSim process model into a detailed, modular 3D concept design with equipment internals, piping, utilities, instruments, safety systems, supports, registers and a review of what is missing or guessed. Reviews affected pipe runs when equipment moves in an existing layout.
+    repo: equinor/neqsim-community-agents
+    path: agents/process-plant-3d-design-agent/AGENT.md
+    required_skills:
+    - neqsim-process-plant-3d-design
+    - neqsim-plant-layout-study
+    supported_domains:
+    - process-engineering
+    - piping-and-layout
+    - visualization
+    - process-safety
+    context_skills:
+    - neqsim-plant-layout-geometry
+    - neqsim-pid-process-operations
+    - neqsim-engineering-3d-illustration
+    - neqsim-separator-modelling
+    - neqsim-compressor-antisurge-recycle
+    - neqsim-dry-gas-seal-screening
+    - neqsim-relief-load-screening
+    - neqsim-flow-induced-vibration-screening
+    - neqsim-acoustic-induced-vibration-screening
+    - neqsim-hazop-node-pack
+    coordinated_agents:
+    - process-engineer-agent
+    - engineering-3d-illustration-agent
+    - process-safety-agent
+    - piping-mechanical-agent
+    - compressor-antisurge-agent
+    - cfd-coupling-agent
+    agent_type: community-agent
+
   - name: engineering-3d-illustration-agent
     version: 0.1.0
     description: Creates traceable 3D illustrations from NeqSim results, process models, DEXPI, plant layouts and solved OpenFOAM fields. Selects a rendering or CAD backend, marks tie-in scope and records assumed geometry, units, sources and scale changes.
@@ -43,22 +101,55 @@ agents:
       - debottlenecking-agent
     agent_type: community-agent
 
+  - name: human-writing-agent
+    version: "0.5.0"
+    description: Edits or reviews English drafts. Defaults to objective, evidence-led prose in engineering reports and adapts to papers, presentations and correspondence. Checks consistency across sections while preserving uncertainty, responsibility and safety wording.
+    repo: equinor/neqsim-community-agents
+    path: agents/human-writing-agent/AGENT.md
+    required_skills:
+      - neqsim-final-report-writing-style
+      - neqsim-prose-english
+      - neqsim-standard-engineering-english
+    supported_domains:
+      - engineering-reporting
+      - technical-editing
+    agent_type: community-agent
+
   - name: technical-document-intelligence-agent
-    version: "0.1.0"
+    version: "0.2.0"
     description: "Classifies mixed engineering documents and images and produces source-traceable evidence packages before NeqSim analysis."
     repo: "equinor/neqsim-community-agents"
     path: "agents/technical-document-intelligence-agent/AGENT.md"
     required_skills:
       - neqsim-document-intelligence-extraction
+    context_skills:
+      - neqsim-pid-pdf-to-dexpi
     supported_domains:
       - engineering-data
       - document-intelligence
       - ocr
       - multimodal-extraction
 
+  - name: subsea-illustration-agent
+    version: 0.1.0
+    description: Produces deterministic, labelled 3D illustrations of a subsea development (field overview, true-scale drill-centre views, annotated equipment close-ups, interactive viewer) from a supplied layout or a NeqSim equipment design, with a quality verdict for every picture.
+    repo: equinor/neqsim-community-agents
+    path: agents/subsea-illustration-agent/AGENT.md
+    required_skills:
+      - neqsim-subsea-3d-illustration
+    context_skills:
+      - neqsim-field-layout-import
+      - neqsim-subsea-layout-geometry
+    supported_domains:
+      - subsea-layout
+      - field-development
+      - visualization
+      - reporting
+    agent_type: community-agent
+
   - name: pvt-agent
-    version: "0.1.2"
-    description: "Assists with fluid characterization, composition checks, phase behavior evaluation, and thermodynamic analysis."
+    version: "0.3.0"
+    description: "Reviews PVT data, contaminated samples, composition and phase behavior; routes detailed Pedersen or Whitson characterization and fluid reports."
     repo: "equinor/neqsim-community-agents"
     path: "agents/pvt-agent/AGENT.md"
     required_skills:
@@ -67,14 +158,17 @@ agents:
       - neqsim-benchmark-reference-data
       - neqsim-thermoml-experimental-data
       - neqsim-forward-separator-train
+      - neqsim-lab-report-to-e300
+    coordinated_agents:
+      - fluid-characterization-agent
     supported_domains:
       - pvt
       - thermodynamics
       - fluid-characterization
 
   - name: fluid-characterization-agent
-    version: "0.2.0"
-    description: "Assists with plus-fraction split-factor characterization, reference-fluid synthetic generation, PVT regression of a characterization factor, and building a declared best-guess fluid basis from depth, province and named analogues when no PVT study exists, for reproducible NeqSim fluid modelling."
+    version: "0.4.0"
+    description: "Pedersen or Whitson well-fluid characterization from PVT reports, contaminated sample QC, laboratory validation and fluid reports; also split-factor regression, synthetic fluids and no-data analogues."
     repo: "equinor/neqsim-community-agents"
     path: "agents/fluid-characterization-agent/AGENT.md"
     required_skills:
@@ -82,6 +176,8 @@ agents:
       - neqsim-pseudocomponent-split-characterization
       - neqsim-reference-fluid-synthetic-generation
       - neqsim-pvt-regression-characterization-factor
+    context_skills:
+      - neqsim-lab-report-to-e300
     supported_domains:
       - pvt
       - fluid-characterization
@@ -90,19 +186,21 @@ agents:
       - pvt-regression
 
   - name: e300-fluid-agent
-    version: "0.1.1"
+    version: "0.2.1"
     description: "Reads Eclipse E300 files into NeqSim fluids, writes NeqSim fluids to E300, and adds water with the public PVTsim water parameters."
     repo: "equinor/neqsim-community-agents"
     path: "agents/e300-fluid-agent/AGENT.md"
     required_skills:
       - neqsim-e300-fluid-io
+    context_skills:
+      - neqsim-lab-report-to-e300
     supported_domains:
       - pvt
       - thermodynamics
       - fluid-io
 
   - name: hydrate-screening-agent
-    version: "0.2.1"
+    version: "0.2.2"
     description: "Performs preliminary hydrate risk assessment and, where MEG is the inhibitor, sizes the MEG loop with NeqSim (lean MEG rate to a hydrate margin, regeneration duty, salt build-up and reclaimer slipstream)."
     repo: "equinor/neqsim-community-agents"
     path: "agents/hydrate-screening-agent/AGENT.md"
@@ -115,7 +213,7 @@ agents:
       - screening
 
   - name: export-tie-in-concept-agent
-    version: "0.1.2"
+    version: "0.2.0"
     description: "Screens a new export or tie-in line between two facilities end to end: ranked landing points on neighbouring hosts, seabed profile, pressure drop, thermal decay, wall thickness and size, and conceptual P&ID sketches of both connection ends with open options, before a validated NeqSim pipeline study."
     repo: "equinor/neqsim-community-agents"
     path: "agents/export-tie-in-concept-agent/AGENT.md"
@@ -130,6 +228,7 @@ agents:
       - neqsim-hydrate-screening
       - neqsim-crs-geodetic-checks
       - neqsim-open-marine-constraints
+      - neqsim-export-product-check
     supported_domains:
       - field-development
       - tie-in-screening
@@ -153,7 +252,7 @@ agents:
       - lifetime-screening
 
   - name: tie-in-screening-agent
-    version: 0.2.0
+    version: "0.3.1"
     description: Provides early-stage screening of tie-in opportunities with fluid, flow assurance, and process checks.
     repo: equinor/neqsim-community-agents
     path: agents/tie-in-screening-agent/AGENT.md
@@ -168,6 +267,8 @@ agents:
       - neqsim-meg-loop
       - neqsim-tie-in-pid-sketch
       - neqsim-norwegian-continental-shelf-data
+      - neqsim-subsea-3d-illustration
+      - neqsim-subsea-hot-tap-screening
     supported_domains:
       - field-development
       - tie-in-screening
@@ -181,10 +282,11 @@ agents:
       - surrogate-study-agent
       - hydrate-screening-agent
       - export-tie-in-concept-agent
+      - subsea-illustration-agent
     agent_type: community-agent
 
   - name: fluid-commingling-agent
-    version: "0.2.0"
+    version: "0.3.0"
     description: "Screens whether two fluids that will be commingled (tie-in into a host, two zones in one well, shared flowline) behave worse together than apart, running a NeqSim blend sweep for asphaltene destabilisation (with the onset pressure of each blend when a host onset was measured), gas breakout, blend hydrate and wax temperature, naphthenates, sour gas and produced-water scale."
     repo: "equinor/neqsim-community-agents"
     path: "agents/fluid-commingling-agent/AGENT.md"
@@ -196,6 +298,7 @@ agents:
       - neqsim-hydrate-screening
       - neqsim-wax-margin-check
       - neqsim-active-learning-surrogate
+      - neqsim-water-mixing-scale-study
     supported_domains:
       - flow-assurance
       - tie-in-screening
@@ -277,12 +380,14 @@ agents:
       - neqsim-jet-fire-radiation-screening
 
   - name: installation-weather-agent
-    version: "0.1.0"
+    version: "0.2.0"
     description: "Reads live, forecast and historical weather, wind and sea-state data for an installation from open APIs (worldwide via Open-Meteo, with a Norwegian Continental Shelf cross-check via MET Norway and the Sodir facility register) and hands it to other screening agents."
     repo: "equinor/neqsim-community-agents"
     path: "agents/installation-weather-agent/AGENT.md"
     required_skills:
       - neqsim-weather-data
+    context_skills:
+      - neqsim-marine-operations-weather-window
     supported_domains:
       - environment
       - meteorology
@@ -309,7 +414,7 @@ agents:
       - safety-function-screening
 
   - name: process-safety-study-agent
-    version: "0.1.0"
+    version: "0.3.0"
     description: "Coordinates a full process safety study of a tie-in, modification or new facility in a vendor-neutral way - scope and evidence gates, document register, HAZID, consequence, relief and flare, transient and OLGA verification, SIL, explosion CFD, QRA, HAZOP preparation, barriers and ESD cause and effect - and keeps every result at its evidence status."
     repo: "equinor/neqsim-community-agents"
     path: "agents/process-safety-study-agent/AGENT.md"
@@ -352,6 +457,7 @@ agents:
       - neqsim-final-report-writing-style
       - neqsim-standard-engineering-english
       - neqsim-professional-reporting
+      - neqsim-prose-english
     coordinated_agents:
       - process-safety-agent
       - cfd-coupling-agent
@@ -374,7 +480,7 @@ agents:
       - barrier-and-esd-cause-and-effect
 
   - name: process-engineer-agent
-    version: "0.1.0"
+    version: "0.2.0"
     description: "Provides early-stage process engineering screening that checks unit operations against public line-velocity and compressor operating-window guidelines."
     repo: "equinor/neqsim-community-agents"
     path: "agents/process-engineer-agent/AGENT.md"
@@ -383,13 +489,20 @@ agents:
       - neqsim-compressor-operating-window-check
       - neqsim-pressure-drop-screening
       - neqsim-fired-heater-duty-screening
+    context_skills:
+      - neqsim-hmb-equipment-bridge
+      - neqsim-process-model-lifecycle
+      - neqsim-standard-equipment-sizes
+      - neqsim-screening-plot-plan
+      - neqsim-pid-pdf-to-dexpi
+      - neqsim-export-product-check
     supported_domains:
       - process-engineering
       - operating-limits
       - standards-compliance
 
   - name: compressor-antisurge-agent
-    version: "0.1.0"
+    version: "0.1.1"
     description: "Helps set up anti-surge recycle control for a centrifugal compressor in NeqSim, including compressor chart generation, steady-state recycle initialization, dynamic AntiSurgeController use, and CompressorAntiSurgeApplication topology binding for hot/cold recycle valves and speed runback."
     repo: "equinor/neqsim-community-agents"
     path: "agents/compressor-antisurge-agent/AGENT.md"
@@ -399,6 +512,23 @@ agents:
       - process-engineering
       - rotating-equipment
       - compressor-control
+
+  - name: labyrinth-seal-study-agent
+    version: 0.1.0
+    description: "Screens straight-through compressor labyrinth or balance-piston leakage, compares five NeqSim methods and reconciles seal-gas measurements by end. Flags choking, wet gas, unsupported rotation and uncertain flow boundaries."
+    repo: "equinor/neqsim-community-agents"
+    path: "agents/labyrinth-seal-study-agent/AGENT.md"
+    agent_type: community-agent
+    status: draft
+    required_skills:
+      - neqsim-labyrinth-seal-study
+    context_skills:
+      - neqsim-rotating-equipment-design
+      - neqsim-dry-gas-seal-screening
+    supported_domains:
+      - process-engineering
+      - rotating-equipment
+      - compressor-seals
 
   - name: dynamic-process-preparation-agent
     version: "0.1.0"
@@ -427,7 +557,7 @@ agents:
       - instrumentation
 
   - name: flow-assurance-engineer-agent
-    version: "0.1.2"
+    version: "0.2.0"
     description: "Provides early-stage flow assurance screening that checks operating points against public hydrate-margin and wax-margin guidelines."
     repo: "equinor/neqsim-community-agents"
     path: "agents/flow-assurance-engineer-agent/AGENT.md"
@@ -438,6 +568,7 @@ agents:
       - neqsim-co2-corrosion-profile
       - neqsim-meg-loop
       - neqsim-ccs-transport-chain
+      - neqsim-flowline-solids-study
     coordinated_agents:
       - olga-simulation-agent
       - flow-assurance-study-agent
@@ -450,7 +581,7 @@ agents:
       - standards-compliance
 
   - name: flow-assurance-study-agent
-    version: "0.1.2"
+    version: "0.2.0"
     description: "Coordinates a reviewable flow-assurance study by freezing the engineering basis, delegating calculations to existing NeqSim and OLGA specialist agents, and enforcing like-for-like validation gates."
     repo: "equinor/neqsim-community-agents"
     path: "agents/flow-assurance-study-agent/AGENT.md"
@@ -464,6 +595,8 @@ agents:
       - neqsim-meg-loop
       - neqsim-fluid-commingling-compatibility
       - neqsim-ccs-transport-chain
+      - neqsim-flowline-solids-study
+      - neqsim-prose-english
     coordinated_agents:
       - technical-document-intelligence-agent
       - pvt-agent
@@ -508,7 +641,7 @@ agents:
       - simulator-integration
 
   - name: piping-integrity-agent
-    version: "0.3.0"
+    version: "0.4.0"
     description: "Provides early-stage piping integrity screening that checks line velocity, pressure drop, wall thickness, flow-induced vibration and internal CO2 corrosion along a flowline against public guidelines."
     repo: "equinor/neqsim-community-agents"
     path: "agents/piping-integrity-agent/AGENT.md"
@@ -519,6 +652,10 @@ agents:
       - neqsim-flow-induced-vibration-screening
       - neqsim-co2-corrosion-profile
       - neqsim-thermowell-wake-frequency
+    context_skills:
+      - neqsim-polymeric-flowline-screening
+      - neqsim-subsea-hot-tap-screening
+      - neqsim-standard-equipment-sizes
     supported_domains:
       - process-engineering
       - piping-integrity
@@ -526,13 +663,15 @@ agents:
       - standards-compliance
 
   - name: gas-treatment-agent
-    version: "0.1.0"
+    version: "0.2.0"
     description: "Provides early-stage gas treatment screening that checks gas water content and dehydration against a sales-gas spec and estimates single-stage compression power."
     repo: "equinor/neqsim-community-agents"
     path: "agents/gas-treatment-agent/AGENT.md"
     required_skills:
       - neqsim-water-dewpoint-dehydration-screening
       - neqsim-compressor-power-screening
+    context_skills:
+      - neqsim-export-product-check
     supported_domains:
       - process-engineering
       - gas-treatment
@@ -540,20 +679,29 @@ agents:
       - standards-compliance
 
   - name: subsea-layout-screening-agent
-    version: "0.1.0"
-    description: "Coordinates early-stage subsea layout screening that turns a supplied subsea map into a well and tie-back inventory with step-out distances, route profiles, and seabed slope flags."
-    repo: "equinor/neqsim-community-agents"
-    path: "agents/subsea-layout-screening-agent/AGENT.md"
+    version: "0.3.0"
+    description: Coordinates early-stage subsea layout screening that turns a supplied subsea map into a well and tie-back inventory with step-out distances, route profiles, and seabed slope flags.
+    repo: equinor/neqsim-community-agents
+    path: agents/subsea-layout-screening-agent/AGENT.md
     required_skills:
       - neqsim-field-layout-import
       - neqsim-subsea-layout-geometry
       - neqsim-bathymetry-profile-screening
       - neqsim-pipe-route-profile
+      - neqsim-subsea-3d-illustration
+    context_skills:
+      - neqsim-polymeric-flowline-screening
+      - neqsim-riser-well-assignment
     supported_domains:
       - field-development
       - subsea-layout
       - tie-in-screening
       - flow-assurance
+    coordinated_agents:
+      - tie-in-screening-agent
+      - subsea-infrastructure-capacity-agent
+      - subsea-illustration-agent
+    agent_type: community-coordinator
 
   - name: subsea-equipment-placement-agent
     version: "0.1.2"
@@ -588,7 +736,7 @@ agents:
       - field-development
 
   - name: surf-layout-design-agent
-    version: "0.2.2"
+    version: "0.3.0"
     description: "Designs a screening subsea (SURF) field layout and places the host from open map, bathymetry and licence-block data, routes and sizes every flowline, riser and umbilical, renders a presentation-grade reservoir-to-host illustration carrying the study's headline numbers, and hands a georeferenced layout to flow assurance, cost estimation and NeqSim production-network workflows."
     repo: "equinor/neqsim-community-agents"
     path: "agents/surf-layout-design-agent/AGENT.md"
@@ -610,6 +758,7 @@ agents:
       - neqsim-crs-geodetic-checks
       - neqsim-open-marine-constraints
       - neqsim-asset-scene
+      - neqsim-riser-well-assignment
     supported_domains:
       - field-development
       - subsea-layout
@@ -618,10 +767,10 @@ agents:
       - flow-assurance
 
   - name: reservoir-to-facility-screening-agent
-    version: "0.2.1"
-    description: "Screens reservoir-to-facility profiles and evaluates stable well/template/route candidates with placement-dependent NeqSim network constraints and candidate-specific reservoir-surface coupling on one evidence-bound basis."
-    repo: "equinor/neqsim-community-agents"
-    path: "agents/reservoir-to-facility-screening-agent/AGENT.md"
+    version: "0.3.0"
+    description: Screens reservoir-to-facility profiles and evaluates stable well/template/route candidates with placement-dependent NeqSim network constraints and candidate-specific reservoir-surface coupling on one evidence-bound basis.
+    repo: equinor/neqsim-community-agents
+    path: agents/reservoir-to-facility-screening-agent/AGENT.md
     required_skills:
       - neqsim-reservoir-depletion-screening
       - neqsim-production-network-routing
@@ -631,18 +780,24 @@ agents:
       - neqsim-ageing-life-extension-screening
     context_skills:
       - neqsim-reservoir-surface-coupling
+      - neqsim-subsea-3d-illustration
+      - neqsim-simulator-state-proxy
     coordinated_agents:
+      - subsea-layout-screening-agent
       - subsea-equipment-placement-agent
       - well-planning-engineer
+      - tie-in-screening-agent
+      - subsea-illustration-agent
     supported_domains:
       - field-development
       - reservoir-engineering
       - production-technology
       - subsea-layout
       - flow-assurance
+    agent_type: community-coordinator
 
   - name: ncs-production-analysis-agent
-    version: 0.2.0
+    version: "0.3.0"
     description: Screens Norwegian Continental Shelf production, resources, host trends, nearby discoveries and export availability using attributed Sodir data and user-supplied Gassco notices. Coordinates depletion, value and emissions screening before detailed modelling.
     repo: equinor/neqsim-community-agents
     path: agents/ncs-production-analysis-agent/AGENT.md
@@ -664,6 +819,7 @@ agents:
     context_skills:
       - neqsim-ncs-infrastructure-network
       - neqsim-ncs-value-chain-optimization
+      - neqsim-production-loss-accounting
     coordinated_agents:
       - reservoir-to-facility-screening-agent
       - concept-selection-agent
@@ -852,7 +1008,7 @@ agents:
       - fluid-composition
       - process-integration
   - name: reservoir-simulator-agent
-    version: "0.5.1"
+    version: "0.6.0"
     description: "Sets up a screening-level reservoir simulation from whatever data exists - starting from open data such as an NCS field page and refining as appraisal, well-test and PVT data arrive - and hands a provenance-traced specification to the NeqSim reservoir workflow. Also covers gas-condensate vaporised-oil PVT, models sized backwards from a mandated profile, and best-guess structures calibrated to published volumes with an assumption register."
     repo: "equinor/neqsim-community-agents"
     path: "agents/reservoir-simulator-agent/AGENT.md"
@@ -874,6 +1030,7 @@ agents:
       - neqsim-seismic-segy-reading
       - neqsim-seismic-structure-to-reservoir
       - neqsim-multisegment-well-completion
+      - neqsim-simulator-state-proxy
     supported_domains:
       - field-development
       - reservoir-engineering
@@ -882,10 +1039,10 @@ agents:
       - open-data
 
   - name: pipe-route-screening-agent
-    version: "0.1.0"
-    description: "Coordinates early-stage pipe-route screening that builds a route elevation profile and checks arrival pressure drop, line velocity, and hydrate margin against public guidelines."
-    repo: "equinor/neqsim-community-agents"
-    path: "agents/pipe-route-screening-agent/AGENT.md"
+    version: 0.1.1
+    description: Coordinates early-stage pipe-route screening that builds a route elevation profile and checks arrival pressure drop, line velocity, and hydrate margin against public guidelines.
+    repo: equinor/neqsim-community-agents
+    path: agents/pipe-route-screening-agent/AGENT.md
     required_skills:
       - neqsim-pipe-route-profile
       - neqsim-pressure-drop-screening
@@ -896,6 +1053,16 @@ agents:
       - process-engineering
       - pipeline-hydraulics
       - operating-limits
+    context_skills:
+      - neqsim-crs-geodetic-checks
+      - neqsim-subsea-3d-illustration
+    coordinated_agents:
+      - flow-assurance-engineer-agent
+      - subsea-layout-screening-agent
+      - subsea-infrastructure-capacity-agent
+      - seabed-protection-agent
+      - subsea-illustration-agent
+    agent_type: community-coordinator
 
   - name: pipeline-survey-profile-agent
     version: "0.1.0"
@@ -1015,7 +1182,7 @@ agents:
       - energy
 
   - name: gas-export-pipeline-agent
-    version: 0.2.0
+    version: 0.2.1
     description: Performs preliminary gas-export pipeline screening by chaining line velocity, pressure drop, and export compression power checks.
     repo: equinor/neqsim-community-agents
     path: agents/gas-export-pipeline-agent/AGENT.md
@@ -1033,7 +1200,7 @@ agents:
     agent_type: community-agent
 
   - name: subsea-cooldown-agent
-    version: "0.1.0"
+    version: "0.1.1"
     description: "Provides early-stage subsea flowline and riser cooldown screening that checks no-touch time against public hydrate-margin guidelines."
     repo: "equinor/neqsim-community-agents"
     path: "agents/subsea-cooldown-agent/AGENT.md"
@@ -1066,6 +1233,8 @@ agents:
     path: "agents/sand-erosion-agent/AGENT.md"
     required_skills:
       - neqsim-sand-erosion-screening
+    context_skills:
+      - neqsim-sand-management
     supported_domains:
       - flow-assurance
       - integrity
@@ -1073,12 +1242,15 @@ agents:
       - standards-compliance
 
   - name: produced-water-scale-agent
-    version: "0.1.0"
+    version: "0.2.2"
     description: "Provides early-stage produced-water brine building and screening-level scale evaluation, turning ion analyses, presets, or TDS values into NeqSim-ready electrolyte ion mappings and public scale-risk indicators."
     repo: "equinor/neqsim-community-agents"
     path: "agents/produced-water-scale-agent/AGENT.md"
     required_skills:
       - neqsim-produced-water-scale-screening
+    context_skills:
+      - neqsim-water-mixing-scale-study
+      - neqsim-produced-water-and-solids-separation
     supported_domains:
       - flow-assurance
       - water-chemistry
@@ -1174,7 +1346,7 @@ agents:
       - field-development
 
   - name: well-design-study-agent
-    version: "0.2.1"
+    version: "0.3.0"
     description: "DEPRECATED - superseded by well-planning-engineer (integrated well planning). Still available for a drilling-focused screening study: offset-well evidence, pressure window, casing seats, kick tolerance, casing and tubing design, torque and drag, time and cost P10/P50/P90, well-plan graphics and report from public educational methods."
     repo: "equinor/neqsim-community-agents"
     path: "agents/well-design-study-agent/AGENT.md"
@@ -1182,6 +1354,8 @@ agents:
     required_skills:
       - neqsim-well-design-study
       - neqsim-erd-reach-screening
+    context_skills:
+      - neqsim-prose-english
     coordinated_agents:
       - well-planning-engineer
     supported_domains:
@@ -1245,7 +1419,7 @@ agents:
       - study-coordination
 
   - name: production-optimization-agent
-    version: "0.1.2"
+    version: "0.2.1"
     description: "Performs early-stage production-optimization screening that searches operating setpoints (separation pressures, compressor discharge, routing) for higher throughput or lower compression power while respecting public capacity and operating-window guidelines."
     repo: "equinor/neqsim-community-agents"
     path: "agents/production-optimization-agent/AGENT.md"
@@ -1259,6 +1433,9 @@ agents:
       - neqsim-optimization-and-doe
       - neqsim-dynamic-model-identification
       - neqsim-well-test-calibration
+      - neqsim-flowsheet-optimization
+      - neqsim-gor-rate-sweep
+      - neqsim-production-loss-accounting
     coordinated_agents:
       - debottlenecking-agent
     supported_domains:
@@ -1268,7 +1445,7 @@ agents:
       - operating-limits
 
   - name: debottlenecking-agent
-    version: "0.1.0"
+    version: "0.2.1"
     description: "Screens a simple process train to identify the most likely capacity bottleneck — separator capacity, compressor operating window, line velocity, or line pressure drop — and ranks units by public screening-level utilization before a validated NeqSim study."
     repo: "equinor/neqsim-community-agents"
     path: "agents/debottlenecking-agent/AGENT.md"
@@ -1279,6 +1456,9 @@ agents:
       - neqsim-pressure-drop-screening
     context_skills:
       - neqsim-ageing-life-extension-screening
+      - neqsim-debottlenecking-options
+      - neqsim-gor-rate-sweep
+      - neqsim-process-model-lifecycle
     coordinated_agents:
       - production-optimization-agent
     supported_domains:
@@ -1382,10 +1562,10 @@ agents:
       - well-screening
 
   - name: concept-selection-agent
-    version: "0.1.1"
-    description: "Coordinates early-stage concept-selection screening for a field-development opportunity, chaining resource classification, CAPEX/OPEX, asset-value (NPV), energy/emissions, and step-out screening into a comparable concept summary before a validated study."
-    repo: "equinor/neqsim-community-agents"
-    path: "agents/concept-selection-agent/AGENT.md"
+    version: "0.2.0"
+    description: Coordinates early-stage concept-selection screening for a field-development opportunity, chaining resource classification, CAPEX/OPEX, asset-value (NPV), energy/emissions, and step-out screening into a comparable concept summary before a validated study.
+    repo: equinor/neqsim-community-agents
+    path: agents/concept-selection-agent/AGENT.md
     required_skills:
       - neqsim-resource-classification-screening
       - neqsim-capex-opex-screening
@@ -1398,6 +1578,12 @@ agents:
       - field-development
       - asset-economics
       - screening
+    context_skills:
+      - neqsim-subsea-3d-illustration
+      - neqsim-prose-english
+    coordinated_agents:
+      - subsea-illustration-agent
+    agent_type: community-agent
 
   - name: technology-qualification-agent
     version: "0.1.0"
@@ -1435,12 +1621,14 @@ agents:
       - screening
 
   - name: community-router-agent
-    version: "0.1.8"
+    version: "0.3.0"
     description: "Front door for the public NeqSim community agent catalog. Classifies a plain-language engineering request and routes it to the right community agent, or composes a short multi-agent pipeline when the task spans disciplines. Does no engineering itself."
     repo: "equinor/neqsim-community-agents"
     path: "agents/community-router-agent/AGENT.md"
     folder: "agents/community-router-agent"
     required_skills: []
+    context_skills:
+      - neqsim-plugin-status
     supported_domains:
       - request-classification
       - community-agent-routing

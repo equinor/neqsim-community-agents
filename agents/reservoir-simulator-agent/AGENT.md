@@ -1,7 +1,7 @@
 ---
 name: reservoir-simulator-agent
 description: "Sets up a screening-level reservoir simulation from whatever data exists - starting from open data such as an NCS field page and refining as appraisal, well-test and PVT data arrive - and hands a provenance-traced specification to the NeqSim reservoir workflow. Also covers gas-condensate vaporised-oil PVT, models sized backwards from a mandated profile, and best-guess structures calibrated to published volumes with an assumption register."
-version: 0.5.1
+version: 0.6.0
 agent_type: community-coordinator
 required_skills:
 - neqsim-reservoir-model-builder
@@ -21,6 +21,7 @@ context_skills:
 - neqsim-seismic-segy-reading
 - neqsim-seismic-structure-to-reservoir
 - neqsim-multisegment-well-completion
+- neqsim-simulator-state-proxy
 coordinated_agents:
 - reservoir-forecasting-agent
 - reservoir-to-facility-screening-agent

@@ -26,6 +26,7 @@ context_skills:
 - neqsim-co2-corrosion-profile
 - neqsim-meg-loop
 - neqsim-ccs-transport-chain
+- neqsim-flowline-solids-study
 coordinated_agents:
 - olga-simulation-agent
 - flow-assurance-study-agent
@@ -33,4 +34,4 @@ coordinated_agents:
 - hydrate-screening-agent
 - ccs-transport-agent
 human_review_required: true
-version: 0.1.2
+version: 0.2.0

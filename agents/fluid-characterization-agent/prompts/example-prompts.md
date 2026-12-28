@@ -1,5 +1,14 @@
 # Example Prompts
 
+## Laboratory studies
+
+- Characterize this recombined oil by Pedersen. Check the separator mass
+  balance, fit only the declared CCE and reserve the entire DLE for validation.
+  Deliver the fluid report with raw and fitted curves and replay evidence.
+- Use Whitson for this condensate. Show the evidence for gamma shape and
+  lower cut, and validate dropout against the untouched CVD. Check the
+  drilling-fluid blank first; if it is missing, issue a QC-only report.
+
 ## Split-Factor Characterization
 
 ```text

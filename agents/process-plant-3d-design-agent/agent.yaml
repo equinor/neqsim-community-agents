@@ -1,0 +1,49 @@
+name: process-plant-3d-design-agent
+description: Turns a NeqSim process model into a detailed, modular 3D concept design with equipment internals, piping, utilities, instruments, safety systems, supports, registers and a review of what is missing or guessed. Reviews affected pipe runs when equipment moves in an existing layout.
+version: 0.2.0
+agent_type: community-agent
+required_skills:
+- neqsim-process-plant-3d-design
+- neqsim-plant-layout-study
+context_skills:
+- neqsim-plant-layout-geometry
+- neqsim-pid-process-operations
+- neqsim-engineering-3d-illustration
+- neqsim-separator-modelling
+- neqsim-compressor-antisurge-recycle
+- neqsim-dry-gas-seal-screening
+- neqsim-relief-load-screening
+- neqsim-flow-induced-vibration-screening
+- neqsim-acoustic-induced-vibration-screening
+- neqsim-hazop-node-pack
+coordinated_agents:
+- process-engineer-agent
+- engineering-3d-illustration-agent
+- process-safety-agent
+- piping-mechanical-agent
+- compressor-antisurge-agent
+- cfd-coupling-agent
+supported_domains:
+- process-engineering
+- piping-and-layout
+- visualization
+- process-safety
+inputs:
+- neqsim_process_system_or_process_model
+- fluid_rates_pressures_temperatures_and_operating_range
+- site_ambient_and_utilities
+- facility_type_jurisdiction_wind_rose_and_occupied_buildings
+- lift_and_transport_limits
+- baseline_layout_revision_and_requested_displacement_for_edits
+outputs:
+- modular_3d_concept_design_and_assembly
+- module_list_and_interface_register
+- equipment_list
+- cause_and_effect_table
+- pfd_and_pid
+- build_sequence
+- results_and_utilisation_over_cases
+- selected_layout_alternative_and_source_linked_check_table
+- review_of_missing_and_guessed_items
+- affected_connections_and_stale_results_for_edits
+human_review_required: true

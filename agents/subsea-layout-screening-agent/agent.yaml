@@ -6,9 +6,14 @@ required_skills:
 - neqsim-subsea-layout-geometry
 - neqsim-bathymetry-profile-screening
 - neqsim-pipe-route-profile
+- neqsim-subsea-3d-illustration
+context_skills:
+- neqsim-polymeric-flowline-screening
+- neqsim-riser-well-assignment
 coordinated_agents:
 - tie-in-screening-agent
 - subsea-infrastructure-capacity-agent
+- subsea-illustration-agent
 supported_domains:
 - field-development
 - subsea-layout
@@ -28,5 +33,6 @@ outputs:
 - recommended_neqsim_workflows
 - required_follow_up_studies
 - validation_checklist
+- plan_view_map_and_3d_field_overview_with_quality_verdict
 human_review_required: true
-version: 0.1.0
+version: 0.3.0

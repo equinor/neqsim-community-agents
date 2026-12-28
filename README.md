@@ -34,6 +34,11 @@ Future versions of this repository may publish agent catalog entries that can be
 
 ## Relationship to NeqSim Community Skills
 
+The [onshore pipeline design agent](agents/onshore-pipeline-design-agent/AGENT.md) coordinates
+survey evidence, native route-design scenarios and specialist handoffs for all six groups in the
+onshore implementation campaign. It verifies runtime availability and preserves source factors,
+the corrected 17/7/5/3 hydrotest regression, failed checks and review-required results.
+
 [NeqSim Community Skills](https://github.com/equinor/neqsim-community-skills) contains reusable skill definitions such as fluid quality checks, hydrate screening, and separator modelling.
 
 Agents use those skills as building blocks. Skills describe focused capabilities; agents combine one or more skills into complete engineering workflows with inputs, outputs, examples, validation checklists, and review expectations.
@@ -54,6 +59,7 @@ screening workflows keep their required prerequisites:
 | H2S expected in the gas of a prospect or discovery before production, with range and sour-service screen | [Reservoir H2S](agents/reservoir-h2s-agent/AGENT.md) |
 | Mercury expected in the gas of a prospect or discovery, with range and mineral limits | [Reservoir mercury](agents/reservoir-mercury-agent/AGENT.md) |
 | Forward-only separator tests and shared stage P/T fitting | [PVT](agents/pvt-agent/AGENT.md) |
+| Pedersen or Whitson assay characterization, contamination QC and fluid reports | [Fluid characterization](agents/fluid-characterization-agent/AGENT.md) |
 | Mixture-only incompatibility of two commingled fluids (asphaltene by dilution and blend onset pressure from a measured host onset, gas breakout, blend hydrate) | [Fluid commingling](agents/fluid-commingling-agent/AGENT.md), [tie-in screening](agents/tie-in-screening-agent/AGENT.md) |
 | Internal CO2 corrosion along a flowline, corrosion allowance, carbon steel or CRA, top-of-line, glycol and sour regime | [Piping integrity](agents/piping-integrity-agent/AGENT.md) |
 | CO2 (CCS) chain: single-phase and water margins, impurities, dry ice on blowdown, bottom-hole vs fracture pressure | [CCS transport](agents/ccs-transport-agent/AGENT.md) |
@@ -162,12 +168,14 @@ Each catalog entry maps to a harness `Agent` (name, description, `allowed_skills
 
 ## Initial Example Agents
 
-> 📖 **Looking for the full picture?** [docs/agent-catalog.md](docs/agent-catalog.md) describes **all 79 agents** grouped by discipline and the multi-agent workflows that chain them together — read it as documentation, no need to open individual agent files.
+> 📖 **Looking for the full picture?** [docs/agent-catalog.md](docs/agent-catalog.md) describes agents grouped by discipline and the multi-agent workflows that chain them together — read it as documentation, no need to open individual agent files.
 
 | Agent | Purpose | Required skills |
 | --- | --- | --- |
+| [Human Writing Agent](agents/human-writing-agent/README.md) | Edits engineering reports for an objective voice or reviews existing drafts without rewriting | `neqsim-final-report-writing-style`, `neqsim-prose-english`, `neqsim-standard-engineering-english` |
 | [PVT Agent](agents/pvt-agent/README.md) | Fluid characterization, composition checks, phase behavior evaluation, and thermodynamic analysis | `neqsim-fluid-quality-check` |
 | [Hydrate Screening Agent](agents/hydrate-screening-agent/README.md) | Preliminary hydrate risk assessment and MEG loop sizing | `neqsim-hydrate-screening`, `neqsim-meg-loop` |
+| [Subsea Illustration Agent](agents/subsea-illustration-agent/README.md) | Deterministic 3D illustrations of a subsea development with design data and a quality verdict per picture | `neqsim-subsea-3d-illustration` |
 | [Tie-In Screening Agent](agents/tie-in-screening-agent/README.md) | Early-stage screening of tie-in opportunities | `neqsim-fluid-quality-check`, `neqsim-hydrate-screening`, `neqsim-separator-modelling` |
 | [Fluid Commingling Agent](agents/fluid-commingling-agent/README.md) | NeqSim blend sweep of two commingled fluids: worst blend ratio for asphaltene, gas breakout, hydrate and sour gas | `neqsim-fluid-commingling-compatibility`, `neqsim-produced-water-scale-screening`, `neqsim-fluid-quality-check` |
 | [CCS Transport Agent](agents/ccs-transport-agent/README.md) | CO2 pipeline-to-injector chain: margins, impurities, dry ice, bottom-hole vs fracture; names the binding link | `neqsim-ccs-transport-chain` |
@@ -177,7 +185,9 @@ Each catalog entry maps to a harness `Agent` (name, description, `allowed_skills
 | [Flare-Helideck Dispersion Agent](agents/flare-helideck-dispersion-agent/README.md) | Draft coordinator: unignited flare gas to a helideck and flight paths, conditional exceedance, review, figures and CFD hand-off | `neqsim-flare-helideck-dispersion`, `neqsim-weather-data`, `neqsim-psv-orifice-screening` |
 | [Process Safety Study Agent](agents/process-safety-study-agent/README.md) | Vendor-neutral coordinator for a full process safety study: evidence gates, HAZID/HAZOP preparation, relief and flare, OLGA and CFD verification, SIL, QRA | `neqsim-process-safety-study` |
 | [Engineering 3D Illustration Agent](agents/engineering-3d-illustration-agent/README.md) | 3D figures of vessels, pipelines, layouts and process areas with their calculated results, using PyVista, CadQuery, OpenSCAD and Blender; figures of solved OpenFOAM cases | `neqsim-engineering-3d-illustration` |
+| [Process Plant 3D Design Agent](agents/process-plant-3d-design-agent/README.md) | Detailed, modular 3D concept design from a NeqSim process model | `neqsim-process-plant-3d-design` |
 | [Process Engineer Agent](agents/process-engineer-agent/README.md) | Early-stage screening of unit operations against line-velocity and compressor operating-window guidelines | `neqsim-line-velocity-check`, `neqsim-compressor-operating-window-check` |
+| [Labyrinth Seal Study Agent](agents/labyrinth-seal-study-agent/README.md) | Compare compressor labyrinth leakage methods, trace choking and reconcile seal-gas meter data | `neqsim-labyrinth-seal-study` |
 | [Noise Assessment Agent](agents/noise-assessment-agent/README.md) | Standards-based gas-valve noise assessment from current measurements or process data, with detailed IEC prediction and separate AIV routing | `neqsim-noise-screening`, `neqsim-acoustic-induced-vibration-screening` |
 | [Dynamic Process Preparation Agent](agents/dynamic-process-preparation-agent/README.md) | Prepares NeqSim process systems and process models for dynamic calculations | `neqsim-dynamic-process-preparation` |
 | [Dynamic Instrument Controller Agent](agents/dynamic-instrument-controller-agent/README.md) | Adds NeqSim transmitters and PID-style controllers for dynamic simulations | `neqsim-dynamic-instrument-controller-setup` |
@@ -215,7 +225,7 @@ This repository follows these principles:
 - Reproducible examples and validation checks
 - Clear deprecation of outdated agents
 
-See [docs/governance.md](docs/governance.md) and [docs/safety-guidelines.md](docs/safety-guidelines.md) for details.
+See [docs/governance.md](docs/governance.md) and [docs/safety-guidelines.md](docs/safety-guidelines.md) for details. Agents that deliver pictures follow [docs/illustration-guidelines.md](docs/illustration-guidelines.md).
 
 ## Testing
 
