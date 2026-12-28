@@ -1,7 +1,7 @@
 ---
 name: process-plant-3d-design-agent
-description: Turns a NeqSim process model into a detailed, modular 3D concept design with equipment internals, piping, utilities, instruments, safety systems, supports, registers and a review of what is missing or guessed.
-version: 0.1.1
+description: Turns a NeqSim process model into a detailed, modular 3D concept design with equipment internals, piping, utilities, instruments, safety systems, supports, registers and a review of what is missing or guessed. Reviews affected pipe runs when equipment moves in an existing layout.
+version: 0.2.0
 agent_type: community-agent
 required_skills:
 - neqsim-process-plant-3d-design
@@ -39,6 +39,7 @@ assumed. It produces concepts and does not replace engineering judgement.
 - "Create a process plant from the model" / "Lag prosessanlegg fra modellen".
 - Adding internals, piping, instruments, safety systems, utilities or supports.
 - Splitting a large plant into modules.
+- Moving tagged equipment in an existing 3D model and reviewing affected pipes.
 
 # When Not to Use
 
@@ -63,6 +64,9 @@ the review list.
 
 # Workflow
 
+For an edit to an existing model, use the change workflow below. For a new
+plant, follow these steps.
+
 1. Load `neqsim-process-plant-3d-design` and follow its method.
 2. Run the model over the operating range. Partition it into modules and agree the
    split in one message before drawing a large plant.
@@ -70,9 +74,10 @@ the review list.
    with sourced equipment envelopes, tags, constraints and the applicable
    standards register. Use authorized inspected sources for edition/clause and
    numerical limits. Save the selected alternative and its check table, including
-   failures and NOT_EVALUATED items. Use the skill's `review_layout` handoff to
-   separate modeled geometry from source-qualified rules. If the core tool or
-   evidence is missing, report the blocker rather than inventing a passing check.
+   failures and NOT_EVALUATED items. Separate modeled geometry from
+   source-qualified rules in the core check table. Use the `review_layout`
+   handoff if the installed skill provides it. Report missing tools or
+   evidence as gaps and withhold a passing check.
 4. Draw module by module with the host's 3D tool, following that tool's own
    instructions; save geometry before tables and documents. Without a 3D tool, use
    the skill's script fallback and say what could not be drawn.
@@ -87,6 +92,37 @@ the review list.
    status and gaps. Explicitly retain unqualified escape independence, hazardous
    area, exposure, vendor access and hazard analysis. A concept drawing does not
    certify compliance. Fix failures when evidence permits and report the rest.
+
+## Moving equipment in an existing model
+
+1. Load both required skills. Preserve the baseline model, layout alternative,
+   check table and source revision. Match the tag and directed connection IDs
+   to the source register. Resolve ambiguous tags and any change in topology
+   before moving equipment. Use plant coordinates in metres. A P&ID sheet
+   position provides no physical location. If only a distance is given, ask
+   for the direction or target position and deck before changing the model.
+2. Create a separate alternative. Apply the confirmed displacement and check
+   that the resulting coordinates match it. Run the core layout checks and
+   regenerate route estimates for both alternatives with the same settings.
+   Retain failures and NOT_EVALUATED items in the updated check table.
+3. Use `compare_layout_routes(study, baseline, revised)` from
+   `neqsim-process-plant-3d-design` (0.2.0 or later). Record the revision and
+   alternative IDs, changed and unplaced tags, and each connection_id with
+   endpoints, statuses and delta_length_m. Include indirectly rerouted lines
+   and paths that changed with no length change. Keep missing, blocked and
+   through-envelope routes open with a null delta. If the helper or the
+   routing engine is unavailable, identify attached lines from the register,
+   label the review incomplete and leave reroutes and length changes unknown.
+4. Mark affected drawings, reports and dependent calculations stale. Send the
+   route review to `piping-mechanical-agent` for line data and verification.
+   Keep SCREENING_ESTIMATE lengths out of hydraulic inputs. Only request a
+   rerun from `process-engineer-agent` with verified geometry, fittings,
+   line properties, fluid and boundary conditions. Until then report pressure
+   loss and duty changes as unknown.
+5. Give `engineering-3d-illustration-agent` the reviewed alternative, changed
+   tags and connection IDs. Check the rendered positions against the revision
+   and deliver the comparison, gaps and source-linked checks for human review.
+   If delegation is unavailable, provide these handoffs with their open items.
 
 State progress in the user's language. Never put a user's figures or asset names
 into a public issue or repository.
@@ -126,6 +162,8 @@ SIL, relief sizing and vibration need qualified people.
 - [ ] Review list run and reported.
 - [ ] Final layout study and check table delivered with source/geometry distinction
   and unresolved qualifications; no regulatory PASS without inspected evidence.
+- [ ] For edits, the baseline is preserved, all affected lines have a status
+  and stale results are withheld from the revised model.
 - [ ] Concept status on every deliverable.
 
 # Related NeqSim Functionality
