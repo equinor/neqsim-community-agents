@@ -19,6 +19,7 @@ Run from this folder:
 
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -38,8 +39,8 @@ sys.path.insert(
     ),
 )
 
-from production_network_routing import ProductionNetworkModel
-from reservoir_depletion_screening import ReservoirDepletionModel
+from production_network_routing import ManifoldResult, ProductionNetworkModel
+from reservoir_depletion_screening import DepletionStep, ReservoirDepletionModel
 
 # --- Example case ------------------------------------------------------------
 # A small subsea gas field: two wells route through one manifold, then an 8 km
@@ -54,8 +55,7 @@ YEARS = 15.0
 
 REQUIRED_ARRIVAL_BARA = 90.0
 
-# Screening hydraulic offsets held constant over field life (placeholders):
-DRAWDOWN_BAR = 30.0  # reservoir -> flowing bottomhole pressure
+# Fixed tubing and riser losses are synthetic screening assumptions.
 TUBING_LOSS_BAR = 40.0  # flowing bottomhole -> tubing head (well + completion)
 
 WELLS = (
@@ -65,9 +65,61 @@ WELLS = (
 MANIFOLD = {
     "name": "MAN-1",
     "flowline_length_km": 8.0,
+    # Synthetic reference point. Keep it fixed across all plateau scenarios.
     "pressure_gradient_bar_per_km": 1.5,
+    "reference_rate_sm3_per_day": 8.0e6,
     "riser_dp_bar": 20.0,
 }
+
+
+def route_step(
+    step: DepletionStep, network: ProductionNetworkModel
+) -> ManifoldResult | None:
+    """Route the end-of-year dry gas target, or return no flowing state.
+
+    Both wells see the same reservoir pressure and drawdown. Inverting the
+    routing skill's linear inflow law gives drawdown = target / sum(PI).
+    The target is a scenario input, not a prediction of deliverability.
+    """
+    if step.depleted or step.hydrocarbon_rate_sm3_per_day == 0:
+        return None
+    target = step.hydrocarbon_rate_sm3_per_day
+    drawdown = target / sum(w["pi"] for w in WELLS)
+    bottomhole = step.pressure_bara - drawdown
+    thp = bottomhole - TUBING_LOSS_BAR
+    if thp <= 0:
+        return None
+    wells = [
+        {
+            "name": well["name"],
+            "manifold": well["manifold"],
+            "reservoir_pressure_bara": step.pressure_bara,
+            "flowing_bottomhole_pressure_bara": bottomhole,
+            "productivity_index_sm3_per_day_bar": well["pi"],
+            "tubing_head_pressure_bara": thp,
+        }
+        for well in WELLS
+    ]
+    result = network.evaluate(
+        wells=wells,
+        manifolds=[MANIFOLD],
+        host_name="HOST",
+        required_arrival_pressure_bara=REQUIRED_ARRIVAL_BARA,
+    )
+    manifold = result.manifolds[0]
+    if (
+        getattr(manifold, "reference_rate_sm3_per_day", None)
+        != MANIFOLD["reference_rate_sm3_per_day"]
+    ):
+        raise ValueError(
+            "Use production-network-routing 2.0 or later with the specified reference rate"
+        )
+    # Each of two well rates is rounded to 0.001 Sm3/day by the skill.
+    if not math.isclose(
+        manifold.total_rate_sm3_per_day, target, rel_tol=0, abs_tol=0.001
+    ):
+        raise ValueError("Routed rate differs from the reservoir target")
+    return manifold
 
 
 def main() -> None:
@@ -89,6 +141,12 @@ def main() -> None:
     print(f"Initial pressure     : {depletion.initial_pressure_bara:.1f} bara")
     print(f"Abandonment pressure : {depletion.abandonment_pressure_bara:.1f} bara")
     print(f"Recoverable volume   : {RECOVERABLE_VOLUME_SM3 / 1e9:.1f} Gsm3")
+    print(
+        f"Flowline basis       : {MANIFOLD['pressure_gradient_bar_per_km']} bar/km at {MANIFOLD['reference_rate_sm3_per_day']:g} Sm3/day"
+    )
+    print(
+        "Routed targets are before the host pressure check. Pressures in bara, rates in Sm3/day."
+    )
     print(f"Required arrival     : {REQUIRED_ARRIVAL_BARA:.1f} bara at host")
     print(f"Reservoir verdict    : {depletion.depletion_warning}")
     print()
@@ -97,7 +155,7 @@ def main() -> None:
     network_model = ProductionNetworkModel()
 
     header = (
-        f"{'Year':>4} {'Pres':>7} {'WellTHP':>8} {'Rate':>11} "
+        f"{'Year':>4} {'Pres':>7} {'WellTHP':>8} {'Routed':>11} "
         f"{'Arrival':>8} {'Margin':>8}  Verdict"
     )
     print(header)
@@ -106,59 +164,37 @@ def main() -> None:
     first_shortfall_year = None
     for step in depletion.steps:
         res_p = step.pressure_bara
-        bottomhole = max(0.0, res_p - DRAWDOWN_BAR)
-        well_thp = bottomhole - TUBING_LOSS_BAR
-
-        if well_thp <= 0.0:
-            # Reservoir too depleted to lift to the tree at the assumed offsets.
+        man = route_step(step, network_model)
+        if man is None:
+            reason = "depleted" if step.depleted else "no lift"
             print(
-                f"{step.year:>4.0f} {res_p:7.1f} {'shut-in':>8} "
-                f"{0:11.0f} {'n/a':>8} {'n/a':>8}  high"
+                f"{step.year:>4.0f} {res_p:7.1f} {reason:>8} {0:11.0f} {'n/a':>8} {'n/a':>8}  shut-in"
             )
-            if first_shortfall_year is None:
+            if not step.depleted and first_shortfall_year is None:
                 first_shortfall_year = step.year
             continue
 
-        wells = [
-            {
-                "name": w["name"],
-                "manifold": w["manifold"],
-                "reservoir_pressure_bara": res_p,
-                "flowing_bottomhole_pressure_bara": bottomhole,
-                "productivity_index_sm3_per_day_bar": w["pi"],
-                "tubing_head_pressure_bara": well_thp,
-            }
-            for w in WELLS
-        ]
-
-        network = network_model.evaluate(
-            wells=wells,
-            manifolds=[MANIFOLD],
-            host_name="HOST",
-            required_arrival_pressure_bara=REQUIRED_ARRIVAL_BARA,
-        )
-
-        man = network.manifolds[0]
+        well_thp = man.manifold_pressure_bara
         arrival = man.arrival_pressure_bara
         margin = man.arrival_margin_bar
         arrival_str = "n/a" if arrival is None else f"{arrival:8.1f}"
         margin_str = "n/a" if margin is None else f"{margin:8.1f}"
 
-        if first_shortfall_year is None and margin is not None and margin < 0.0:
+        if first_shortfall_year is None and man.arrival_warning == "high":
             first_shortfall_year = step.year
 
         print(
             f"{step.year:>4.0f} {res_p:7.1f} {well_thp:8.1f} "
-            f"{network.total_rate_sm3_per_day:11.0f} "
+            f"{man.total_rate_sm3_per_day:11.0f} "
             f"{arrival_str} {margin_str}  {man.arrival_warning}"
         )
 
     print()
     if first_shortfall_year is None:
-        print("Arrival pressure stays above the host requirement over the horizon.")
+        print("Host requirement met at all flowing year ends.")
     else:
         print(
-            "Screening arrival pressure falls below the host requirement "
+            "Screening arrival pressure falls below the host requirement or becomes unavailable "
             f"around year {first_shortfall_year:.0f}."
         )
 

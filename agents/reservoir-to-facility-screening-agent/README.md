@@ -42,3 +42,24 @@ For design-grade work use NeqSim `SimpleReservoir` (`runTransient`),
 ## License
 
 Apache-2.0.
+
+## Reproduce the dry gas screen
+
+Install the public reservoir depletion and production network routing skills
+from the same community-skills checkout (routing v2.0.0 or later). From this
+agent's directory run `python examples/reservoir_to_host_example.py`.
+For the five-rate plot install Matplotlib and run
+`python examples/reservoir_to_host_planning.py`.
+
+Both scripts assume a synthetic 1.5 bar/km gradient at 8 million Sm3/day on
+the same standard gas basis as the wells. The two wells share a drawdown.
+At the base target the first year ends at 267.88 bara reservoir pressure.
+Subtract 42.105 bar drawdown, 40 bar tubing loss, 12 bar flowline loss and
+20 bar riser loss to get 153.775 bara at the host. The first annual check
+below 90 bara occurs in year 3 at 89.535 bara. Only the first two complete
+years count toward the 5.84 billion Sm3 screening window.
+
+The depletion schedule continues for comparison after a failed check.
+Cumulative volume includes the last partial year of production. The rate
+at that year's end is zero. This one-way screen cannot predict actual
+constrained delivery or size a booster.

@@ -5,7 +5,7 @@ into a picture an engineer can use for early production planning:
 
   * Panel 1 - pressure development (reservoir, well THP, host arrival) with the
     host requirement line and the feasible production window shaded.
-  * Panel 2 - field production rate vs time (plateau, decline, shut-in).
+  * Panel 2 - field production rate vs time (plateau target and shut-in).
   * Panel 3 - cumulative production and recovery factor vs time.
   * Panel 4 - an OPTIMIZATION sweep: how the chosen plateau offtake rate trades
     off against how many years the host arrival-pressure constraint is met
@@ -29,51 +29,25 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-# --- Make the two community skill packages importable (src/ layout) ----------
-sys.path.insert(
-    0,
-    str(
-        Path(__file__).resolve().parents[4]
-        / "neqsim-community-skills/skills/field-development/neqsim-reservoir-depletion-screening/src"
-    ),
+# runpy callers may start outside the example directory.
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from reservoir_to_host_example import (
+    ABANDONMENT_PRESSURE_BARA,
+    FLUID_TYPE,
+    INITIAL_PRESSURE_BARA,
+    OFFTAKE_RATE_SM3_PER_DAY,
+    RECOVERABLE_VOLUME_SM3,
+    REQUIRED_ARRIVAL_BARA,
+    YEARS,
+    ProductionNetworkModel,
+    ReservoirDepletionModel,
+    route_step,
 )
-sys.path.insert(
-    0,
-    str(
-        Path(__file__).resolve().parents[4]
-        / "neqsim-community-skills/skills/subsea/neqsim-production-network-routing/src"
-    ),
-)
-
-from production_network_routing import ProductionNetworkModel
-from reservoir_depletion_screening import ReservoirDepletionModel
-
-# --- Example case ------------------------------------------------------------
-FLUID_TYPE = "gas"
-INITIAL_PRESSURE_BARA = 300.0
-ABANDONMENT_PRESSURE_BARA = 80.0
-RECOVERABLE_VOLUME_SM3 = 20.0e9  # 20 Gsm3 recoverable gas
-YEARS = 15.0
-REQUIRED_ARRIVAL_BARA = 90.0
-
-# Screening hydraulic offsets held constant over field life (placeholders):
-DRAWDOWN_BAR = 30.0  # reservoir -> flowing bottomhole pressure
-TUBING_LOSS_BAR = 40.0  # flowing bottomhole -> tubing head (well + completion)
-
-WELLS = (
-    {"name": "WELL-A", "manifold": "MAN-1", "pi": 1.0e5},
-    {"name": "WELL-B", "manifold": "MAN-1", "pi": 0.9e5},
-)
-MANIFOLD = {
-    "name": "MAN-1",
-    "flowline_length_km": 8.0,
-    "pressure_gradient_bar_per_km": 1.5,
-    "riser_dp_bar": 20.0,
-}
 
 # Plateau offtake rates to compare in the optimization sweep [Sm3/day].
 OFFTAKE_SWEEP_SM3_PER_DAY = (4.0e6, 6.0e6, 8.0e6, 10.0e6, 12.0e6)
-BASE_OFFTAKE_SM3_PER_DAY = 8.0e6
+BASE_OFFTAKE_SM3_PER_DAY = OFFTAKE_RATE_SM3_PER_DAY
 
 
 def run_chain(offtake_rate_sm3_per_day: float) -> dict:
@@ -106,52 +80,35 @@ def run_chain(offtake_rate_sm3_per_day: float) -> dict:
     feasible_years = 0
 
     for step in depletion.steps:
-        res_p = step.pressure_bara
-        bottomhole = max(0.0, res_p - DRAWDOWN_BAR)
-        thp = bottomhole - TUBING_LOSS_BAR
-
         years.append(step.year)
-        reservoir_p.append(res_p)
+        reservoir_p.append(step.pressure_bara)
         cumulative.append(step.cumulative_production_sm3)
         recovery.append(step.recovery_factor)
 
-        if thp <= 0.0:
-            well_thp.append(0.0)
+        man = route_step(step, network_model)
+        if man is None:
+            well_thp.append(float("nan"))
             arrival_p.append(float("nan"))
             field_rate.append(0.0)
-            if first_shortfall_year is None:
+            if not step.depleted and first_shortfall_year is None:
                 first_shortfall_year = step.year
             continue
 
-        wells = [
-            {
-                "name": w["name"],
-                "manifold": w["manifold"],
-                "reservoir_pressure_bara": res_p,
-                "flowing_bottomhole_pressure_bara": bottomhole,
-                "productivity_index_sm3_per_day_bar": w["pi"],
-                "tubing_head_pressure_bara": thp,
-            }
-            for w in WELLS
-        ]
-        network = network_model.evaluate(
-            wells=wells,
-            manifolds=[MANIFOLD],
-            host_name="HOST",
-            required_arrival_pressure_bara=REQUIRED_ARRIVAL_BARA,
-        )
-        man = network.manifolds[0]
+        well_thp.append(man.manifold_pressure_bara)
         arrival = man.arrival_pressure_bara
-        margin = man.arrival_margin_bar
-
-        well_thp.append(thp)
         arrival_p.append(float("nan") if arrival is None else arrival)
-        field_rate.append(network.total_rate_sm3_per_day)
+        field_rate.append(man.total_rate_sm3_per_day)
 
-        if margin is not None and margin >= 0.0:
+        # Use the verdict computed before rounding. A missing arrival cannot pass.
+        if (
+            arrival is None
+            or man.arrival_margin_bar is None
+            or man.arrival_warning == "high"
+        ):
+            if first_shortfall_year is None:
+                first_shortfall_year = step.year
+        elif first_shortfall_year is None:
             feasible_years += 1
-        elif first_shortfall_year is None and margin is not None and margin < 0.0:
-            first_shortfall_year = step.year
 
     return {
         "years": years,
@@ -200,19 +157,27 @@ def main() -> None:
         color="red",
         label=f"Host requirement ({REQUIRED_ARRIVAL_BARA:.0f} bara)",
     )
-    # Shade feasible (arrival >= requirement) vs not, across the time axis.
+    # Credit only complete years whose closing pressure clears the requirement.
     if shortfall is not None:
         ax.axvspan(
-            years[0], shortfall, color="green", alpha=0.08, label="Feasible window"
+            0,
+            base["feasible_years"],
+            color="green",
+            alpha=0.08,
+            label="Feasible window",
         )
         ax.axvspan(
-            shortfall, years[-1], color="red", alpha=0.08, label="Boosting needed"
+            base["feasible_years"],
+            years[-1],
+            color="red",
+            alpha=0.08,
+            label="Outside feasible window",
         )
         ax.axvline(shortfall, color="red", ls=":", lw=1.2)
         ax.annotate(
-            f"crossover\n~ year {shortfall:.0f}",
+            f"first shortfall\nyear {shortfall:.0f}",
             xy=(shortfall, REQUIRED_ARRIVAL_BARA),
-            xytext=(shortfall + 0.5, REQUIRED_ARRIVAL_BARA + 60),
+            xytext=(shortfall + 3.2, REQUIRED_ARRIVAL_BARA + 55),
             arrowprops={"arrowstyle": "->", "color": "red"},
             fontsize=9,
             color="red",
@@ -232,7 +197,7 @@ def main() -> None:
         ax.axvline(shortfall, color="red", ls=":", lw=1.2)
     ax.set_xlabel("Year")
     ax.set_ylabel("Field gas rate [MSm3/day]")
-    ax.set_title("2. Deliverable field rate vs time")
+    ax.set_title("2. Routed target before host constraints")
     ax.grid(True, alpha=0.3)
 
     # -- Panel 3: cumulative production & recovery factor --------------------
@@ -248,7 +213,7 @@ def main() -> None:
     ax2.plot(years, rec_pct, "s--", color="#17becf", label="Recovery factor [%]")
     ax2.set_ylabel("Recovery factor [%]", color="#17becf")
     ax2.tick_params(axis="y", labelcolor="#17becf")
-    ax.set_title("3. Cumulative production & recovery")
+    ax.set_title("3. Scheduled production & recovery")
 
     # -- Panel 4: optimization sweep (offtake vs feasible plateau years) ------
     ax = axes[1, 1]
@@ -259,8 +224,9 @@ def main() -> None:
         res = run_chain(q)
         sweep_rates.append(q / 1e6)
         sweep_feasible_years.append(res["feasible_years"])
-        # Approx feasible production = plateau rate over the feasible years.
-        sweep_feasible_production.append(q * 365.0 * res["feasible_years"] / 1e9)
+        # Count scheduled volume only through the last passing year end.
+        n = res["feasible_years"]
+        sweep_feasible_production.append(res["cumulative"][n - 1] / 1e9 if n else 0.0)
 
     color_y = "#1f77b4"
     ax.plot(sweep_rates, sweep_feasible_years, "o-", color=color_y)
@@ -274,7 +240,7 @@ def main() -> None:
     ax3.plot(sweep_rates, sweep_feasible_production, "s--", color=color_p)
     ax3.set_ylabel("Feasible-window production [Gsm3]", color=color_p)
     ax3.tick_params(axis="y", labelcolor=color_p)
-    ax.set_title("4. Optimization: offtake rate vs constraint-feasible plateau")
+    ax.set_title("4. Plateau target and host pressure constraint")
 
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     out_path = Path(__file__).resolve().parent / "reservoir_to_host_planning.png"
@@ -288,8 +254,8 @@ def main() -> None:
     print("=" * 64)
     print(f"Base plateau offtake : {BASE_OFFTAKE_SM3_PER_DAY / 1e6:.0f} MSm3/day")
     if shortfall is not None:
-        print(f"Host constraint met  : up to ~ year {shortfall:.0f}")
-        print("After that           : boosting/compression needed to keep flowing")
+        print(f"First failed year-end check at year {shortfall:.0f}")
+        print("Review boosting or a lower offtake target before assuming delivery.")
     else:
         print("Host constraint met  : across the full screening horizon")
     print()

@@ -1,8 +1,10 @@
 # Tests
 
-This agent is a coordination definition over public community skills. It has no
-runnable code of its own; its behaviour is exercised through the underlying
-skills.
+The repository runtime tests exercise the two gas examples with the public
+depletion and routing packages installed. From the repository root, run
+`python -m pytest runtime_tests/test_examples.py`. Check the five plateau
+targets, the zero rate at depletion, and rejection of an absent reference
+rate or an older routing contract.
 
 ## How to exercise the agent
 
@@ -12,7 +14,7 @@ skills.
    cd ../../neqsim-community-skills/skills/field-development/neqsim-reservoir-depletion-screening
    python -m pytest
 
-   cd ../../subsea/production-network-routing
+   cd ../../subsea/neqsim-production-network-routing
    python -m pytest
 
    cd ../subsea-layout-geometry
