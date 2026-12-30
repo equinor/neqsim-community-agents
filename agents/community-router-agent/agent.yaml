@@ -7,6 +7,7 @@ context_skills:
 - neqsim-plugin-status
 coordinated_agents:
 - artificial-lift-agent
+- anp-regulatory-agent
 - asset-economics-agent
 - brazil-offshore-infrastructure-agent
 - brazil-well-production-agent
@@ -23,9 +24,11 @@ coordinated_agents:
 - e300-fluid-agent
 - emissions-abatement-screening-agent
 - energy-emissions-agent
+- engineering-3d-illustration-agent
 - fem-coupling-agent
 - field-development-economics-agent
 - firewater-coverage-agent
+- flare-helideck-dispersion-agent
 - flow-assurance-engineer-agent
 - flow-assurance-study-agent
 - fluid-commingling-agent
@@ -39,6 +42,7 @@ coordinated_agents:
 - human-writing-agent
 - hydrate-screening-agent
 - installation-weather-agent
+- jv-cost-control-agent
 - labyrinth-seal-study-agent
 - ncs-ownership-equity-agent
 - ncs-production-analysis-agent
@@ -46,11 +50,13 @@ coordinated_agents:
 - near-well-injectivity-agent
 - noise-assessment-agent
 - olga-simulation-agent
+- onshore-pipeline-design-agent
 - pipe-route-screening-agent
 - pipeline-survey-profile-agent
 - piping-integrity-agent
 - piping-mechanical-agent
 - process-engineer-agent
+- process-plant-3d-design-agent
 - process-safety-agent
 - process-safety-study-agent
 - process-screening-agent
@@ -70,17 +76,21 @@ coordinated_agents:
 - seabed-protection-agent
 - subsea-cooldown-agent
 - subsea-equipment-placement-agent
+- subsea-illustration-agent
 - subsea-layout-screening-agent
 - surrogate-study-agent
 - surf-layout-design-agent
 - umbilical-design-agent
 - technical-document-intelligence-agent
+- technology-qualification-agent
 - teg-dehydration-agent
 - tie-in-screening-agent
 - export-tie-in-concept-agent
 - subsea-infrastructure-capacity-agent
 - utilities-screening-agent
 - vfp-lift-curve-agent
+- well-design-study-agent
+- well-planning-engineer
 - well-trajectory-anticollision-agent
 supported_domains:
 - request classification
