@@ -15,7 +15,7 @@ water-cut development versus time and flag when it reaches abandonment.
 
 ```text
 Route two production wells through one manifold and an 8 km flowline with a
-1.5 bar/km gradient and a 20 bar riser drop to a host that requires 90 bara
+1.5 bar/km gradient at 8 MSm3/day and a 20 bar riser drop to a host that requires 90 bara
 arrival. WELL-A has reservoir 300 bara, bottomhole 250 bara, PI 1.0e5
 Sm3/day/bar, THP 140 bara; WELL-B has reservoir 295 bara, bottomhole 240 bara,
 PI 0.9e5 Sm3/day/bar, THP 135 bara. Estimate per-well rates, the aggregated

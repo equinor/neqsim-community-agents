@@ -11,7 +11,7 @@ A gas field is screened from reservoir to facility:
 - Two production wells route through one manifold:
   - WELL-A: reservoir 300 bara, bottomhole 250 bara, PI 1.0e5 Sm3/day/bar, THP 140 bara.
   - WELL-B: reservoir 295 bara, bottomhole 240 bara, PI 0.9e5 Sm3/day/bar, THP 135 bara.
-- MANIFOLD-1: 8 km flowline at 1.5 bar/km, 20 bar riser drop.
+- MANIFOLD-1: 8 km flowline at 1.5 bar/km referenced to 8 MSm3/day, 20 bar riser drop.
 - Host requires 90 bara arrival.
 
 ## Step 1 — Reservoir versus time (`reservoir-depletion-screening`)
@@ -29,15 +29,20 @@ A gas field is screened from reservoir to facility:
 ## Step 3 — Network routing (`production-network-routing`)
 
 - Estimate per-well inflow rate from drawdown and productivity index.
-- Aggregate rates at MANIFOLD-1.
+- The stated well pressures give 5.00 + 4.95 = 9.95 MSm3/day. Treat this
+  as a separate capacity snapshot. Its flowline loss is
+  1.5 × 8 × (9.95 / 8)² = 18.56 bar. Arrival is 135 − 18.56 − 20 = 96.44 bara.
+  Reconcile this rate with the depletion target before combining scenarios.
 - Roll up the arrival pressure: manifold pressure (lowest routed THP) minus
   flowline drop minus riser drop.
 - Compare to the 90 bara requirement and record the margin and warning.
 
 ## Step 4 — Time development
 
-- Combine Step 1 and Step 3: as reservoir pressure falls, bottomhole/tubing-head
-  pressures and rates fall, eroding the arrival-pressure margin.
+- For the dry gas scripts, use a common drawdown of 8,000,000 / 190,000 =
+  42.105 bar to route the 8 MSm3/day target. The tubing loss is 40 bar.
+  The reference flowline loss is 12 bar at this rate. The water-cut exercise
+  needs a separate multiphase check before using the same assumptions.
 - Identify the screening year when arrival pressure can no longer be sustained.
 
 ## Step 5 — Escalation
