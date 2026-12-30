@@ -3,6 +3,7 @@ name: community-router-agent
 description: Front door for the public NeqSim community agent catalog. Classifies a plain-language engineering request and routes it to the right community agent, or composes a short multi-agent pipeline when the task spans disciplines. Does no engineering itself.
 coordinated_agents:
 - artificial-lift-agent
+- anp-regulatory-agent
 - asset-economics-agent
 - brazil-offshore-infrastructure-agent
 - brazil-well-production-agent
@@ -19,9 +20,11 @@ coordinated_agents:
 - e300-fluid-agent
 - emissions-abatement-screening-agent
 - energy-emissions-agent
+- engineering-3d-illustration-agent
 - fem-coupling-agent
 - field-development-economics-agent
 - firewater-coverage-agent
+- flare-helideck-dispersion-agent
 - flow-assurance-engineer-agent
 - flow-assurance-study-agent
 - fluid-commingling-agent
@@ -35,6 +38,7 @@ coordinated_agents:
 - human-writing-agent
 - hydrate-screening-agent
 - installation-weather-agent
+- jv-cost-control-agent
 - labyrinth-seal-study-agent
 - ncs-ownership-equity-agent
 - ncs-production-analysis-agent
@@ -42,11 +46,13 @@ coordinated_agents:
 - near-well-injectivity-agent
 - noise-assessment-agent
 - olga-simulation-agent
+- onshore-pipeline-design-agent
 - pipe-route-screening-agent
 - pipeline-survey-profile-agent
 - piping-integrity-agent
 - piping-mechanical-agent
 - process-engineer-agent
+- process-plant-3d-design-agent
 - process-safety-agent
 - process-safety-study-agent
 - process-screening-agent
@@ -66,17 +72,21 @@ coordinated_agents:
 - seabed-protection-agent
 - subsea-cooldown-agent
 - subsea-equipment-placement-agent
+- subsea-illustration-agent
 - subsea-layout-screening-agent
 - surrogate-study-agent
 - surf-layout-design-agent
 - umbilical-design-agent
 - technical-document-intelligence-agent
+- technology-qualification-agent
 - teg-dehydration-agent
 - tie-in-screening-agent
 - export-tie-in-concept-agent
 - subsea-infrastructure-capacity-agent
 - utilities-screening-agent
 - vfp-lift-curve-agent
+- well-design-study-agent
+- well-planning-engineer
 - well-trajectory-anticollision-agent
 version: 0.3.0
 required_skills: []
@@ -94,8 +104,8 @@ human_review_required: true
 # Purpose
 
 The Community Router Agent is the single **front door** to the public NeqSim
-community agent catalog. A user does not need to know which of the ~50 community
-agents to call: they describe the job in plain language, and this agent
+community agent catalog. A user does not need to know which community agent
+to call: they describe the job in plain language, and this agent
 classifies the request and routes it to the correct community agent — or
 composes a short multi-agent pipeline when the task spans disciplines. It
 performs no engineering and reads no data itself.
@@ -149,12 +159,16 @@ already obvious.
 | Which existing slots, tees, hubs, spare or reusable lines (gas-lift, injection, MEG, umbilical cores) can take a tie-in or raise production; reuse versus new build with lifetime actions | `subsea-infrastructure-capacity-agent` |
 | Bid on an exploration block, PSC bid round, break-even profit-oil share | `frontier-block-bid-agent` |
 | Field economics, NPV, CAPEX/OPEX, emissions cost | `asset-economics-agent`, `field-development-economics-agent` |
+| Joint-venture cost control for a non-operating partner: JIB, budget and forecast variance, cost recovery, reconciliation and fact-based operator questions | `jv-cost-control-agent` |
+| Novel or step-out technology, TRL, qualification basis, FMIRR and qualification activities | `technology-qualification-agent` |
 | Emission reduction / abatement on the NCS | `emissions-abatement-screening-agent`, `energy-emissions-agent` |
 | Reservoir model, depletion, forecast, resources | `reservoir-simulator-agent`, `reservoir-forecasting-agent`, `resource-classification-agent`, `ncs-production-analysis-agent` |
 | Whole-NCS system: how fields, pipelines, plants and terminals connect; bottlenecks, outages, tie-in capacity, shelf-wide production/value optimisation | `ncs-value-chain-agent` |
 | Well inflow, productivity, injectivity, artificial lift | `near-well-injectivity-agent`, `artificial-lift-agent`, `gas-lift-allocation-agent` |
 | Lift curve, VFP table (VFPPROD/VFPINJ), vertical lift performance, THP/BHP table for Eclipse or OPM Flow | `vfp-lift-curve-agent` (inflow side: `near-well-injectivity-agent`) |
 | Well path, directional plan, anti-collision, separation factor, slot occupancy, sidetrack from a template | `well-trajectory-anticollision-agent` |
+| Integrated oil, gas or injection well planning: reservoir-to-facility basis, barriers, operating envelopes, alternatives and report | `well-planning-engineer` |
+| Explicit legacy drilling-focused screening: offset evidence, pressure window, casing seats, kick tolerance, torque and drag | `well-design-study-agent` (deprecated; prefer `well-planning-engineer` for new studies) |
 | Reservoir-to-facility rates and arrival conditions | `reservoir-to-facility-screening-agent` |
 | Fluid characterization, PVT, phase behaviour, E300 files | `pvt-agent`, `fluid-characterization-agent`, `e300-fluid-agent` |
 | GOR, Bo, stock-tank oil API or stage gas from one fluid; one shared forward separator P/T fit across fluids | `pvt-agent` (forward-only, no recycle) |
@@ -164,7 +178,10 @@ already obvious.
 | Transient multiphase flow, slugging, OLGA | `olga-simulation-agent` |
 | Brazilian offshore infrastructure: fields, FPSOs, wells, gas pipelines, tie-in host ranking | `brazil-offshore-infrastructure-agent` |
 | Brazilian well and field production history (ANP): decline, GOR, water cut, field totals, fluid basis, what public data supports | `brazil-well-production-agent` |
+| Brazilian ANP gas-quality specification, regional off-spec screening, applicable ANP regulatory acts and verification gaps | `anp-regulatory-agent` |
 | Pipeline route, survey, subsea layout, SURF design | `pipe-route-screening-agent`, `pipeline-survey-profile-agent`, `subsea-layout-screening-agent`, `surf-layout-design-agent` |
+| Onshore pipeline route class, B31.4/B31.8 screening, hydrotest, buried restraint, decompression/fracture and crossings | `onshore-pipeline-design-agent` (draft; keep licensed-table and physical qualification gates explicit) |
+| Labelled subsea field and drill-centre illustrations or equipment close-ups from supplied layout and design data | `subsea-illustration-agent` |
 | Open fishing, environmental, wind/grid and crossing constraints for a route or equipment site | `subsea-equipment-placement-agent` for siting, `surf-layout-design-agent` for a new layout, `seabed-protection-agent` for protection scope, `export-tie-in-concept-agent` for an export connection |
 | Umbilical sizing and drawings: chemical injection lines, hydraulic response, power cable, armour and bend radius | `umbilical-design-agent` |
 | Line sizing, velocity, pressure drop, erosion, vibration | `piping-integrity-agent`, `piping-mechanical-agent`, `sand-erosion-agent` |
@@ -172,6 +189,8 @@ already obvious.
 | CO2 (CCS) transport chain: pipeline single-phase and water margins, CO2 impurity specification, blowdown and dry ice, injection-well bottom-hole pressure vs fracture | `ccs-transport-agent`, with `piping-integrity-agent` for internal corrosion |
 | Gas export pipeline sizing and compression | `gas-export-pipeline-agent` |
 | Separator, scrubber, unit-operation screening | `process-engineer-agent`, `process-screening-agent` |
+| Proposed modular 3D process plant with equipment internals, piping, utilities, instruments, safety systems and affected runs after a tagged move | `process-plant-3d-design-agent` |
+| Traceable 3D illustration of existing NeqSim, DEXPI, plant-layout or solved CFD results; rendering backend, assumed geometry and scale provenance | `engineering-3d-illustration-agent` |
 | Gas dehydration / TEG | `gas-treatment-agent` (screening), `teg-dehydration-agent` (NeqSim-backed) |
 | Compressor labyrinth leakage, balance-piston flow, clearance sensitivity or seal-gas meter reconciliation | `labyrinth-seal-study-agent` |
 | Compressor performance, surge, anti-surge control | `compressor-antisurge-agent`, `reciprocating-compressor-agent` |
@@ -185,6 +204,7 @@ already obvious.
 | Dynamic simulation, controllers, transmitters | `dynamic-process-preparation-agent`, `dynamic-instrument-controller-agent` |
 | Relief, blowdown, fire, dispersion, safety functions | `process-safety-agent` |
 | A full process safety study (tie-in, modification, new facility): evidence gates, HAZID/HAZOP preparation, SIL, relief and flare, OLGA and CFD verification, QRA | `process-safety-study-agent` |
+| Unignited flare-tip or vent release reaching a helideck, air intake, escape route or other receptor: conditional LFL exceedance and CFD handoff | `flare-helideck-dispersion-agent` (draft; not annual risk or design approval) |
 | Deluge coverage, fire water, nozzle count, fire monitors, active vs passive fire protection | `firewater-coverage-agent` |
 | Valve or line noise | `noise-assessment-agent` |
 | Local flow detail, CFD | `cfd-coupling-agent` |

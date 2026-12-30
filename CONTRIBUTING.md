@@ -31,7 +31,15 @@ Company-specific agents, internal workflow policy, private data integration, and
 6. Add at least one reusable example prompt in `prompts/`.
 7. Add tests or validation notes in `tests/`.
 8. Add or update the root `community-agents.yaml` catalog entry with canonical `neqsim-*` skill IDs.
-9. Run the repository tests before opening a pull request.
+9. Add the new agent ID to `coordinated_agents` in both
+   [router metadata files](agents/community-router-agent/) and add a precise
+   trigger and route in the router's `AGENT.md` routing table. If retiring an
+   agent, remove its ID from both lists and the table when removing its directory.
+   Preserve draft/deprecated status and prefer the replacement for new studies.
+   Regenerate `docs/ORCHESTRATION_MAP.md` with
+   `uv run python scripts/generate_orchestration_map.py`.
+10. Run the repository tests before opening a pull request; the router coverage
+    tests require a route and consistent metadata for every specialist directory.
 
 Agent names should be lowercase, descriptive, and hyphen-separated, for example `hydrate-screening-agent`.
 
