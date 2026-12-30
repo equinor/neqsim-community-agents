@@ -21,8 +21,11 @@ Confirm that your contribution is:
 5. Add reusable prompts under `prompts/`.
 6. Add tests or validation notes under `tests/`.
 7. Update [community-agents.yaml](../community-agents.yaml) if the agent should appear in the catalog preview.
-8. Run tests.
-9. Open a pull request with the review checklist completed.
+8. Add the agent to the [community router](../agents/community-router-agent/AGENT.md):
+   update both `coordinated_agents` lists and provide a routing-table trigger.
+   Regenerate the orchestration map and retain any draft/deprecated routing caveats.
+9. Run tests, including the repository-wide router coverage checks.
+10. Open a pull request with the review checklist completed.
 
 ## Documentation Quality
 

@@ -300,6 +300,38 @@ class RepositoryStructureTests(unittest.TestCase):
                     required_skills_from_yaml_text(yaml_text),
                 )
 
+    def test_router_metadata_covers_all_specialists(self):
+        router = AGENTS_DIR / "community-router-agent"
+        specialists = [
+            path.name
+            for path in AGENTS_DIR.iterdir()
+            if path.is_dir() and path != router
+        ]
+        manifest = read_yaml(router / "agent.yaml")
+        metadata = yaml.safe_load(front_matter(read_text(router / "AGENT.md")))
+        self.assertCountEqual(manifest["coordinated_agents"], specialists)
+        self.assertEqual(metadata["coordinated_agents"], manifest["coordinated_agents"])
+
+    def test_router_table_covers_all_specialists(self):
+        router = AGENTS_DIR / "community-router-agent"
+        specialists = {
+            path.name
+            for path in AGENTS_DIR.iterdir()
+            if path.is_dir() and path != router
+        }
+        markdown = read_text(router / "AGENT.md")
+        table = markdown.split("# Routing Table\n", 1)[1].split("\n## ", 1)[0]
+        destination_cells = [
+            line.split("|")[2] for line in table.splitlines() if line.startswith("|")
+        ]
+        destinations = {
+            token
+            for cell in destination_cells
+            for token in re.findall(r"`([a-z0-9][a-z0-9-]*)`", cell)
+        }
+        # Core task workflows are explicitly external prerequisites, not community agents.
+        self.assertSetEqual(destinations - {"solve-task", "solve-process"}, specialists)
+
     def test_catalog_uses_canonical_skill_ids_and_matches_packages(self):
         catalog = read_yaml(REPO_ROOT / "community-agents.yaml")
         self.assertEqual(catalog["trust"], "community")

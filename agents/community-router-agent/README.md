@@ -39,6 +39,15 @@ neqsim agent install --all --source community --vscode --force
 | `AGENT.md` | Agent definition, workflow, and routing table |
 | `agent.yaml` | Machine-readable manifest (`coordinated_agents` = the routable catalog) |
 
+## Adding a routable specialist
+
+Update the `coordinated_agents` lists in both router metadata files and add a
+request trigger in the routing table whenever a specialist directory is added.
+Remove all three references when deleting a specialist. Deprecated specialists
+remain discoverable while present, but new studies should prefer their replacement.
+The repository structure tests check completeness and metadata parity; regenerate
+the [orchestration map](../../docs/ORCHESTRATION_MAP.md) when changing the lists.
+
 ## Related
 
 - [NeqSim Community Agents](https://github.com/equinor/neqsim-community-agents)

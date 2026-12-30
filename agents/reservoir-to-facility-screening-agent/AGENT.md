@@ -63,7 +63,7 @@ Typical inputs include:
 - Offtake rate and number of years of field life
 - Optional water-cut and gas-oil-ratio trends versus time
 - A well list with productivity index, reservoir/bottomhole pressure, and tubing-head pressure
-- A manifold and flowline/riser layout (length, screening pressure gradient, riser drop)
+- A manifold and flowline/riser layout (length, screening pressure gradient, its positive reference rate in Sm3/day, riser drop)
 - Optional placement candidate bundle with a stable candidate ID, evidence-basis identity/hash, target/trajectory
   geometry, CRS or local origin, vertical datum, template/slot, route, host constraints and fluid identity
 - Host name and required arrival pressure
@@ -92,7 +92,7 @@ Typical outputs include:
 1a. Use `ageing-life-extension-screening` to establish the technical life basis of the host and the riser/flowline/pipeline populations (design life, economic cut-off, cessation year, life-limiting populations). Cap the time-development horizon at the earliest unmitigated limiter and flag missing items as data gaps.
 2. Use `reservoir-depletion-screening` to build the reservoir pressure and production profile versus time, including water-cut development.
 3. Optionally use `subsea-layout-geometry` and `step-out-screening` to confirm the well/manifold/host layout and tie-back distances.
-4. Use `production-network-routing` to estimate per-well inflow, aggregate rates by manifold, and roll up the platform arrival pressure.
+4. Use `production-network-routing` v2 to estimate per-well inflow, aggregate rates by manifold, and roll up the platform arrival pressure. Ask for the standard conditions and the flow rate at which each gradient was supplied. Keep this reference fixed across scenarios. Reconcile the routed and depletion rates on the same basis before reporting a feasible window. Flag any unavailable arrival at positive offtake and stop crediting feasible production at the first failed interval.
 4a. Optionally use `production-network-routing.regulate_flow_from_inlet_pressure` to solve each well's rate from a fixed facility inlet/separator pressure and the reservoir pressures, mirroring NeqSim `WellFlowlineNetwork.setTargetEndpointPressure`.
 5. Combine the reservoir profile and the network roll-up into a time-development summary (how falling reservoir pressure erodes arrival-pressure margin).
 5a. For a producing gas field with a pressure and rate history, use `reservoir-facility-value-chain` instead of the constant-offtake profile: fit the p/z tank from shut-in wellhead pressure, fit the well law on choke-open rows, take facility capacity versus separator pressure from process-model throughput sweeps, then balance supply and capacity each month. Report which side binds, hold out the latest 2-3 years, and bootstrap the p/z fit jointly for P10/P90.
@@ -128,7 +128,7 @@ Context skills, used when relevant:
 # Example Usage
 
 ```text
-Use public synthetic data to screen a gas field from reservoir to facility. Build a 15-year reservoir pressure and production profile from a 20 Gsm3 recoverable volume declining from 300 to 80 bara at 8 MSm3/day with a rising water cut. Route two wells through one manifold and an 8 km flowline with a 20 bar riser drop to a host that requires 90 bara arrival. Show how the arrival-pressure margin develops as the reservoir depletes, suggest validated NeqSim reservoir and multiphase workflows, and prepare a screening report outline with assumptions and limitations.
+Use public synthetic data to screen a gas field from reservoir to facility. Build a 15-year reservoir pressure and production profile from a 20 Gsm3 recoverable volume declining from 300 to 80 bara at 8 MSm3/day with a rising water cut. Route two wells through one manifold and an 8 km flowline at 1.5 bar/km referenced to 8 MSm3/day with a 20 bar riser drop to a host that requires 90 bara arrival. Show how the arrival-pressure margin develops as the reservoir depletes, suggest validated NeqSim reservoir and multiphase workflows, and prepare a screening report outline with assumptions and limitations.
 ```
 
 # Assumptions
@@ -136,7 +136,7 @@ Use public synthetic data to screen a gas field from reservoir to facility. Buil
 - Inputs are public, synthetic, or approved for open-source use.
 - Reservoir depletion uses a transparent linear pressure-versus-recovery placeholder, not a reservoir simulator.
 - Well rates use a linear productivity-index inflow, not a real IPR.
-- Flowline/riser pressure drop uses a supplied screening gradient, not multiphase hydraulics.
+- The routing skill scales the reference flowline loss with the squared rate ratio and uses a separate supplied riser loss. Escalate to multiphase hydraulics for design.
 - No PVT, phase split, temperature, or hydrate calculation is performed.
 - Follow-up studies and qualified review are required before any design or operating decision.
 
