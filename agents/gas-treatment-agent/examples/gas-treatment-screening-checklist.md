@@ -10,7 +10,7 @@ Public synthetic inputs:
 
 - Gas temperature: 35 degC
 - Gas pressure: 70 bar
-- Sales-gas water spec: 32 mg/Sm^3
+- Sales-gas water spec: 32 mg/Sm^3 (about 2.0 lb/MMscf at the skill standard states)
 - Compression suction pressure: 30 bar
 - Compression discharge pressure: 70 bar
 - Suction temperature: 35 degC
@@ -21,7 +21,7 @@ Public synthetic inputs:
 ## Screening Steps
 
 1. Confirm the objective: preliminary gas treatment triage only.
-2. Run `water-dewpoint-dehydration-screening` to estimate the saturated water content and compare it against the sales-gas water spec.
+2. Run `water-dewpoint-dehydration-screening` to estimate the saturated water content and compare it against the sales-gas water spec. With a unit-aware skill pass `water_spec=32, water_spec_unit="mg/Sm3"`. With an older skill that only accepts lb/MMscf, pass `water_spec=32 / 16.05` (about 1.994) instead; never pass the bare metric value to the field-unit interface. Report the input unit, converted specification and both standard states. Confirm contractual reference conditions before comparing.
 3. Run `compressor-power-screening` to estimate the polytropic head, discharge temperature, and gas power.
 4. Record the warning levels and the most important uncertainties.
 5. List required follow-up studies.
