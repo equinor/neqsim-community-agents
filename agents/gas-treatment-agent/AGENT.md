@@ -50,7 +50,7 @@ Typical outputs include:
 # Workflow
 
 1. Confirm the screening objective and available public input data.
-2. Use `water-dewpoint-dehydration-screening` to estimate the saturated water content and compare against the sales-gas water spec.
+2. Use `water-dewpoint-dehydration-screening` to estimate the saturated water content and compare against the sales-gas water spec. Require the specification unit and standard conditions. Pass metric values with `water_spec_unit="mg/Sm3"` if supported; otherwise convert to lb/MMscf before calling (approximately divide mg/Sm3 by 16.05 on the skill's 15 C/1.01325 bara and 60 F/14.696 psia bases). Do not copy a bare metric value into the legacy lb/MMscf argument. Report the specification in both units and review any unit warnings.
 3. Use `compressor-power-screening` to estimate the polytropic head, discharge temperature, and gas power for a single stage.
 4. Summarize major uncertainties and required studies.
 5. Generate a reproducible gas treatment screening report outline.
@@ -89,7 +89,7 @@ Use public synthetic data to screen a gas treatment train. Estimate the saturate
 # Validation Checklist
 
 - Screening objective is documented.
-- Gas temperature, pressure, and sales-gas water spec assumptions are stated.
+- Gas temperature, pressure, and sales-gas water spec assumptions, units, and standard reference conditions are stated.
 - Compression suction and discharge conditions, efficiency, molecular weight, and flow are stated.
 - Water-content and compression screening limitations are documented.
 - Required follow-up studies are listed.
